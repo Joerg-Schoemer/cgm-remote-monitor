@@ -471,20 +471,39 @@ label {
 
 /* loopalyzer report */
 #loopalyzer-charts, #loopalyzer-profiles { padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
-#loopalyzer-basal, #loopalyzer-bg, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob, #loopalyzer-profiles { width: 100%; height: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-#loopalyzer-basal, #loopalyzer-bg, #loopalyzer-tempbasal, #loopalyzer-iob { margin-bottom: -14px; }
-#loopalyzer-basal { height: 100px; }
-#loopalyzer-bg { height: 200px; }
-#loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob { height: 150px; }
-/* Flot canvas colours, read by loopalyzer.js (canvas output cannot be styled directly). */
+#loopalyzer-basal, #loopalyzer-bg, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob, #loopalyzer-profiles { width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Loopalyzer charts are SVG drawn by d3 (lib/report/loopalyzer-chart.js); colours come from the custom properties below. */
+.loopalyzer-svg { display: block; overflow: visible; }
+.loopalyzer-svg .la-frame { fill: none; stroke: var(--loopalyzer-tick); }
+.loopalyzer-svg .la-grid line { stroke: var(--loopalyzer-tick); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.loopalyzer-svg .la-legend text { fill: currentColor; font-size: 11px; dominant-baseline: middle; }
+.loopalyzer-svg .la-swatch { stroke: none; }
+.loopalyzer-svg .la-series { --la-color: var(--loopalyzer-basal); fill: var(--la-color); }
+.loopalyzer-svg .la-series-basals { --la-color: var(--loopalyzer-basal); }
+.loopalyzer-svg .la-series-glucose { --la-color: var(--loopalyzer-glucose); }
+.loopalyzer-svg .la-series-predictions { --la-color: var(--loopalyzer-prediction); }
+.loopalyzer-svg .la-series-tempBasals { --la-color: var(--loopalyzer-temp-basal); }
+.loopalyzer-svg .la-series-autoBoluses { --la-color: var(--loopalyzer-auto-bolus); }
+.loopalyzer-svg .la-series-iobs { --la-color: var(--loopalyzer-iob); }
+.loopalyzer-svg .la-series-cobs { --la-color: var(--loopalyzer-carbs); }
+.loopalyzer-svg .la-series rect, .loopalyzer-svg .la-series circle { fill-opacity: 0.3; }
+/* Bars get an opaque, slightly lighter outline of their own colour */
+.loopalyzer-svg .la-series rect { stroke: color-mix(in srgb, var(--la-color) 75%, white); stroke-width: 0.75; stroke-opacity: 1; vector-effect: non-scaling-stroke; }
+.loopalyzer-svg .la-series .la-line { fill: none; stroke: var(--loopalyzer-glucose); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.loopalyzer-svg .la-marking-timeshift { fill: var(--loopalyzer-timeshift); }
+.loopalyzer-svg .la-marking-range { fill: var(--loopalyzer-glucose-range); }
+.loopalyzer-svg .la-marking-treatment { fill: var(--loopalyzer-marking); }
+.loopalyzer-svg .la-marking-zero { stroke: var(--loopalyzer-temp-basal); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #loopalyzer-placeholder {
   --loopalyzer-tick: var(--series-loopalyzer-tick); --loopalyzer-surface: var(--series-loopalyzer-surface); --loopalyzer-marking: var(--series-loopalyzer-marking);
   --loopalyzer-timeshift: var(--series-loopalyzer-timeshift); --loopalyzer-basal: var(--series-basal); --loopalyzer-glucose: var(--series-loopalyzer-glucose);
   --loopalyzer-glucose-range: var(--series-loopalyzer-glucose-range); --loopalyzer-prediction: var(--series-loopalyzer-prediction);
   --loopalyzer-temp-basal: var(--series-loopalyzer-temp-basal); --loopalyzer-iob: var(--series-basal); --loopalyzer-carbs: var(--series-loopalyzer-carbs);
+  --loopalyzer-auto-bolus: #c2185b;
 }
 #loopalyzer-placeholder .loopalyzer-initially-hidden { display: none; }
 #rp_loopalyzermincarbs { width: 3.5em; }
+
 #rp_loopalyzertimeshiftinput.is-disabled { color: var(--text-rp-loopalyzertimeshiftinput-is-disabled); }
 #loopalyzer-help, #loopalyzer-notenoughdata, #loopalyzer-buttons, #loopalyzer-dateinfo { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
 #loopalyzer-profiles-table { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); -webkit-print-color-adjust: exact; print-color-adjust: exact; }

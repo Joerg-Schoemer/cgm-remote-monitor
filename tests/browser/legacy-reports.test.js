@@ -806,26 +806,22 @@ describe('legacy reports in a real browser', function () {
       await withReports(async page => {
         await page.evaluate(units => {
           window.Nightscout.client.settings.units = units;
-          const original = $.plot;
+          // Loopalyzer draws its charts with d3 (lib/report/loopalyzer-chart.js): record each chart's spec
+          // and the SVG that was produced from it.
+          const plugin = window.Nightscout.report_plugins('loopalyzer');
+          const original = plugin.plot;
           window.reportPlots = {};
-          $.plot = Object.assign(function (placeholder, data, options) {
-            const plot = original(placeholder, data, options);
-            const id = $(placeholder).attr('id');
-            const axes = Object.fromEntries(Object.entries(plot.getAxes()).filter(([, axis]) => axis.used).map(([name, axis]) => [name, {
-              min: axis.min, max: axis.max, mode: axis.options.mode,
-              ticks: (axis.ticks || []).map(tick => ({v: tick.v, label: tick.label}))
-            }]));
-            const normalized = JSON.parse(JSON.stringify(data));
-            for (const series of normalized) {
-              if (series.bars && Array.isArray(series.bars.barWidth) && series.bars.barWidth[1] === true) {
-                series.bars.barWidth = series.bars.barWidth[0];
-              }
-            }
-            window.reportPlots[id] = {data: normalized, axes,
-              width: plot.width(), height: plot.height(),
-              canvases: $(placeholder).find('canvas').length};
-            return plot;
-          }, original);
+          plugin.plot = function (selector, spec) {
+            original.call(plugin, selector, spec);
+            const id = $(selector).attr('id');
+            const svg = $(selector).find('svg.loopalyzer-svg')[0];
+            const rect = svg && svg.getBoundingClientRect();
+            window.reportPlots[id] = {
+              data: JSON.parse(JSON.stringify(spec.series.map(({id, label, data}) => ({label, id, data})))),
+              yMin: spec.yMin, yMax: spec.yMax,
+              width: rect ? rect.width : 0, height: rect ? rect.height : 0, svgs: $(selector).find('svg.loopalyzer-svg').length
+            };
+          };
         }, units);
         await page.locator('#rp_to').fill('2015-08-14');
         await page.locator('#loopalyzer').click();
@@ -839,44 +835,33 @@ describe('legacy reports in a real browser', function () {
           // are compared for Loopalyzer only, against this branch's goldens
           // unchanged; the other charts' golden entries describe Flot charts dev
           // no longer draws.
-          const flotCharts = ['loopalyzer-basal', 'loopalyzer-bg', 'loopalyzer-tempbasal', 'loopalyzer-iob', 'loopalyzer-cob'];
+          const charts = ['loopalyzer-basal', 'loopalyzer-bg', 'loopalyzer-tempbasal', 'loopalyzer-iob', 'loopalyzer-cob'];
           await page.waitForFunction(() => Boolean(window.reportPlots['loopalyzer-cob']));
           const plots = await page.evaluate(() => window.reportPlots);
-          assert.deepEqual(Object.keys(plots).sort(), flotCharts.slice().sort(), 'Only Loopalyzer is plotted with Flot');
+          assert.deepEqual(Object.keys(plots).sort(), charts.slice().sort(), 'Only Loopalyzer is plotted with its own charts');
           const data = Object.fromEntries(Object.entries(plots).map(([id, plot]) => [id, plot.data]));
           const golden = path.join(__dirname, 'report-plot-data-' + (units === 'mmol' ? 'mmol' : 'mgdl') + '.json');
-          // dev's restyle (#8542) changed Loopalyzer's series colours and nothing
-          // else in these series, so colour is left out of the comparison.
-          const uncoloured = charts => Object.fromEntries(Object.entries(charts).map(([id, series]) =>
-            [id, series.map(({color, ...rest}) => rest)]));
+          // The goldens come from the Flot charts; only id, label and the plotted points are drawing independent.
           const characterized = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(golden, 'utf8')))
-            .filter(([id]) => flotCharts.includes(id)));
-          assert.deepEqual(uncoloured(data), uncoloured(characterized), 'Report series match characterized output');
+            .filter(([id]) => charts.includes(id))
+            .map(([id, series]) => [id, series.map(({label, id, data}) => ({label, id, data}))]));
+          assert.deepEqual(data, characterized, 'Report series match characterized output');
           if (initial) assert.deepEqual(data, initial, 'Repeated rendering preserves series');
           initial = data;
           for (const [id, plot] of Object.entries(plots)) {
-            assert.ok(plot.width > 0 && plot.height > 0 && plot.canvases > 0, id + ' renders a visible canvas');
-            for (const axis of Object.values(plot.axes)) {
-              assert.ok(Number.isFinite(axis.min) && Number.isFinite(axis.max), id + ' finite axis bounds');
-              assert.ok(axis.ticks.every(tick => Number.isFinite(tick.v)), id + ' finite tick values');
-              if (axis.mode === 'time') assert.ok(axis.ticks.every(tick => !/Invalid|NaN/.test(tick.label)), id + ' valid dates');
-              if (axis.mode === 'time' && id.startsWith('loopalyzer-')) {
-                assert.ok(axis.max - axis.min <= 86400000, id + ' retains a single day, including absolute bar widths');
-                assert.ok(axis.ticks.length <= 26, id + ' does not generate thousands of hourly labels');
-              }
-            }
+            assert.ok(plot.width > 0 && plot.height > 0, id + ' renders a visible chart');
+            assert.equal(plot.svgs, 1, id + ' is replaced, not stacked, when rendered again');
           }
-          assert.equal(plots['loopalyzer-bg'].axes.yaxis.max, units === 'mmol' ? 20 : 400);
-          assert.equal(plots['loopalyzer-tempbasal'].axes.yaxis.min, -1);
-          assert.equal(plots['loopalyzer-tempbasal'].axes.yaxis.max, 1);
-          const labels = await page.locator('#loopalyzer-cob .flot-x-axis .tickLabel').evaluateAll(elements => elements.map(element => {
+          assert.equal(plots['loopalyzer-bg'].yMax, units === 'mmol' ? 20 : 400);
+          assert.equal(plots['loopalyzer-tempbasal'].yMin, -1);
+          assert.equal(plots['loopalyzer-tempbasal'].yMax, 1);
+          const labels = await page.locator('#loopalyzer-cob .la-axis .tick text').evaluateAll(elements => elements.map(element => {
             const style = getComputedStyle(element), rect = element.getBoundingClientRect();
-            return {text: element.textContent, width: rect.width, height: rect.height,
-              color: element.namespaceURI === 'http://www.w3.org/2000/svg' ? style.fill : style.color};
+            return {text: element.textContent, width: rect.width, height: rect.height, color: style.fill};
           }).filter(label => label.width > 0 && label.height > 0));
           assert.ok(labels.some(label => label.text === '12:00'), 'Time labels are rendered');
           assert.ok(labels.every(label => label.color !== 'rgb(255, 255, 255)'), 'Report labels contrast with the white background');
-          assert.ok((await page.locator('#loopalyzer-bg .legend').textContent()).includes('Blood Glucose'), 'Legend remains enabled');
+          assert.ok((await page.locator('#loopalyzer-bg .la-legend').textContent()).includes('Blood Glucose'), 'Legend remains enabled');
           assert.deepEqual(networkDiagnostics.get(page).consoleErrors, []);
           if (process.env.NIGHTSCOUT_REPORT_PLOT_EVIDENCE) fs.writeFileSync(
             process.env.NIGHTSCOUT_REPORT_PLOT_EVIDENCE + '-' + (units === 'mmol' ? 'mmol' : 'mgdl') + '.json',
@@ -885,7 +870,7 @@ describe('legacy reports in a real browser', function () {
             for (const tab of ['loopalyzer']) {
               await page.locator('#' + tab).click();
               fs.writeFileSync(process.env.NIGHTSCOUT_REPORT_SCREENSHOTS + '-' + tab + '-labels.json', JSON.stringify(await page.locator('#' + tab + '-placeholder').evaluate(root =>
-                [...root.querySelectorAll('.flot-svg text')].slice(0, 30).map(element => ({text: element.textContent,
+                [...root.querySelectorAll('svg.loopalyzer-svg text')].slice(0, 30).map(element => ({text: element.textContent,
                   html: element.outerHTML, font: getComputedStyle(element).font, fill: getComputedStyle(element).fill,
                   rect: element.getBoundingClientRect().toJSON(), svg: element.closest('svg').getBoundingClientRect().toJSON()}))), null, 2));
               await page.locator('#' + tab + '-placeholder').screenshot({path:

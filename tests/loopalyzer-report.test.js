@@ -89,8 +89,8 @@ describe('Loopalyzer report glucose chart', function () {
     const plots = [];
     // Only canvas drawing is replaced: use the real report, slotting,
     // averaging, profile and IOB/COB implementations.
-    $.plot = function (selector, series) {
-      if (selector === '#loopalyzer-bg') plots.push(series);
+    report.plot = function (selector, spec) {
+      if (selector === '#loopalyzer-bg') plots.push(spec.series);
     };
     // As in reportclient, statsrecords contain only the selected local days;
     // newest-first input also exercises the report's chronological ordering.
@@ -105,7 +105,7 @@ describe('Loopalyzer report glucose chart', function () {
     assert.equal(plots.length, 1, 'one glucose chart was rendered');
     const glucose = plots[0].find(series => series.id === 'glucose');
     assert.ok(glucose, 'the rendered chart includes the glucose series');
-    assert.equal(glucose.lines.show, true);
+    assert.equal(glucose.type, 'line');
     assert.equal(glucose.data.length, 288);
     glucose.data.forEach(function (point, index) {
       assert.equal(point[0].getTime(), PLOT_START + index * FIVE_MINUTES);
@@ -212,9 +212,11 @@ describe('Loopalyzer report glucose chart', function () {
         $('#rp_loopalyzert2').val(extraOptions.timeShiftEnd || '10:00');
       }
       const charts = {};
-      $.plot = function (selector, series, options) {
-        charts[selector] = { series: series, options: options };
-      };
+      if (!extraOptions.realPlot) {
+        report.plot = function (selector, spec) {
+          charts[selector] = spec;
+        };
+      }
       const datastorage = Object.assign({
         allstatsrecords: [], alldays: days.length, profiles: structuredClone(profile.data), treatments: []
         , devicestatus: [], profileSwitchTreatments: [], tempbasalTreatments: [], combobolusTreatments: []
@@ -222,6 +224,15 @@ describe('Loopalyzer report glucose chart', function () {
       report.report(datastorage, days, { units: 'mg/dl', targetLow: 80, targetHigh: 180 });
       return charts;
     }
+
+    it('draws all five charts as SVG with d3', function () {
+      renderAllCharts({allstatsrecords: [reading(DAY, 8 * 60 * 60 * 1000, 125)]}, [DAY], false, {realPlot: true});
+      for (const id of ['basal', 'bg', 'tempbasal', 'iob', 'cob']) {
+        assert.equal(env.window.$('#loopalyzer-' + id + ' svg.loopalyzer-svg').length, 1, id);
+      }
+      assert.equal(env.window.$('#loopalyzer-cob .la-axis').length, 2, 'the last chart carries the time axis');
+      assert.equal(env.window.$('#loopalyzer-basal .la-axis').length, 1);
+    });
 
     it('uses isolated historical rates while retaining the report calendar and original profile switches', function () {
       const day = '2026-10-21', start = Date.parse(day + 'T00:00:00Z');
@@ -292,10 +303,10 @@ describe('Loopalyzer report glucose chart', function () {
         });
         const axisEnd = axisStart + 288 * FIVE_MINUTES;
         [charts['#loopalyzer-iob'], charts['#loopalyzer-cob']].forEach(function (chart) {
-          const treatmentMarking = chart.options.grid.markings.find(m => m.xaxis);
+          const treatmentMarking = chart.markings.find(m => m.kind === 'treatment');
           assert.ok(treatmentMarking);
-          assert.ok(treatmentMarking.xaxis.from.getTime() >= axisStart);
-          assert.ok(treatmentMarking.xaxis.to.getTime() <= axisEnd);
+          assert.ok(treatmentMarking.x[0].getTime() >= axisStart);
+          assert.ok(treatmentMarking.x[1].getTime() <= axisEnd);
         });
       });
     });
@@ -357,9 +368,9 @@ describe('Loopalyzer report glucose chart', function () {
           }
         }
         for (const selector of ['#loopalyzer-iob', '#loopalyzer-cob']) {
-          const markers = charts[selector].options.grid.markings.filter(marking => marking.xaxis);
+          const markers = charts[selector].markings.filter(marking => marking.kind === 'treatment');
           assert.equal(markers.length, 1, 'exclude treatments at the next calendar boundary');
-          assert.equal(markers[0].xaxis.from.getTime(), glucose[slot][0].getTime());
+          assert.equal(markers[0].x[0].getTime(), glucose[slot][0].getTime());
         }
       });
 
@@ -432,8 +443,8 @@ describe('Loopalyzer report glucose chart', function () {
       const glucose = values(charts, '#loopalyzer-bg', 'glucose');
       assert.equal(glucose[96][1], 125);
       assert.equal(glucose.filter(point => Number.isFinite(point[1])).length, 1);
-      const shift = charts['#loopalyzer-bg'].options.grid.markings.find(marking => marking.xaxis);
-      assert.equal(shift.xaxis.from.getTime(), glucose[96][0].getTime());
+      const shift = charts['#loopalyzer-bg'].markings.find(marking => marking.kind === 'timeshift');
+      assert.equal(shift.x[0].getTime(), glucose[96][0].getTime());
     });
 
     it('shifts markers and curves together even when the average clock time is skipped by DST', function () {
@@ -446,9 +457,9 @@ describe('Loopalyzer report glucose chart', function () {
       assert.equal(glucose[30][1], 125); // The normalized meal time is 02:30.
       assert.equal(glucose.filter(point => Number.isFinite(point[1])).length, 1);
       for (const selector of ['#loopalyzer-iob', '#loopalyzer-cob']) {
-        const treatments = charts[selector].options.grid.markings.filter(marking => marking.xaxis && marking.yaxis);
+        const treatments = charts[selector].markings.filter(marking => marking.kind === 'treatment');
         assert.equal(treatments.length, 2);
-        assert.ok(treatments.every(marking => marking.xaxis.from.getTime() === glucose[30][0].getTime()));
+        assert.ok(treatments.every(marking => marking.x[0].getTime() === glucose[30][0].getTime()));
       }
     });
 
