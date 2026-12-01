@@ -555,4 +555,48 @@ describe('Loopalyzer report glucose chart', function () {
       });
     });
   });
+
+  describe('automatic boluses', function () {
+    function boluses (treatments, days) {
+      render([reading(DAY, 0, 100)], [DAY]); // sets up window.Nightscout and the plugin
+      const profile = require('../lib/profilefunctions')([{
+        defaultProfile: 'Default', startDate: '1980-01-01'
+        , store: { Default: { timezone: 'UTC', units: 'mg/dl', basal: [{ time: '00:00', value: 1 }] } }
+      }], { moment: moment, settings: require('../lib/settings')(), language: require('../lib/language')() });
+      const plugin = require('../lib/report_plugins/loopalyzer')();
+      return plugin.getAutomaticBoluses({ treatments: treatments }, days, profile);
+    }
+
+    it('turns automatic boluses into an equivalent U/h per 5 minute slot, averaged over all days', function () {
+      const bins = boluses([
+        { automatic: true, insulin: 0.25, created_at: DAY + 'T01:02:00.000Z' }
+        , { automatic: false, insulin: 5, created_at: DAY + 'T01:02:00.000Z' }
+      ], [DAY, NEXT_DAY]);
+      const plugin = require('../lib/report_plugins/loopalyzer')();
+      const avg = plugin.avgAll(bins);
+      assert.equal(avg.length, 288);
+      assert.equal(avg[12][1], 1.5); // 0.25 U * 12 = 3 U/h on one of two days
+      assert.equal(avg[13][1], 0);
+    });
+
+    it('leaves out automatic boluses during the absorption time of a carb treatment', function () {
+      const plugin = require('../lib/report_plugins/loopalyzer')();
+      const bins = boluses([
+        { eventType: 'Carb Correction', carbs: 40, duration: 180, created_at: DAY + 'T23:00:00.000Z' }
+        , { automatic: true, insulin: 0.2, created_at: DAY + 'T23:30:00.000Z' } // inside the meal window
+        , { automatic: true, insulin: 0.2, created_at: NEXT_DAY + 'T01:00:00.000Z' } // still inside, next day
+        , { automatic: true, insulin: 0.3, created_at: NEXT_DAY + 'T02:00:00.000Z' } // window ended at 02:00
+        , { automatic: true, insulin: 0.1, created_at: DAY + 'T22:55:00.000Z' } // before the meal
+      ], [DAY, NEXT_DAY]);
+      const avg = plugin.avgAll(bins);
+      assert.ok(Math.abs(avg[22 * 12 + 11][1] - 0.6) < 1e-9); // 0.1 U * 12 on one of two days
+      assert.equal(avg[23 * 12 + 6][1], 0);
+      assert.equal(avg[12][1], 0);
+      assert.ok(Math.abs(avg[24][1] - 1.8) < 1e-9); // 0.3 U * 12 on one of two days
+    });
+
+    it('returns no series when there are no automatic boluses', function () {
+      assert.deepEqual(boluses([{ automatic: false, insulin: 1, created_at: DAY + 'T01:00:00.000Z' }], [DAY]), []);
+    });
+  });
 });
