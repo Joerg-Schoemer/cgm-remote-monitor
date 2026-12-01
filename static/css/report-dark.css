@@ -162,6 +162,12 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 #loopalyzer-profiles-table td caption { color: var(--rd-muted); }
 #loopalyzer-profiles-table td tr:nth-child(even) td td { background-color: var(--rd-surface-2); }
 #rp_loopalyzertimeshiftinput.is-disabled { color: var(--rd-faint); }
+#loopalyzer-buttons .la-btn { color: var(--rd-text); border-color: var(--rd-border-strong); }
+#loopalyzer-buttons .la-btn:hover { background: var(--rd-surface-2); border-color: var(--rd-accent); }
+#loopalyzer-buttons .la-btn:active { background: var(--rd-accent); border-color: var(--rd-accent); color: var(--text-inverse); }
+#loopalyzer-buttons :is(input[type="number"], select) { background-color: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
+#loopalyzer-buttons :is(input[type="number"], select):hover, #loopalyzer-buttons :is(input[type="number"], select):focus { border-color: var(--rd-accent); }
+#loopalyzer-buttons select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23aab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ---------- Charts (both themes) ---------- */
 #pluginchartplaceholders .flot-svg text, #pluginchartplaceholders .legend text { fill: var(--rd-axis-text); }
