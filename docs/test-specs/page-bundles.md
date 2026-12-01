@@ -28,7 +28,7 @@ The served Socket.IO client now uses `closeOnBeforeunload: true` for both namesp
 
 ## Evidence and limits
 
-- Five real-browser namespace/request cases check shared client exports, page-specific exports, report-only Flot and one/two bundle requests. Component fixtures load the entry corresponding to their tested feature; mixed profile/report tests select the appropriate entry.
+- Five real-browser namespace/request cases check shared client exports, page-specific exports, the absence of Flot (`$.plot` is undefined in every bundle) and one/two bundle requests. Component fixtures load the entry corresponding to their tested feature; mixed profile/report tests select the appropriate entry.
 - Nine Node tests execute the actual worker source and cover on-demand caching, awaited writes, failed responses, cache-open/quota failures, bypass rules, old/new cache generations and ranges.
 - A dedicated native-worker browser fixture covers install/first visit, cached script execution with the origin connection unavailable, uncached failure and worker update. Same-origin CSP on both document and worker constrains network access without request interception. These fixtures use small version-labelled script responses to isolate cache behavior; they are not full application-page boot tests.
 - Chromium also runs with Playwright offline emulation. On the local WebKit 26.6 build, that emulation blocks even a minimal worker which returns a constant response without accessing the network; the same control works in Chromium 153. WebKit therefore uses actual origin connection failure. One exact WebKit network-error diagnostic is allowed only for the deliberately requested unavailable asset; other page errors fail the fixture. Both hosted Firefox jobs passed on the final head.
@@ -168,3 +168,14 @@ Extending that isolation to Loopalyzer adds 14 reports gzip bytes (72,792 report
 Making Modern the default changes the app bundle by 6 gzip bytes (321,232 app
 / 72,792 reports / 414,255 combined on Node 24.22.1). Clock gzip size remains
 63,028 bytes, and the existing resource limits all hold.
+
+## Flot removal
+
+Loopalyzer was the last chart drawn with Flot; its five charts are D3 SVG now
+(`lib/report/loopalyzer-chart.js`). The reports entry no longer registers any
+Flot module, the local `flotcandle` plugin and the `flot` dependency are gone,
+and `tests/page-bundle-budget.test.js` asserts that no bundle contains Flot.
+Production builds on Node 26.13.1 (gzip level 9) measure the reports entry at
+75,593 bytes before and 56,226 bytes after (19,367 fewer). The reports limit
+was not lowered and now leaves a large margin; the clock entry exceeds its
+limit independently of this change.

@@ -54,8 +54,11 @@ Existing Loopalyzer regressions remain in the full suite.
 
 ## Bundle review
 
-Loopalyzer still requires Flot core and its time axis. The obsolete pie and
-fillbetween plugins are removed from the reports entry. Measurement after the
+Flot is no longer used: Loopalyzer was its last consumer and is drawn with D3
+too (see [Loopalyzer charts](loopalyzer-charts.md)), so the reports entry no
+longer contains any Flot module. (When this was written, Loopalyzer still
+required Flot core and its time axis and only the obsolete pie and fillbetween
+plugins had been removed.) Measurement after the
 AGP fixes is recorded in `docs/audits/reports-agp-bundle-baseline.json`.
 Reports decreased from 60,762 to 58,638 gzip bytes compared with the updated PR
 before these fixes; all application entries decreased from 425,866 to 423,281.

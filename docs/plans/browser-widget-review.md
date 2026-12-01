@@ -1,6 +1,7 @@
 # Browser widget modernization (M28)
 
 Historical inventory and proposed sequence, superseded by the [final M28 decision](browser-widget-decision.md).
+Flot has since been removed completely (Loopalyzer now uses D3), so the Flot rows below no longer apply.
 
 Current inventory: based on integration `4a287bef`, 2026-09-06. This inventory and proposed sequence
 advance M28; they do not complete the migration or prove UI equivalence.

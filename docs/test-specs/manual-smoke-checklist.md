@@ -8,7 +8,7 @@ exercise end-to-end. Current automated coverage includes:
    Socket.IO transports/reconnect, authentication/storage, care portal forms,
    profile/admin controls, output-safety corpora and tooltip lifecycle.
 2. `tests/browser/report-sgv-pipeline.test.js` covers real loading, filtering,
-   conversion, Flot and Daily Stats in both glucose units, including empty
+   conversion, charts and Daily Stats in both glucose units, including empty
    days, cache reuse and repeated initialization. `legacy-reports.test.js`
    restores both former report quarantines with native HTTP/charts/dialogs
    and the original historical output expectations.

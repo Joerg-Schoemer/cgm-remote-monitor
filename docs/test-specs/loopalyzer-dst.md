@@ -37,7 +37,8 @@ neighbouring-day isolation, late-evening readings, repeated clock times and
 Australia/Lord_Howe's half-hour changes.
 
 `tests/loopalyzer-report.test.js` runs the actual report with real profile,
-IOB and COB implementations and captures the computed plot data. It checks
+IOB and COB implementations and captures the computed plot data (it replaces
+`loopalyzer.plot`; the charts are D3, see [Loopalyzer charts](loopalyzer-charts.md)). It checks
 exact 08:00/23:30 positions, the first valid time after a midnight jump,
 and marker agreement for calculated and uploaded curves, prediction values,
 skipped-hour gaps, elapsed-time interpolation, repeated-hour selection and meal shifts spanning a skipped clock time.

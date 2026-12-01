@@ -6,6 +6,10 @@
 
 ---
 
+> **Later change:** Flot was removed completely after this audit; all report charts, including Loopalyzer, are D3 now.
+
+---
+
 ## 1. Executive Summary
 
 The Nightscout web dashboard provides real-time glucose visualization with extensive customization options. This audit examines the frontend architecture, rendering pipeline, and modernization opportunities.

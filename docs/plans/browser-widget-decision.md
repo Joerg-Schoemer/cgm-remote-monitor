@@ -1,5 +1,10 @@
 # M28 browser widget decision
 
+> **Update:** Flot has been removed entirely. Loopalyzer, its last consumer, is
+> drawn with D3 (`lib/report/loopalyzer-chart.js`), the reports bundle no longer
+> contains Flot and the `flot` dependency and the `flotcandle` plugin are gone.
+> The Flot decisions below are historical.
+
 ## Cut 5 update, 26 October 2026
 
 The decision and measurements below describe the September integration branch.

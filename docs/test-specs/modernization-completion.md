@@ -13,7 +13,7 @@ original plan. The remaining production work upgrades Express 5/Helmet 8,
 Axios 1, EJS 6, entities 8, MIME types 3 and Swagger UI 5; migrates APNs to 8
 and notification caching to `@cacheable/node-cache` with its compatibility
 adapter; replaces the used Pushover SDK subset; and upgrades Loopalyzer to
-Flot 4. The notification callbacks snapshot dispatch/acknowledgement state.
+Flot 4 (later superseded: Loopalyzer now uses D3 and Flot is removed). The notification callbacks snapshot dispatch/acknowledgement state.
 There is no new database schema or multitenancy implementation in this scope.
 
 The current runtime floor remains `^22.23.4 || ^24.22.1 || >=26.12.1`; Docker
@@ -32,7 +32,8 @@ the advisory or describe the current installation as having zero advisories.
 
 The report-widget comparison is historical research, no longer required CI.
 Its optional script loads the old pie plugin only in an isolated page; required
-browser tests exercise the production D3 reports and Flot Loopalyzer instead.
+browser tests exercise the production D3 reports and the D3 Loopalyzer instead
+(Flot itself has since been removed, see [Loopalyzer charts](loopalyzer-charts.md)).
 Artifact actions retain dev's commit pins and lint runs once on the floor lane.
 
 All measurements below belong to their recorded baseline/build/runtime. They
@@ -215,7 +216,8 @@ M22 now preserves proxy compatibility by default after the Kubernetes production
 bounded profile reference cache and uses maintained notification caching with
 explicit clone/expiry semantics. Notification keys remain TTL-bound rather than
 silently evicting live acknowledgements. M27 retains narrowed Moment; M28 retains
-selected jQuery UI/jQuery and upgrades Flot after characterization. These are
+selected jQuery UI/jQuery and upgrades Flot after characterization (Flot was
+removed afterwards, when Loopalyzer moved to D3). These are
 completed decisions with review triggers, not unfinished compulsory rewrites.
 
 Maintainer handoff: verify the edge-managed proxy boundary or configure optional explicit trust, and verify runtimes; run the branch in
