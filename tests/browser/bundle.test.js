@@ -47,7 +47,7 @@ describe('Built page entries in a real browser', function () {
         });
         assert.deepEqual(result.types, {client: 'object', units: 'object', ...exports});
         assert.deepEqual(result.shared, ['function', 'function', 'function']);
-        assert.equal(result.flot, entry === 'reports' ? 'function' : 'undefined');
+        assert.equal(result.flot, 'undefined', 'Flot is no longer part of any bundle');
         assert.deepEqual(requests, entry === 'app' ? ['/bundle.app.js'] : ['/bundle.app.js', '/bundle.' + entry + '.js']);
       });
     });

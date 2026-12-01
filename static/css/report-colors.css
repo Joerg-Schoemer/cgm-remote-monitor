@@ -321,7 +321,6 @@
   --border-treatment-detail-row-td: var(--color-neutral-13);
 
   /* SVG fills */
-  --fill-flot-svg-text: var(--color-neutral-06);
   --fill-svg-text: var(--color-blue-12);
   --fill-report-distribution-pie-text: var(--color-blue-02);
   --fill-daily-insulin-total: var(--color-blue-02);

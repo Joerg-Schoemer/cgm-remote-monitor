@@ -69,9 +69,9 @@ describe('Production page bundle resource budgets', function () {
   it('emits report modules only in the reports entry', function () {
     for (const entry of entries) {
       const map = JSON.parse(fs.readFileSync(path.join(output, 'bundle.' + entry + '.js.map'), 'utf8'));
-      const reportSources = map.sources.filter(source => /\/node_modules\/flot\/|\/lib\/report(?:_plugins)?\//.test(source));
+      assert.deepEqual(map.sources.filter(source => /\/node_modules\/flot\//.test(source)), [], entry + ' must not contain Flot');
+      const reportSources = map.sources.filter(source => /\/lib\/report(?:_plugins)?\//.test(source));
       if (entry === 'reports') {
-        assert.ok(reportSources.some(source => source.endsWith('/flot/source/jquery.flot.js')), 'Reports must include the real Flot implementation');
         assert.ok(reportSources.some(source => source.endsWith('/report_plugins/index.js')), 'Reports must include report plugins');
       } else assert.deepEqual(reportSources, [], entry + ' must not contain report code');
     }

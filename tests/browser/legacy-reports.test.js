@@ -96,7 +96,6 @@ describe('legacy reports in a real browser', function () {
       }, markup);
       await page.addScriptTag({url: origin + '/bundle/js/bundle.app.js'});
       await page.addScriptTag({url: origin + '/bundle/js/bundle.reports.js'});
-      await page.addScriptTag({url: origin + '/report/js/flotcandle.js'});
       await page.addScriptTag({url: origin + '/report/js/loopalyzer.js'});
       await page.evaluate(() => {
         window.reportFixture = {emitted: [], failures: [], errors: [], completed: 0};

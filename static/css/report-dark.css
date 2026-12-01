@@ -170,7 +170,6 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 #loopalyzer-buttons select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23aab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ---------- Charts (both themes) ---------- */
-#pluginchartplaceholders .flot-svg text, #pluginchartplaceholders .legend text { fill: var(--rd-axis-text); }
 #loopalyzer-placeholder {
   --loopalyzer-tick: var(--rd-grid); --loopalyzer-surface: var(--rd-surface); --loopalyzer-marking: var(--rd-text);
   --loopalyzer-timeshift: var(--rd-series-loopalyzer-timeshift); --loopalyzer-basal: var(--rd-basal); --loopalyzer-iob: var(--rd-basal);
