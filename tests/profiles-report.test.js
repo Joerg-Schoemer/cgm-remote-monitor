@@ -163,4 +163,21 @@ describe('Profiles report', function () {
     assert.equal(all('.profiles-hl').length > 0, true);
     svg.dispatchEvent(new env.window.MouseEvent('pointerleave', {bubbles: false}));
   });
+
+  it('shows loopSettings only when present', function () {
+    render();
+    assert.equal(q('.profiles-loop'), null);
+    records[0].loopSettings = {
+      dosingEnabled: true, maximumBasalRatePerHour: 5, maximumBolus: 10, deviceToken: 'secret',
+      preMealTargetRange: [80, 90],
+      overridePresets: [{name: 'Sport', symbol: 'X', duration: 3600, targetRange: [140, 160], insulinNeedsScaleFactor: 0.8}]
+    };
+    render();
+    const text = q('.profiles-loop').textContent;
+    assert.match(text, /Maximum bolus/);
+    assert.match(text, /80–90/);
+    assert.match(text, /Sport/);
+    assert.match(text, /80 %/);
+    assert.doesNotMatch(text, /secret/);
+  });
 });
