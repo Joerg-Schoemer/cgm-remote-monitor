@@ -471,6 +471,8 @@ label {
 
 /* loopalyzer report */
 #loopalyzer-charts, #loopalyzer-profiles { padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
+/* border-box: the 20px padding of #loopalyzer-charts and #loopalyzer-profiles must not come on top of width: 100% (horizontal scrollbar) */
+#loopalyzer-charts, #loopalyzer-profiles { box-sizing: border-box; max-width: 100%; }
 #loopalyzer-basal, #loopalyzer-bg, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob, #loopalyzer-profiles { width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* Loopalyzer charts are SVG drawn by d3 (lib/report/loopalyzer-chart.js); colours come from the custom properties below. */
 .loopalyzer-svg { display: block; overflow: visible; }
