@@ -39,21 +39,19 @@ describe('AGP report values and gaps', function () {
     render([record('2026-10-25T08:00:00+01:00')]);
     assert.ok($('#agp-chart svg').length);
     render([], ['2026-10-26']);
-    assert.equal($('#agp-days').text(), 'Result is empty');
     for (const selector of ['#agp-stats', '#agp-tir', '#agp-chart', '#agp-daily']) {
       assert.equal($(selector).text(), '');
       assert.equal($(selector).children().length, 0);
     }
     render([record('2026-10-26T09:00:00+01:00', 180)], ['2026-10-26']);
-    assert.equal($('#agp-days').text(), '');
-    assert.equal($('.agp-stat-value').first().text(), '180mg/dL');
+    assert.equal($('.report-stat-value').first().text(), '180mg/dL');
   });
   for (const units of ['mg/dl', 'mmol']) {
     it('keeps numerical statistics consistent in ' + units, function () {
       render([record('2026-10-25T08:00:00+01:00', 100), record('2026-10-25T08:05:00+01:00', 200)], [DAY], units);
-      assert.equal($('.agp-stat-value').eq(0).text(), units === 'mmol' ? '8.3mmol/L' : '150mg/dL');
-      assert.equal($('.agp-stat-value').eq(1).text(), '6.9%');
-      assert.equal($('.agp-stat-value').eq(2).text(), '33.3%');
+      assert.equal($('.report-stat-value').eq(0).text(), units === 'mmol' ? '8.3mmol/L' : '150mg/dL');
+      assert.equal($('.report-stat-value').eq(1).text(), '6.9%');
+      assert.equal($('.report-stat-value').eq(2).text(), '33.3%');
       const point = median().__data__[32];
       assert.ok(Math.abs(point.v - (units === 'mmol' ? 150 / 18.0182 : 150)) < 0.01);
     });

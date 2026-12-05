@@ -63,7 +63,7 @@ describe('Profiles report', function () {
     assert.equal(all('#profiles-databaserecords option').length, 2);
     assert.equal(q('#profiles-default').textContent, 'Default');
     assert.equal(all('.profiles-card').length, 1);
-    assert.equal(q('.profiles-card .agp-card-title b').textContent, 'Default');
+    assert.equal(q('.profiles-card h3 b').textContent, 'Default');
   });
 
   it('computes the total daily basal and shows profile stats', function () {
@@ -123,7 +123,7 @@ describe('Profiles report', function () {
     render();
     env.window.$('#profiles-timeline [data-record="1"]').trigger('click');
     assert.equal(q('#profiles-default').textContent, 'Other');
-    assert.equal(q('.profiles-card .agp-card-title b').textContent, 'Other');
+    assert.equal(q('.profiles-card h3 b').textContent, 'Other');
     assert.equal(all('#profiles-timeline [data-record]')[1].getAttribute('aria-pressed'), 'true');
   });
 

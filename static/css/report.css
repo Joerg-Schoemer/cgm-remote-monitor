@@ -18,14 +18,11 @@ body {
   text-align: center;
 }
 
-#hourly-basal-adjustments { margin-top: 0; }
-#hourly-basal-adjustments > h2 { margin-top: 0; }
 #hourly-basal-adjustments p { max-width: 95ch; line-height: 1.5; }
 .hourly-basal-unavailable, .hourly-basal-empty { padding: 12px; background: var(--bg-hourly-basal-unavailable); color: var(--text-table-header); border-radius: 7px; }
 .hourly-basal-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
-#hourly-basal-adjustments .hourly-basal-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 13px; }
-#hourly-basal-adjustments :is(th, td) { padding: 10px 12px; border: 1px solid var(--border-table); text-align: center; white-space: nowrap; }
-#hourly-basal-adjustments th { background: var(--bg-hourly-basal-adjustments-th); color: var(--text-table-header); }
+#hourly-basal-adjustments .hourly-basal-table { width: max-content; min-width: 100%; }
+#hourly-basal-adjustments :is(th, td) { white-space: nowrap; }
 #hourly-basal-adjustments th[scope="row"] { position: sticky; left: 0; z-index: 1; min-width: 120px; white-space: normal; text-align: left; }
 .hourly-basal-table td span { display: block; line-height: 1.6; }
 .hourly-basal-table .basal-net { font-weight: 700; }
@@ -219,8 +216,7 @@ label {
 
 /* Daily composition: totals and comparisons, with no implied nutrition goal. */
 #daytodaycharts .daily-distribution { display: grid; gap: 12px; min-width: 280px; padding-top: 14px; }
-#daytodaycharts .daily-distribution section { padding: 16px; border: 1px solid var(--border-daily-distribution-section); border-radius: 12px; background: var(--bg-surface); color: var(--text-body); }
-#daytodaycharts .daily-distribution h3 { margin: 0 0 5px; color: var(--text-body); font-size: 14px; font-weight: 650; letter-spacing: -.015em; }
+#daytodaycharts .daily-distribution > .report-card { --report-card-pad: 16px; margin: 0; color: var(--text-body); }
 #daytodaycharts .daily-summary-caption { margin: 0; color: var(--text-daily-summary-caption); font-size: 11px; line-height: 1.5; }
 #daytodaycharts .daily-insulin-body { display: grid; grid-template-columns: 128px minmax(0,1fr); align-items: center; gap: 12px; margin-top: 12px; }
 #daytodaycharts .daily-insulin-ring { display: block; width: 128px; height: 128px; }
@@ -239,10 +235,13 @@ label {
 #daytodaycharts .daily-carbs-comparison { margin: 7px 0 0; color: var(--text-caption); font-size: 10px; line-height: 1.5; }
 
 #daytodaycharts .daily-report-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-#daytodaycharts .daily-chart-main { min-width: 0; overflow-x: auto; container-type: inline-size; }
-/* The date stays at the left edge of the scrolled chart; the host is as wide as the chart so the sticky date has room to travel. */
-#daytodaycharts [id^="daytodaychart-"]:has(> svg:not(.is-modern)) { width: max-content; min-width: 100%; }
-#daytodaycharts .daily-chart-date { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 4px; }
+#daytodaycharts .daily-chart-main { min-width: 0; }
+/* On screen the chart scrolls inside its card; date and header stay at the left edge. */
+@media screen {
+  #daytodaycharts .daily-chart-main { overflow-x: auto; container-type: inline-size; }
+  #daytodaycharts [id^="daytodaychart-"]:has(> svg:not(.is-modern)) { width: max-content; min-width: 100%; }
+  #daytodaycharts .daily-chart-date { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 4px; }
+}
 @media (max-width: 1100px) { #daytodaycharts .daily-report-card { grid-template-columns: minmax(0, 1fr); } }
 #daytodaycharts .daily-macro-totals { margin: 8px 0 0; color: var(--text-caption); font-size: 10px; }
 #daytodaycharts .daily-basal-adjustments { margin-top: 12px; border-top: 1px solid var(--border-daily-basal-adjustments); padding-top: 10px; font-size: 11px; color: var(--text-daily-basal-adjustments); }
@@ -256,21 +255,16 @@ label {
 /* AGP component styles are static; keep them out of the reports JavaScript. */
 .agp-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text-agp-wrap);max-width:1100px;}
 .agp-wrap *{box-sizing:border-box;}
-.agp-h2{margin:0 0 4px 0;font-size:22px;font-weight:700;}
-.agp-subhead{font-size:14px;color:var(--text-tooltip);font-weight:600;}
-.agp-cgmactive{font-size:13px;color:var(--text-classic-muted);margin-bottom:10px;}
-.agp-card{background:var(--bg-surface);border:1px solid var(--border-agp-card);border-radius:12px;padding:16px;margin-bottom:16px;}
-.agp-card-title{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text-agp-card-title);}
+:is(.report-card, .report-filter-card) > h3{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--text-agp-card-title);}
 .agp-top{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;}
-.agp-stats-card{flex:1 1 340px;margin-bottom:0;}
-.agp-tir-card{flex:1 1 320px;margin-bottom:0;}
+.agp-top > .report-card{flex:1 1 330px;margin-bottom:0;}
 .agp-top{margin-bottom:16px;}
-.agp-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.agp-stat{padding:8px 4px;}
-.agp-stat-value{font-size:24px;font-weight:700;line-height:1.1;color:var(--text-agp-stat-value);}
-.agp-stat-unit{font-size:13px;font-weight:600;color:var(--text-classic-muted);margin-left:3px;}
-.agp-stat-label{font-size:12px;color:var(--text-classic-muted);margin-top:2px;}
-.agp-stat-hint{font-size:11px;color:var(--text-agp-faint);margin-top:1px;}
+.report-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.report-stat{padding:8px 4px;}
+.report-stat-value{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text-agp-stat-value);}
+.report-stat-unit{font-size:13px;font-weight:600;color:var(--text-classic-muted);margin-left:3px;}
+.report-stat-label{font-size:12px;color:var(--text-classic-muted);margin-top:2px;}
+.report-stat-hint{font-size:11px;color:var(--text-agp-faint);margin-top:1px;}
 .agp-tir{display:flex;gap:14px;align-items:stretch;}
 .agp-tir-bar{width:46px;min-width:46px;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;height:300px;border:1px solid var(--border-bar);}
 .agp-tir-seg{width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -283,16 +277,16 @@ label {
 .agp-tir-time{font-size:11px;color:var(--text-agp-faint);width:100%;margin-left:18px;}
 .agp-tir-row.agp-target .agp-tir-name{color:var(--text-agp-tir-name);}
 #agp-chart svg, #agp-daily svg{display:block;}
-.agp-agp-note,.agp-daily-caption{font-size:12px;color:var(--text-agp-agp-note);margin-bottom:10px;}
+.report-note{font-size:12px;line-height:1.5;color:var(--text-secondary);}
+.agp-wrap .report-note{margin-bottom:10px;}
 .agp-daily-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
 @media (max-width:900px){.agp-daily-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
 @media (max-width:600px){.agp-daily-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-.agp-card{padding:12px;}
 .agp-top>div{min-width:0;}
 .agp-tir{gap:10px;}
 .agp-tir-row{flex-wrap:wrap;}
-.agp-stat-value{font-size:21px;}
+.report-stat-value{font-size:21px;}
 }
 .agp-daily-cell{border:1px solid var(--border-agp-daily-cell);border-radius:8px;padding:4px;text-align: center;}
 .agp-daily-label{font-size:11px;color:var(--text-agp-daily-label);margin-bottom:2px;font-weight:600;}
@@ -305,14 +299,13 @@ label {
 #daytodaycharts .axis text {  fill: var(--fill-axis-text);  stroke: none;}
 #daytodaycharts .axis path.domain, #daytodaycharts .axis line {  stroke: var(--stroke-axis);  stroke-width: 1;  shape-rendering: crispEdges;}
 #daytodaycharts .high-line {  stroke: var(--stroke-high-line);}
-#daytodaycharts > .daily-report-card {  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-daytodaycharts-table);  padding: 10px 14px;  margin: 0 0 16px 0;}
+#daytodaycharts > .daily-report-card { padding: 10px 14px; margin: 0 0 16px; }
 #daytodaycharts svg rect, #daytodaycharts svg path,#daytodaycharts svg circle, #daytodaycharts svg polyline,#daytodaycharts svg line {  -webkit-print-color-adjust: exact;  print-color-adjust: exact;}
 
 /* Weekly chart styles share the static report stylesheet. */
 #weektoweekcharts {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
 #weektoweekcharts svg {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
 #weektoweekcharts svg text {  fill: var(--fill-axis-text);}
-#weektoweekcharts .wtw-card {  display: block; box-sizing: border-box; max-width: 100%; overflow-x: auto;  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-wtw-card);  padding: 12px 16px;  margin: 8px 0;}
 #weektoweekcharts svg rect, #weektoweekcharts svg circle, #weektoweekcharts svg path {  -webkit-print-color-adjust: exact;  print-color-adjust: exact;}
 /* Stable-width daily inspection panel with a single time header and aligned rows. */
 .tooltip.daytoday-reading-tooltip { box-sizing: border-box; width: min(280px, calc(100vw - 16px)); padding: 12px 14px; font-variant-numeric: tabular-nums; }
@@ -347,7 +340,7 @@ label {
   .single-page { break-inside: avoid; page-break-inside: avoid; }
   /* Scale the chart down to the page width; without max-width the fixed pixel size would be cut off. */
   .daily-chart-svg { max-width: 100%; height: auto; }
-  #daytodaycharts .daily-chart-date { position: static; width: auto; }
+  #daytodaycharts .daily-chart-svg { width: 100%; min-width: 0; max-width: 100%; height: auto; }
   /* Insulin distribution and recorded carbs sit side by side below the chart. */
   #daytodaycharts .daily-report-card { grid-template-columns: minmax(0, 1fr); }
   #daytodaycharts .daily-distribution { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
@@ -361,15 +354,13 @@ label {
 
 /* Glucose pentagon: scalable SVG with text values retained for print and AT. */
 .gd-pentagon { margin: 4px 0 18px; color: var(--text-body); }
-.gd-pentagon h3 { margin: 0 0 6px; font-size: 17px; }
-.gd-pentagon-coverage, .gd-pentagon-note, .gd-pentagon-legend { color: var(--text-gd-pentagon-coverage); font-size: 12px; line-height: 1.5; }
 .gd-pentagon-body { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .gd-pentagon-chart { flex: 1 1 390px; min-width: 0; max-width: 600px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; direction: ltr; }
 .gd-pentagon-chart svg { grid-column: 2 / 4; grid-row: 2; display: block; width: 100%; height: auto; }
 .gd-pentagon-details { flex: 1 1 250px; min-width: 0; }
 .gd-pentagon-score { margin: 0 0 12px; font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--text-agp-stat-value); }
 .gd-pentagon-values { margin: 0; }
-.gd-pentagon-values .agp-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; overflow-wrap: anywhere; }
+.gd-pentagon-values .report-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; overflow-wrap: anywhere; }
 .gd-pentagon-values dt, .gd-pentagon-values dd { margin: 0; }
 .gd-pentagon-values dd { font-variant-numeric: tabular-nums; }
 .gd-pentagon-outline { fill: none; stroke: var(--stroke-gd-pentagon-outline); stroke-width: 1; }
@@ -388,17 +379,12 @@ label {
 
 /* dailystats report */
 #dailystats-placeholder { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-#dailystats-placeholder .dailystats-card { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
-#dailystats-placeholder .dailystats-scroll { max-width: 100%; overflow-x: auto; }
-#dailystats-placeholder .dailystats-scroll > table { min-width: 720px; }
-@media print { #dailystats-placeholder .dailystats-scroll { overflow: visible; } #dailystats-placeholder .dailystats-scroll > table { min-width: 0; } }
-#dailystats-placeholder .tdborder { width: 80px; border: 1px var(--border-table-classic) solid; margin: 0; padding: 1px; text-align: center; }
+#dailystats-placeholder .tdborder { width: 80px; }
 #dailystats-placeholder .tir-bar { width: 140px; height: 16px; border-radius: 4px; overflow: hidden; display: flex; border: 1px solid var(--border-bar); background: var(--bg-surface); }
 #dailystats-placeholder .tdborder.dailystats-date { width: 160px; }
 #dailystats-placeholder .tir-seg { width: var(--pct, 0); height: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* success report */
-#success-placeholder td { border: 1px var(--border-table-classic) solid; margin: 0; padding: 1px; text-align: center; }
 #success-placeholder .bad { background-color: var(--bg-bad); }
 #success-placeholder .good { background-color: var(--bg-classic-tab); }
 #success-placeholder th:first-child { width: 30%; }
@@ -406,10 +392,6 @@ label {
 #success-placeholder table { width: 100%; }
 
 /* hourlystats report */
-#hourlystats-placeholder .hourlystats-card { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
-#hourlystats-placeholder .hourlystats-scroll { max-width: 100%; overflow-x: auto; }
-#hourlystats-placeholder .hourlystats-scroll > table { min-width: 720px; }
-@media print { #hourlystats-placeholder .hourlystats-scroll { overflow: visible; } #hourlystats-placeholder .hourlystats-scroll > table { min-width: 0; } }
 #hourlystats-overviewchart { position: relative; width: 100%; min-width: 0; }
 #hourlystats-overviewchart svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: block; }
 #hourlystats-overviewchart .hs-grid line { stroke: var(--stroke-grid); shape-rendering: crispEdges; }
@@ -426,7 +408,7 @@ label {
 #profiles-chart { width: 100%; height: 100%; }
 
 /* percentile report */
-.percentile-wrap { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.percentile-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 #percentile-chart { width: 100%; position: relative; }
 #percentile-chart svg { display: block; }
 #percentile-chart svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -442,7 +424,6 @@ label {
 
 /* glucosedistribution report */
 .gd-wrap { color: var(--text-agp-wrap); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-.gd-title { margin-bottom: 8px; }
 .gd-summary { margin: 6px 0 16px 0; }
 .gd-rangeselect { margin-bottom: 16px; }
 .gd-main { display: flex; gap: 18px; align-items: stretch; margin: 8px 0 18px 0; flex-wrap: wrap; }
@@ -451,16 +432,16 @@ label {
 .gd-vseg { width: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-inverse); font-weight: bold; font-size: 11px; line-height: 1; overflow: hidden; text-shadow: 0 1px 1px var(--shadow-gd-vseg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .gd-reportcard { flex: 1 1 360px; min-width: 300px; }
 .gd-stability { margin: 4px 0 18px 0; }
-.gd-card { border: 1px solid var(--border-card); border-radius: 12px; padding: 14px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
+.gd-card { margin: 0; }
 .gd-summary table, #glucosedistribution-report table, #glucosedistribution-stability table { width: 100%; }
 .gd-hours { margin: 18px 0; }
 .gd-explanation { margin-top: 12px; }
-#glucosedistribution-report .tdborder, #glucosedistribution-stability .tdborder, #glucosedistribution-summary .tdborder { border: 1px var(--border-table-classic) solid; margin: 0; padding: 4px 8px; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#glucosedistribution-report .tdborder, #glucosedistribution-stability .tdborder, #glucosedistribution-summary .tdborder { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* glucosedistribution: responsive layout */
-#glucosedistribution-stability .agp-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 700px) { #glucosedistribution-stability .agp-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 360px) { #glucosedistribution-stability .agp-stats-grid { grid-template-columns: minmax(0, 1fr); } }
+#glucosedistribution-stability .report-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { #glucosedistribution-stability .report-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 360px) { #glucosedistribution-stability .report-stat-grid { grid-template-columns: minmax(0, 1fr); } }
 .gd-rangeselect { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .gd-radio { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .gd-hours-list { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; }
@@ -542,7 +523,7 @@ label {
 @media (max-width: 600px) { #loopalyzer-buttons .la-nav .la-btn { flex: 1 1 calc(50% - 8px); } }
 
 #rp_loopalyzertimeshiftinput.is-disabled { color: var(--text-rp-loopalyzertimeshiftinput-is-disabled); }
-#loopalyzer-help, #loopalyzer-notenoughdata, #loopalyzer-buttons, #loopalyzer-dateinfo { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
+#loopalyzer-help, #loopalyzer-notenoughdata, #loopalyzer-buttons { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
 #loopalyzer-profiles-table { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 #loopalyzer-profiles-table table { margin: 0 10px; border-collapse: separate; border-spacing: 0; border: 0px; }
 #loopalyzer-profiles-table td { vertical-align: top; }
@@ -684,7 +665,7 @@ label {
 .treatments-classic-header > th:nth-child(6) { width: 100px; }
 .treatments-classic-header > th:nth-child(14) { width: auto; }
 .treatments-classic-day { background: var(--bg-treatments-classic-day); position: sticky; top: var(--treatments-header-h); z-index: 2; }
-.treatments-classic-table { width: 100%; --treatments-header-h: 34px; }
+.treatments-classic-table { width: 100%; --treatments-header-h: 34px; border-collapse: collapse; border-spacing: 0; }
 .rped-bgsource { margin-right: 0; margin-left: -0.6em; }
 .rped-bgsource.icon-chart-line { color: var(--text-rped-bgsource-icon-chart-line); }
 .rped-bgsource.icon-tint { color: var(--text-rped-bgsource-icon-tint); }
@@ -778,7 +759,7 @@ label {
 .profiles-grid { display: flex; flex-direction: column; gap: 24px; }
 .profiles-card { min-width: 0; overflow-wrap: anywhere; margin-bottom: 0; }
 .profiles-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: stretch; }
-.profiles-cards > .agp-card { margin-bottom: 0; min-width: 0; }
+.profiles-cards > .report-card { margin: 0; min-width: 0; }
 .profiles-stat-text { font-size: 16px; }
 .profiles-step-chart { display: block; flex: 1 1 260px; min-width: 0; height: auto; max-width: 600px; }
 .profiles-step-area { fill: var(--profiles-color); fill-opacity: 0.15; stroke: none; }
@@ -821,8 +802,8 @@ label {
 .profiles-tl-label-sel { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .profiles-timeline-card { margin-top: 16px; margin-bottom: 16px; }
 .agp-wrap.profiles-wrap, .modern-ui .report-page .agp-wrap.profiles-wrap { width: 100%; max-width: none; }
-.profiles-cards > .agp-card { display: flex; flex-direction: column; }
-.profiles-cards > .agp-card > .profiles-metric-body { flex: 1 1 auto; align-content: space-between; }
+.profiles-cards > .report-card { display: flex; flex-direction: column; }
+.profiles-cards > .report-card > .profiles-metric-body { flex: 1 1 auto; align-content: space-between; }
 .profiles-metric-body > .profiles-step-chart { align-self: flex-end; }
 .profiles-step-target { --profiles-color: var(--profiles-target); }
 
@@ -831,7 +812,6 @@ label {
 .report-filter-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: stretch; }
 .report-filter-card { min-width: 0; padding: 12px 14px; border: 1px solid var(--border-agp-card); border-radius: 10px; background: var(--bg-surface); }
 .report-card-range { grid-column: 1 / -1; }
-.report-filter-card-title { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
 .report-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
 .report-filter-row > :is(select, input[type="text"]) { flex: 1 1 140px; min-width: 0; max-width: 100%; }
 .report-filter-row input[type="number"] { width: 84px; }
@@ -850,17 +830,17 @@ label {
 }
 
 /* Report filter controls: rounded fields with a clear focus ring */
-.report-filter-card :is(input[type="date"], input[type="text"], input[type="number"], select) {
+:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select) {
   box-sizing: border-box; min-height: 36px; margin: 0; padding: 6px 12px;
   border: 1px solid var(--border-control); border-radius: 8px;
   background-color: var(--bg-surface); color: inherit; font: inherit; font-size: 13px; line-height: 1.3;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.report-filter-card :is(input[type="date"], input[type="text"], input[type="number"], select):hover { border-color: var(--border-menutab, #1f6fc4); }
-.report-filter-card :is(input[type="date"], input[type="text"], input[type="number"], select):focus {
+:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select):hover { border-color: var(--border-menutab, #1f6fc4); }
+:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select):focus {
   outline: none; border-color: var(--border-menutab, #1f6fc4); box-shadow: 0 0 0 3px var(--color-alpha-18);
 }
-.report-filter-card select {
+:is(.report-filter-card, .daily-option-appearance) select {
   appearance: none; -webkit-appearance: none; padding-right: 32px; cursor: pointer; text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center;
@@ -898,43 +878,31 @@ label {
 .report-page .authentication-status .auth-icon { color: var(--text-link); }
 
 /* Report headings and the divider below the filters */
-.report-page .tabplaceholder h2, .report-page .agp-h2 {
-  margin: 0 0 16px; padding-left: 12px; border-left: 4px solid var(--bg-selected, #1f6fc4);
-  font-size: 24px; font-weight: 650; line-height: 1.25; letter-spacing: -.02em;
+.report-page .tabplaceholder h2 {
+  margin: 0 0 20px; padding: 0 0 12px 12px; border-left: 4px solid var(--report-heading-accent); border-bottom: 1px solid var(--border-agp-header); color: var(--text-toolbar-title-h2);
+  font-size: clamp(21px, 3.5vw, 24px); font-weight: 650; line-height: 1.25; letter-spacing: -.02em;
 }
 .report-page .report-divider { height: 1px; margin: 24px 0; border: 0; background: var(--border-agp-card); }
-@media (max-width: 600px) {
-  .report-page .tabplaceholder h2, .report-page .agp-h2 { font-size: 21px; }
-}
 
 /* Day to day: card with the insulin totals across all shown days */
-.daily-total-card { box-sizing: border-box; max-width: 900px; margin: 20px 0; padding: 16px 20px; border: 1px solid var(--border-agp-card); border-radius: 12px; background: var(--bg-surface); }
-.daily-total-title { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.daily-total-card { --report-card-pad: 18px; max-width: 900px; margin: 20px 0; }
 .daily-total-grid, .daily-total-nutrition { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px; }
 .daily-total-item { display: flex; flex-direction: column; min-width: 0; }
-.daily-total-label { font-size: 12px; color: var(--text-classic-muted); }
-.daily-total-value { font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.daily-total-main .daily-total-value { font-size: 30px; }
-.daily-total-note { font-size: 11px; color: var(--text-agp-faint); }
+.daily-total-main .report-stat-value { font-size: 30px; }
 .daily-total-bar { display: flex; height: 12px; margin: 16px 0 4px; overflow: hidden; border-radius: 6px; background: var(--color-alpha-02); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .daily-total-bar-basal { background: #347de1; }
 .daily-total-bar-bolus { background: #925bd7; }
 .daily-total-nutrition { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-agp-card); }
-.daily-total-nutrition .daily-total-value { font-size: 18px; }
+.daily-total-nutrition .report-stat-value { font-size: 18px; }
 .profiles-presets { margin-top: 12px; width: 100%; }
-.profiles-presets th { text-align: left; font-weight: 600; padding: 2px 8px 2px 0; }
 
-/* Responsive reports: every chart scrolls horizontally on its own (like the glucosedistribution tables) instead of the whole report. */
-#percentile-chart, #hourlystats-overviewchart, #agp-chart, #loopalyzer-bg, #loopalyzer-basal, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* Cards and scrolling containers of the reports: a wide chart or table scrolls inside its own card, not the whole report. */
+:where(.report-card) { --report-card-pad: 14px; box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: var(--report-card-pad); border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
+.report-scroll { box-sizing: border-box; max-width: 100%; overflow-x: auto; }
+.report-scroll > table { min-width: 720px; }
 .loopalyzer-svg { min-width: 720px; height: auto; }
-@media print {
-  #percentile-chart, #hourlystats-overviewchart, #agp-chart, #loopalyzer-bg, #loopalyzer-basal, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob, #weektoweekcharts .wtw-card { overflow: visible; }
-}
-
-@media (max-width: 600px) {
-  .percentile-wrap, #dailystats-placeholder .dailystats-card, #hourlystats-placeholder .hourlystats-card { padding: 6px; }
-  .modern-ui .report-page :is(#percentile-placeholder, #dailystats-placeholder, #hourlystats-placeholder) { padding: 10px; }
-}
+@media (max-width: 600px) { :where(.report-card) { --report-card-pad: 8px; } }
+@media print { .report-scroll { overflow: visible; } .report-scroll > table { min-width: 0; } }
 
 /* Period and CGM coverage, shown once above all reports. */
 .report-summary { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
@@ -946,14 +914,13 @@ label {
 @media print { #weektoweekcharts .wtw-chart-date { position: static; width: auto; } }
 
 /* Day to day: display options grouped into a responsive grid, collapsible via <details>. */
+.daily-display-controls { margin-bottom: 16px; }
 .daily-display-controls > summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
 .daily-option-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; margin-top: 8px; }
 .daily-option-group { min-width: 0; margin: 0; padding: 8px 10px; border: 1px solid var(--border-daily-display-controls); border-radius: 8px; }
 .daily-option-group > legend { padding: 0 6px; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); }
 .daily-option-group label { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 0; cursor: pointer; }
-.daily-option-group input[type="checkbox"], .daily-option-group input[type="radio"] { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
-.daily-option-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; }
-.daily-option-field label { min-height: 0; }
+.daily-option-group input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
 .daily-predicted-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-daily-display-controls); }
 .daily-predicted-settings[hidden] { display: none; }
 .daily-predicted-buttons { display: inline-flex; flex-wrap: wrap; gap: 6px; }
@@ -964,7 +931,6 @@ label {
   .daily-option-group label { min-height: 44px; }
 }
 
-.daily-display-controls { margin-bottom: 16px; }
 
 .agp-daily-cell { cursor: pointer; }
 .agp-daily-cell:hover, .agp-daily-cell:focus-visible { border-color: var(--border-menutab, #1f6fc4); outline: none; }
@@ -974,4 +940,19 @@ label {
 .daily-option-appearance { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px 12px; }
 .daily-option-appearance > legend { grid-column: 1 / -1; }
 .daily-option-appearance > label { min-height: 0; cursor: default; }
-.daily-option-appearance > select { box-sizing: border-box; width: 100%; min-height: 36px; }
+.daily-option-appearance > select { width: 100%; }
+
+#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") background-repeat: no-repeat; background-position: right 12px center; }
+
+/* Data tables of the reports, controlled by the classes set in lib/report/report-table.js:
+   .report-table = bordered cells, tinted header, alternating rows and row hover;
+   .report-table-striped = only alternating rows (.report-row-alt) and row hover (tables that keep their own look).
+   Alternating rows: the first data row keeps the normal background, the second is tinted, and so on.
+   Rows are tinted with an inset shadow, so colored cells (hourly basal, success) stay readable. */
+:root { --report-table-border: var(--border-table-classic); --report-table-head: var(--bg-hourly-basal-adjustments-th); --report-table-head-text: var(--text-table-header); --row-zebra: rgba(0, 0, 0, .05); --row-hover: rgba(31, 111, 196, .10); --report-heading-accent: var(--bg-selected, #1f6fc4); }
+.report-table { border-collapse: collapse; font-size: 13px; }
+.report-table :is(th, td) { padding: 8px 10px; border: 1px solid var(--report-table-border); text-align: center; }
+.report-table th { background: var(--report-table-head); color: var(--report-table-head-text); font-weight: 600; }
+:is(.report-table, .report-table-striped) tr.report-row-alt > :is(td, th) { box-shadow: inset 0 0 0 100vmax var(--row-zebra); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:is(.report-table, .report-table-striped) tr:has(> td):hover > :is(td, th) { box-shadow: inset 0 0 0 100vmax var(--row-hover) !important; }
+@media print { :root { --row-hover: transparent; } }

@@ -667,7 +667,7 @@ describe('legacy reports in a real browser', function () {
       await page.clock.setFixedTime(new Date(firstFiveMinutes));
       await page.evaluate(() => window.renderPentagonFixture(1));
       assert.equal(await page.locator('.gd-pentagon-score').count(), 0);
-      assert.match(await page.locator('.gd-pentagon-coverage').textContent(), /100\.0%/);
+      assert.match(await page.locator('.report-note').first().textContent(), /100\.0%/);
       assert.match(await page.locator('.gd-pentagon-message').textContent(), /16 hours 48 minutes/);
       await page.clock.setFixedTime(new Date('2025-01-01T12:00:00Z'));
       await page.evaluate(() => window.renderPentagonFixture());
@@ -751,9 +751,9 @@ describe('legacy reports in a real browser', function () {
         assert.equal(await page.locator('.gd-pentagon-chart svg').isVisible(), true);
         assert.equal(await page.locator('.gd-pentagon-values dd').count(), 5);
         assert.equal(await page.locator('.gd-pentagon-score').textContent(), score);
-        assert.equal(await page.locator('.gd-pentagon-note').first().isVisible(), true);
-        assert.match(await page.locator('.gd-pentagon-note').first().textContent(), /not a validated prediction/);
-        assert.match(await page.locator('.gd-pentagon-legend').textContent(), /Dashed green: reference · Solid yellow: selected data/);
+        assert.equal(await page.locator('.report-note').nth(2).isVisible(), true);
+        assert.match(await page.locator('.report-note').nth(2).textContent(), /not a validated prediction/);
+        assert.match(await page.locator('.report-note').nth(1).textContent(), /Dashed green: reference · Solid yellow: selected data/);
         const styles = await page.locator('.gd-pentagon').evaluate(card => ({
           breakInside: getComputedStyle(card).breakInside,
           reference: getComputedStyle(card.querySelector('.gd-pentagon-reference')).strokeDasharray,

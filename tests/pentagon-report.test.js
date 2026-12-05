@@ -28,10 +28,10 @@ describe('Glucose pentagon report', function () {
     assert.equal($('#pentagon dl dd').length, 5);
     assert.equal($('#pentagon .gd-pentagon-reference').length, 1);
     assert.equal($('#pentagon .gd-pentagon-patient').length, 1);
-    assert.match($('#pentagon .gd-pentagon-coverage').text(), /100\.0%/);
-    assert.match($('#pentagon .gd-pentagon-note').text(), /not a validated prediction/);
-    assert.match($('#pentagon .gd-pentagon-note').first().text(), /extrapolate observed readings to a 24-hour day/);
-    assert.match($('#pentagon .gd-pentagon-note').first().text(), /Missing data may bias/);
+    assert.match($('#pentagon .report-note').text(), /100\.0%/);
+    assert.match($('#pentagon .report-note').text(), /not a validated prediction/);
+    assert.match($('#pentagon .report-note').eq(2).text(), /extrapolate observed readings to a 24-hour day/);
+    assert.match($('#pentagon .report-note').eq(2).text(), /Missing data may bias/);
   });
   it('changes display units without changing the score or polygon', function () {
     render(records(200));
@@ -39,7 +39,7 @@ describe('Glucose pentagon report', function () {
     assert.match($('#pentagon dl dd').last().text(), /^200 mg\/dL$/);
     render(records(200), 'mmol');
     assert.match($('#pentagon dl dd').last().text(), /^11\.1 mmol\/L$/);
-    assert.match($('#pentagon .gd-pentagon-note').first().text(), /3\.9–10\.0 mmol\/L/);
+    assert.match($('#pentagon .report-note').eq(2).text(), /3\.9–10\.0 mmol\/L/);
     assert.equal($('#pentagon .gd-pentagon-score').text(), score);
     assert.equal($('#pentagon .gd-pentagon-patient').attr('points'), polygon);
   });
@@ -57,7 +57,7 @@ describe('Glucose pentagon report', function () {
     try {
       render(records(60).slice(0, 1));
       assert.equal($('#pentagon .gd-pentagon-score').length, 0);
-      assert.match($('#pentagon .gd-pentagon-coverage').text(), /100\.0%/);
+      assert.match($('#pentagon .report-note').text(), /100\.0%/);
       assert.match($('#pentagon .gd-pentagon-message').text(), /16 hours 48 minutes/);
     } finally { Date.now = previousNow; }
   });
@@ -65,7 +65,7 @@ describe('Glucose pentagon report', function () {
     const data = records(100).flatMap(r => [r, {...r, displayTime: new Date(r.displayTime.valueOf() + 60000)}]);
     render(data);
     assert.equal($('#pentagon .gd-pentagon-score').length, 0);
-    assert.match($('#pentagon .gd-pentagon-coverage').text(), /coverage is uncertain/);
+    assert.match($('#pentagon .report-note').text(), /coverage is uncertain/);
     assert.match($('#pentagon .gd-pentagon-message').text(), /overlapping uploads or missing data/);
   });
   it('explains conflicting simultaneous glucose values', function () {
@@ -73,7 +73,7 @@ describe('Glucose pentagon report', function () {
     data.push({...data[50], bgValue: 200});
     render(data);
     assert.equal($('#pentagon .gd-pentagon-score').length, 0);
-    assert.match($('#pentagon .gd-pentagon-coverage').text(), /coverage is uncertain/);
+    assert.match($('#pentagon .report-note').text(), /coverage is uncertain/);
     assert.match($('#pentagon .gd-pentagon-message').text(), /Conflicting glucose readings/);
   });
   it('withholds full-day metrics when hours are filtered and restores them', function () {
@@ -108,7 +108,7 @@ describe('Glucose pentagon report', function () {
     assert.equal($('#pentagon .gd-pentagon-label').eq(1).text(), prefix + source['Glucose variability']);
     assert.equal($('#pentagon .gd-pentagon-label').eq(1).attr('dir'), 'auto');
     assert.equal($('#pentagon img').length, 0, 'Translations are text, never HTML');
-    assert.match($('#pentagon .gd-pentagon-note').text(), /العربية é 👩‍⚕️ <img> PGR is a research metric/);
+    assert.match($('#pentagon .report-note').text(), /العربية é 👩‍⚕️ <img> PGR is a research metric/);
     draw(false);
     const model = require('../lib/report/pentagon'), original = model.calculate;
     try {

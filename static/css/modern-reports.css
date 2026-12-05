@@ -1,6 +1,6 @@
 /* Light analysis surfaces sit above a muted page beneath the shared dark toolbar. */
 .modern-ui.report-ui { background: var(--bg-report-ui); color-scheme: light; }
-.modern-ui .report-page { min-height: 100vh; background: var(--bg-report-ui); color: var(--text-body); color-scheme: light; }
+.modern-ui .report-page { --report-control-height: 32px; --bg-progress-value: var(--text-link); min-height: 100vh; background: var(--bg-report-ui); color: var(--text-body); color-scheme: light; }
 .modern-ui .report-page .toolbar-title h2 { color: var(--text-toolbar-title-h2); }
 .modern-ui .report-page .editor-content { width: 90vw; max-width: 90vw; padding-left: 0; padding-right: 0; background: transparent; }
 .modern-ui .report-page .toolbar-title { width: 90vw; max-width: 90vw; padding-left: 0; padding-right: 0; }
@@ -35,13 +35,12 @@
 .modern-ui .report-page .report-filter-panel[open] > summary { margin-bottom: 8px; border-bottom: 1px solid var(--border-panel); }
 .modern-ui .report-page .report-filter-panel .report-filters-title { display: none; }
 .modern-ui .report-page .report-filters-title { display: block; padding: 0 8px; color: var(--text-label); font-size: 15px; font-weight: 600; }
-.modern-ui .report-page #rp_show { min-width: 140px; min-height: 44px; margin-top: 14px; padding: 10px 16px; border: 1px solid var(--border-tabnav-selected); border-radius: 8px; background: var(--bg-selected); color: var(--text-inverse); font: inherit; font-weight: 650; text-transform: none; cursor: pointer; }
+.modern-ui .report-page #rp_show { min-width: 140px; min-height: var(--report-control-height); margin-top: 14px; padding: 10px 16px; border: 1px solid var(--border-tabnav-selected); border-radius: 8px; background: var(--bg-selected); color: var(--text-inverse); font: inherit; font-weight: 650; text-transform: none; cursor: pointer; }
 .modern-ui .report-page #info { margin-top: 12px; color: var(--text-authentication-status); font-size: 13px; overflow-wrap: anywhere; }
 .modern-ui .report-page .tabplaceholder {
   width: 100%; max-width: 90vw; min-width: 0; padding: 24px; border: 1px solid var(--border-tabplaceholder); border-radius: 12px; box-shadow: 0 3px 14px var(--shadow-tabplaceholder);
   background: var(--bg-surface); color: var(--text-body); color-scheme: light; overflow-x: auto; scrollbar-width: thin;
 }
-.modern-ui .report-page .tabplaceholder h2 { margin: 0 0 18px; color: var(--text-toolbar-title-h2); font-size: 24px; font-weight: 650; letter-spacing: -.025em; }
 .modern-ui .report-page .tabplaceholder :is(h3, h4) { color: var(--text-tabplaceholder-h3); }
 .modern-ui .report-page .tabplaceholder > b { display: inline-block; margin-bottom: 12px; color: var(--text-secondary); font-size: 13px; font-weight: 500; }
 .modern-ui .report-page .tabplaceholder label { display: inline-flex; align-items: center; gap: 4px; margin: 6px 10px 6px 0; font-size: 13px; }
@@ -49,10 +48,10 @@
 .modern-ui .report-page .tabplaceholder :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--text-input); }
 .modern-ui .report-page .tabplaceholder :is(button, input[type="button"]) { border: 1px solid var(--border-tabplaceholder-button); border-radius: 7px; background: var(--bg-surface); color: var(--text-tabplaceholder-button); font: inherit; font-size: 13px; box-shadow: none; }
 .modern-ui .report-page .tabplaceholder a { color: var(--text-link); }
-.modern-ui .report-page .tabplaceholder table { border-collapse: collapse; font-size: 13px; }
-.modern-ui .report-page .tabplaceholder :is(th, td.tdborder) { padding: 10px 8px; border: 1px solid var(--border-tabplaceholder-th); }
-.modern-ui .report-page .tabplaceholder th { background: var(--bg-header); color: var(--text-table-header); font-weight: 600; text-align: left; }
-.modern-ui .report-page .tabplaceholder td { padding: 6px; }
+.modern-ui .report-page .tabplaceholder table:not(.report-table) { border-collapse: collapse; font-size: 13px; }
+.modern-ui .report-page .tabplaceholder table:not(.report-table) :is(th, td.tdborder) { padding: 10px 8px; border: 1px solid var(--border-tabplaceholder-th); }
+.modern-ui .report-page .tabplaceholder table:not(.report-table) th { background: var(--bg-header); color: var(--text-table-header); font-weight: 600; text-align: left; }
+.modern-ui .report-page .tabplaceholder table:not(.report-table) td { padding: 6px; }
 .modern-ui .report-page .tabplaceholder svg { font-family: inherit; }
 .modern-ui .report-page .tabplaceholder .axis text { fill: var(--fill-svg-text); font-size: 11px; }
 .modern-ui .report-page .tabplaceholder .axis :is(path, line) { stroke: var(--stroke-axis-path) !important; }
@@ -62,21 +61,15 @@
 .modern-ui .report-page #treatments-placeholder table { min-width: 1050px; }
 .modern-ui .report-page .tooltip { background: var(--bg-surface); color: var(--text-body); border-color: var(--border-control); }
 /* Distinguish report context, headline measures and chart sections. */
-.modern-ui .report-page .agp-header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-agp-header); }
-.modern-ui .report-page .agp-header h2 { margin-bottom: 10px; }
-.modern-ui .report-page .agp-subhead { color: var(--text-subhead); font-size: 14px; font-weight: 600; }
-.modern-ui .report-page .agp-cgmactive { margin: 6px 0 12px; color: var(--text-agp-cgmactive); font-size: 12px; }
 .modern-ui .report-page #rp_show:hover { background: var(--bg-tabnav-selected); border-color: var(--border-rp-show); }
-.modern-ui .report-page .agp-card { border-color: var(--border-nav); border-radius: 10px; }
-.modern-ui .report-page .agp-card-title { margin: -16px -16px 16px; padding: 12px 16px; border-bottom: 1px solid var(--border-nav); border-radius: 9px 9px 0 0; background: var(--bg-header); color: var(--text-agp-card-title-2); font-size: 14px; font-weight: 700; }
-.modern-ui .report-page .agp-stats-grid { gap: 0 20px; }
-.modern-ui .report-page .agp-stat { min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--border-agp-stat); }
-.modern-ui .report-page .agp-stat-value { color: var(--text-agp-stat-value-2); font-size: 30px; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-.modern-ui .report-page .agp-stat-unit { color: var(--text-agp-stat-unit); font-size: 12px; letter-spacing: 0; }
-.modern-ui .report-page .agp-stat-label { margin-top: 5px; color: var(--text-nav); line-height: 1.4; }
-.modern-ui .report-page .agp-stat-hint { margin-top: 3px; color: var(--text-agp-stat-hint); line-height: 1.4; }
-.modern-ui .report-page .agp-stat:nth-child(n+5) { border-bottom: 0; padding-bottom: 4px; }
-.modern-ui .report-page .agp-stat:nth-child(n+5) .agp-stat-value { color: var(--text-nav); font-size: 22px; }
+.modern-ui .report-page .report-card { border-color: var(--border-nav); border-radius: 10px; }
+.modern-ui .report-page .report-card > h3 { margin: calc(var(--report-card-pad) * -1) calc(var(--report-card-pad) * -1) 16px; padding: 12px var(--report-card-pad); border-bottom: 1px solid var(--border-nav); border-radius: 9px 9px 0 0; background: var(--bg-header); color: var(--text-agp-card-title-2); font-size: 14px; font-weight: 700; }
+.modern-ui .report-page .report-stat-grid { gap: 0 20px; }
+.modern-ui .report-page .report-stat { min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--border-agp-stat); }
+.modern-ui .report-page .report-stat .report-stat-value { color: var(--text-agp-stat-value-2); font-size: 30px; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.modern-ui .report-page .report-stat .report-stat-unit { color: var(--text-agp-stat-unit); font-size: 12px; letter-spacing: 0; }
+.modern-ui .report-page .report-stat .report-stat-label { margin-top: 5px; color: var(--text-nav); line-height: 1.4; }
+.modern-ui .report-page .report-stat .report-stat-hint { margin-top: 3px; color: var(--text-agp-stat-hint); line-height: 1.4; }
 .modern-ui .report-page .agp-tir { gap: 18px; }
 .modern-ui .report-page .agp-tir-bar { height: auto; min-height: 320px; }
 .modern-ui .report-page .agp-tir-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; column-gap: 7px; row-gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--border-agp-stat); }
@@ -87,15 +80,12 @@
 .modern-ui .report-page .agp-tir-range { grid-column: 2 / 4; grid-row: 2; color: var(--text-agp-tir-range); }
 .modern-ui .report-page .agp-tir-time { grid-column: 2 / 4; grid-row: 3; width: auto; margin: 0; color: var(--text-agp-stat-hint); }
 .modern-ui .report-page .agp-target { background: var(--bg-agp-target); border-radius: 6px; }
-.modern-ui .report-page .agp-agp-note, .modern-ui .report-page .agp-daily-caption { color: var(--text-agp-cgmactive); line-height: 1.5; }
+.modern-ui .report-page .report-note { color: var(--text-agp-cgmactive); }
 .modern-ui .report-page #agp-chart svg { width: auto; max-width: none; height: auto; }
 .modern-ui .report-page .agp-daily-cell { padding: 0 4px 4px; border-color: var(--border-agp-header); }
 .modern-ui .report-page .agp-daily-label { margin: 0 -4px 4px; padding: 7px 4px; border-bottom: 1px solid var(--border-agp-daily-label); border-radius: 7px 7px 0 0; background: var(--bg-agp-daily-label); color: var(--text-subhead); }
-.modern-ui .report-page #daytodaycharts .daily-distribution h3 { margin: -16px -16px 10px; padding: 10px 16px; border-bottom: 1px solid var(--border-daily-distribution-section); border-radius: 11px 11px 0 0; background: var(--bg-header); color: var(--text-agp-card-title-2); }
 @media (max-width: 600px) {
-  .modern-ui .report-page .agp-card { padding: 12px; }
-  .modern-ui .report-page .agp-card-title { margin: -12px -12px 12px; padding: 10px 12px; }
-  .modern-ui .report-page .agp-stat-value { font-size: 26px; }
+  .modern-ui .report-page .report-stat .report-stat-value { font-size: 26px; }
   .modern-ui .report-page .agp-tir { gap: 12px; }
 }
 @media (max-width: 600px) {
@@ -104,14 +94,13 @@
   .modern-ui .report-page .report-filters { padding: 12px; }
   .modern-ui .report-page #rp_show { width: 100%; }
   .modern-ui .report-page .tabplaceholder { padding: 16px; }
-  .modern-ui .report-page .tabplaceholder h2 { font-size: 21px; }
 }
 @media print {
   .modern-ui .report-page { background: var(--bg-surface); color: var(--text-default); }
   .modern-ui .report-page :is(#toolbar, .toolbar-title, .editor-navigation, #tabnav, .report-filter-panel, .report-filters, .report-divider, .authentication-status) { display: none !important; }
   .modern-ui .report-page .editor-content { width: 100%; max-width: none; padding: 0; }
   .modern-ui .report-page .tabplaceholder { padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-  .modern-ui .report-page :is(.agp-card-title, .agp-daily-label, .agp-target) { background: var(--bg-surface); }
+  .modern-ui .report-page :is(.report-card > h3, .agp-daily-label, .agp-target) { background: var(--bg-surface); }
 }
 
 /* Report type navigation: a dropdown replaces the tabs on small screens. */
@@ -133,7 +122,7 @@
 .modern-ui .report-page .report-filter-panel[open] > summary::after { transform: rotate(225deg); }
 .modern-ui .report-page .report-filter-panel .report-filters { padding: 0 14px 10px; }
 .modern-ui .report-page #report-filters label :is(input[type="checkbox"], input[type="radio"]) { margin-top: 0; }
-.modern-ui .report-page #rp_show { min-width: 90px; min-height: 32px; margin-top: 6px; padding: 5px 14px; font-size: 13px; }
+.modern-ui .report-page #rp_show { min-width: 90px; min-height: var(--report-control-height); margin-top: 6px; padding: 5px 14px; font-size: 13px; }
 .modern-ui .report-page #info { margin-top: 6px; }
 .modern-ui .report-page #info:empty { display: none; }
 @media (max-width: 600px) {
@@ -155,9 +144,11 @@
 .modern-ui .report-page #daytodaycharts .daily-chart-aside { min-width: 0; padding: 12px; border-left: 1px solid var(--border-aside); background: var(--bg-daytodaycharts-td-daily-chart-aside); }
 .modern-ui .report-page .daily-report-card:has(.daily-chart-aside > div:empty) { grid-template-columns: minmax(0, 1fr); }
 .modern-ui .report-page .daily-chart-aside:has(> div:empty) { display: none; }
-.modern-ui .report-page #daytodaycharts .daily-chart-main { container-type: inline-size; }
-.modern-ui .report-page #daytodaycharts [id^="daytodaychart-"] { min-width: 620px; }
-.modern-ui .report-page .daily-chart-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 10px; }
+.modern-ui .report-page .daily-chart-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+@media screen {
+  .modern-ui .report-page #daytodaycharts [id^="daytodaychart-"] { min-width: 620px; }
+  .modern-ui .report-page .daily-chart-header { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; }
+}
 .modern-ui .report-page #daytodaycharts .daily-chart-header h3 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.02em; color: var(--text-daily-chart-header-h3); }
 .modern-ui .report-page .daily-trend-pill { flex: 0 0 auto; padding: 6px 10px; border: 1px solid var(--border-daily-trend-pill); border-radius: 8px; background: var(--bg-daily-trend-pill); color: var(--text-heading-muted); font-size: 11px; }
 .modern-ui .report-page .daily-trend-pill::before { content: '∿'; margin-right: 7px; color: var(--text-daily-trend-pill); font-size: 20px; line-height: 0; vertical-align: middle; }
@@ -177,17 +168,16 @@
 .modern-ui .report-page .daily-chart-legend :is(.daily-legend-bolus, .daily-legend-carbs)::before { width: 8px; height: 8px; border-radius: 50%; background: var(--bg-daily-legend-basal); }
 .modern-ui .report-page .daily-chart-legend .daily-legend-carbs::before { background: var(--bg-daily-legend-carbs); }
 .modern-ui .report-page #daytodaycharts .daily-distribution { min-width: 0; padding: 0; gap: 10px; align-items: start; }
-.modern-ui .report-page #daytodaycharts .daily-distribution section { padding: 12px; border-color: var(--border-daily-trend-pill); border-radius: 11px; background: linear-gradient(var(--bg-panel), var(--bg-surface) 55%); }
-.modern-ui .report-page #daytodaycharts .daily-distribution h3 { margin: 0 0 8px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-daily-chart-header-h3); font-size: 14px; }
+.modern-ui .report-page #daytodaycharts .daily-distribution > .report-card { --report-card-pad: 12px; background: linear-gradient(var(--bg-panel), var(--bg-surface) 55%); }
 .modern-ui .report-page #daytodaycharts .daily-insulin-body { grid-template-columns: 120px minmax(0, 1fr); gap: 10px; margin-top: 8px; }
 .modern-ui .report-page #daytodaycharts .daily-insulin-ring { width: 120px; height: 120px; margin: 0 auto; }
 .modern-ui .report-page #daytodaycharts .daily-insulin-key { grid-template-columns: 9px minmax(0, 1fr) auto; gap: 7px; font-size: 11px; }
 .modern-ui .report-page #daytodaycharts .daily-insulin-name { color: var(--text-daytodaycharts-daily-insulin-name); }
 .modern-ui .report-page #daytodaycharts .daily-insulin-name small { color: var(--text-daily-insulin-name-small); }
-.modern-ui .report-page #daytodaycharts .daily-carbs-total { grid-column: 2; grid-row: 1 / 3; margin: 0; color: var(--text-daytodaycharts-daily-carbs-total); font-size: 26px; letter-spacing: -1px; }
+.modern-ui .report-page #daytodaycharts .daily-carbs-total { grid-column: 2; grid-row: 2; margin: 0; color: var(--text-daytodaycharts-daily-carbs-total); font-size: 26px; letter-spacing: -1px; }
 .modern-ui .report-page #daytodaycharts .daily-carbs-total > span { color: var(--text-daytodaycharts-daily-carbs-total); font-size: 14px; }
 .modern-ui .report-page #daytodaycharts .daily-macro-totals { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-aside); line-height: 1.6; }
-.modern-ui .report-page .daily-display-controls { padding: 12px 14px; margin-bottom: 16px; border: 1px solid var(--border-daily-display-controls); border-radius: 9px; background: var(--bg-panel); color: var(--text-heading-muted); font-size: 12px; }
+.modern-ui .report-page .daily-display-controls { padding: 12px 14px; border: 1px solid var(--border-daily-display-controls); border-radius: 9px; background: var(--bg-panel); color: var(--text-heading-muted); font-size: 12px; }
 .modern-ui .report-page .daily-display-controls label span { opacity: 1 !important; color: inherit !important; }
 .modern-ui .report-page #daytoday-placeholder > .daily-report-hint, .modern-ui .report-page #daytoday-placeholder > .daily-report-hint + br { display: none; }
 @media (max-width: 1100px) {
@@ -204,8 +194,6 @@
   .modern-ui .report-page #daytodaycharts > .daily-report-card { box-shadow: none; break-inside: avoid; }
   .modern-ui .report-page .daily-display-controls, .modern-ui .report-page .daytoday-glucose-focus { display: none !important; }
   .modern-ui .report-page svg.daily-chart-svg, .modern-ui .report-page .daily-chart-header { min-width: 0; }
-  .modern-ui .report-page #daytodaycharts [id^="daytodaychart-"] { min-width: 0; }
-  .modern-ui .report-page .daily-chart-header { position: static; width: auto; }
   .modern-ui .report-page #daytodaycharts .daily-chart-aside { border-left: 0; border-top: 1px solid var(--border-aside); }
   .modern-ui .report-page #daytodaycharts .daily-distribution { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -214,8 +202,8 @@
 .modern-ui .report-page .daily-treatment.is-selected line { stroke-opacity: .85; }
 
 /* Nutrition is a compact total; secondary breakdowns expand only when needed. */
-.modern-ui .report-page #daytodaycharts .daily-carbs-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 10px 12px; }
-.modern-ui .report-page #daytodaycharts .daily-carbs-card h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: 12px; }
+.modern-ui .report-page #daytodaycharts .daily-carbs-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; }
+.modern-ui .report-page #daytodaycharts .daily-carbs-card > h3 { grid-column: 1 / -1; grid-row: 1; }
 .modern-ui .report-page #daytodaycharts .daily-carbs-card > .daily-summary-caption { grid-column: 1; grid-row: 2; font-size: 10px; line-height: 1.3; }
 .modern-ui .report-page #daytodaycharts .daily-nutrition-details { grid-column: 1 / -1; margin-top: 2px; color: var(--text-daily-summary-caption); font-size: 10px; }
 .modern-ui .report-page #daytodaycharts .daily-nutrition-details summary { min-height: 22px; padding: 3px 0; cursor: pointer; }
@@ -229,7 +217,7 @@
 
 /* Treatments, design A: a dense table with progressive row details. */
 .modern-ui .report-page #treatments-placeholder { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; }
-.modern-ui .report-page #treatments-placeholder > h2 { grid-column: 1; grid-row: 1; margin: 0; }
+.modern-ui .report-page #treatments-placeholder > h2 { grid-column: 1; grid-row: 1; }
 .modern-ui .report-page #treatments-placeholder > .treatment-report-hint { display: none; }
 .modern-ui .report-page #treatments-report { display: contents; }
 .modern-ui .report-page #treatments-report .treatments-period { grid-column: 1; grid-row: 2; color: var(--text-treatments-period); font-size: 13px; }
@@ -254,7 +242,6 @@
 .modern-ui .report-page #treatments-report .treatments-table .treatment-details-heading { color: transparent; padding: 0; font-size: 0; }
 .modern-ui .report-page #treatments-report .treatment-day-row th { padding: 9px 12px; border: 0; border-bottom: 1px solid var(--border-treatment-day-row-th); background: var(--bg-treatment-day-row-th) !important; color: var(--text-treatment-day-row-th); font-size: 12px; font-weight: 650; }
 .modern-ui .report-page #treatments-report .treatment-data-row { height: 42px; background: var(--bg-surface); }
-.modern-ui .report-page #treatments-report .treatment-data-row.treatment-alt { background: var(--bg-menutab); }
 .modern-ui .report-page #treatments-report .treatment-data-row:hover { background: var(--bg-treatment-data-row); }
 .modern-ui .report-page #treatments-report .treatment-data-row td { padding: 7px 10px; border: 0; border-bottom: 1px solid var(--border-treatment-data-row-td); color: var(--text-treatment-data-row-td); line-height: 1.4; overflow-wrap: anywhere; vertical-align: middle; }
 .modern-ui .report-page #treatments-report .treatment-data-row :is(.treatment-col-0, .treatment-col-2, .treatment-col-3, .treatment-col-4, .treatment-col-5, .treatment-col-6) { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -303,5 +290,9 @@
   .modern-ui .report-page :is(.editor-content, .toolbar-title, .authentication-status, #tabnav) { width: 98vw; max-width: 98vw; }
   .modern-ui .report-page :is(.agp-wrap, .report-filter-panel, .tabplaceholder) { max-width: 98vw; }
   .modern-ui .report-page .tabplaceholder { padding: 8px; }
-  .modern-ui .report-page :is(#percentile-placeholder, #dailystats-placeholder, #hourlystats-placeholder) { padding: 8px; }
 }
+
+/* Progress bar: the blue of the pills on a transparent track. The fill covers most of the bar quickly, so the label
+   is styled like the "Show" button (white, same size and weight). */
+.modern-ui .report-page #report-progressbar[role="progressbar"] { box-sizing: border-box; height: var(--report-control-height); border-color: var(--bg-progress-value); border-radius: 8px; background: transparent; }
+.modern-ui .report-page .report-progress-label { line-height: calc(var(--report-control-height) - 2px); color: var(--text-inverse); font-size: 13px; font-weight: 650; }

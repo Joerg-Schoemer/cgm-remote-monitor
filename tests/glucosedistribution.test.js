@@ -76,8 +76,8 @@ describe('glucosedistribution report', function distributionReportTests () {
 
   // Stability tiles: value and unit are separate elements
   function statValue (index) {
-    var tile = $('#glucosedistribution-stability .agp-stat').eq(index);
-    return tile.find('.agp-stat-value').contents().first().text() + ' ' + tile.find('.agp-stat-unit').text();
+    var tile = $('#glucosedistribution-stability .report-stat').eq(index);
+    return tile.find('.report-stat-value').contents().first().text() + ' ' + tile.find('.report-stat-unit').text();
   }
 
   function inRangeReadings () {

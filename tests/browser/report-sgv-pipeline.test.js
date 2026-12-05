@@ -146,7 +146,7 @@ describe('report SGV loading and Daily Stats in a real browser', function () {
               distribution.report(storage, days, options);
               pentagonResult = {
                 score: container.find('.gd-pentagon-score').text(),
-                coverage: container.find('.gd-pentagon-coverage').text(),
+                coverage: container.find('.report-note').first().text(),
                 message: container.find('.gd-pentagon-message').text(),
                 values: container.find('.gd-pentagon-values dd').toArray().map(node => node.textContent)
               };
