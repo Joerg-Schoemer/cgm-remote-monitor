@@ -790,7 +790,6 @@ label {
 .profiles-step-dot { fill: var(--profiles-color); pointer-events: none; }
 .profiles-ranges tr[data-idx] { cursor: default; }
 .profiles-ranges tr.profiles-hl { background: var(--color-alpha-03); }
-.profiles-active-card { margin-top: 16px; margin-bottom: 16px; }
 .profiles-timeline { display: block; max-width: none; }
 #profiles-timeline { overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; }
 .profiles-tl-item { cursor: pointer; --profiles-color: var(--profiles-basal); }
@@ -803,7 +802,6 @@ label {
 .profiles-tl-selected .profiles-tl-dot { stroke: currentColor; stroke-width: 3; }
 .profiles-tl-label-sel { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .profiles-timeline-card { margin-top: 16px; margin-bottom: 16px; }
-.profiles-active-card { margin-top: 16px; }
 .agp-wrap.profiles-wrap, .modern-ui .report-page .agp-wrap.profiles-wrap { width: 100%; max-width: none; }
 .profiles-cards > .agp-card { display: flex; flex-direction: column; }
 .profiles-cards > .agp-card > .profiles-metric-body { flex: 1 1 auto; align-content: space-between; }
