@@ -298,7 +298,7 @@ describe('day-to-day report: events with a duration', function () {
   for (const theme of ['default', 'modern']) {
     it('keeps each day\'s chart and insulin distribution together and scalable for printing in ' + theme, function () {
       render([DAY1, DAY2], [], {theme, insulindistribution: true});
-      const cards = env.document.querySelectorAll('#daytodaycharts > table.daily-report-card.single-page');
+      const cards = env.document.querySelectorAll('#daytodaycharts > div.daily-report-card.single-page');
       assert.equal(cards.length, 2, 'one print unit per day');
       cards.forEach(card => {
         assert.ok(card.querySelector('svg.daily-chart-svg'), 'chart inside the print unit');
@@ -346,7 +346,7 @@ describe('day-to-day report: events with a duration', function () {
     const print = css.slice(css.indexOf('@media print {\n  html, body'));
     assert.match(css, /@page \{ size: landscape; \}/);
     assert.match(print, /\.no-print, \.no-print \*/);
-    assert.match(print, /\.single-page, \.single-page tr \{ break-inside: avoid/);
+    assert.match(print, /\.single-page \{ break-inside: avoid/);
     assert.match(print, /\.daily-chart-svg \{ max-width: 100%; height: auto; \}/);
   });
 

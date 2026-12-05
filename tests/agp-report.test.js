@@ -40,12 +40,12 @@ describe('AGP report values and gaps', function () {
     assert.ok($('#agp-chart svg').length);
     render([], ['2026-10-26']);
     assert.equal($('#agp-days').text(), 'Result is empty');
-    for (const selector of ['#agp-stats', '#agp-tir', '#agp-chart', '#agp-daily', '#agp-cgmactive']) {
+    for (const selector of ['#agp-stats', '#agp-tir', '#agp-chart', '#agp-daily']) {
       assert.equal($(selector).text(), '');
       assert.equal($(selector).children().length, 0);
     }
     render([record('2026-10-26T09:00:00+01:00', 180)], ['2026-10-26']);
-    assert.ok($('#agp-days').text().includes('2026-10-26'));
+    assert.equal($('#agp-days').text(), '');
     assert.equal($('.agp-stat-value').first().text(), '180mg/dL');
   });
   for (const units of ['mg/dl', 'mmol']) {

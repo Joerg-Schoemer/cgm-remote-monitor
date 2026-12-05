@@ -18,7 +18,8 @@ body {
   text-align: center;
 }
 
-#hourly-basal-adjustments { margin-top: 28px; }
+#hourly-basal-adjustments { margin-top: 0; }
+#hourly-basal-adjustments > h2 { margin-top: 0; }
 #hourly-basal-adjustments p { max-width: 95ch; line-height: 1.5; }
 .hourly-basal-unavailable, .hourly-basal-empty { padding: 12px; background: var(--bg-hourly-basal-unavailable); color: var(--text-table-header); border-radius: 7px; }
 .hourly-basal-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
@@ -237,7 +238,12 @@ label {
 #daytodaycharts .daily-carbs-track > span { display: block; height: 100%; border-radius: inherit; background: var(--bg-daily-carbs-track-span); }
 #daytodaycharts .daily-carbs-comparison { margin: 7px 0 0; color: var(--text-caption); font-size: 10px; line-height: 1.5; }
 
-#daytodaycharts > table > tbody > tr > td { vertical-align: top; }
+#daytodaycharts .daily-report-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+#daytodaycharts .daily-chart-main { min-width: 0; overflow-x: auto; container-type: inline-size; }
+/* The date stays at the left edge of the scrolled chart; the host is as wide as the chart so the sticky date has room to travel. */
+#daytodaycharts [id^="daytodaychart-"]:has(> svg:not(.is-modern)) { width: max-content; min-width: 100%; }
+#daytodaycharts .daily-chart-date { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 4px; }
+@media (max-width: 1100px) { #daytodaycharts .daily-report-card { grid-template-columns: minmax(0, 1fr); } }
 #daytodaycharts .daily-macro-totals { margin: 8px 0 0; color: var(--text-caption); font-size: 10px; }
 #daytodaycharts .daily-basal-adjustments { margin-top: 12px; border-top: 1px solid var(--border-daily-basal-adjustments); padding-top: 10px; font-size: 11px; color: var(--text-daily-basal-adjustments); }
 #daytodaycharts .daily-basal-adjustments summary { cursor: pointer; }
@@ -299,14 +305,14 @@ label {
 #daytodaycharts .axis text {  fill: var(--fill-axis-text);  stroke: none;}
 #daytodaycharts .axis path.domain, #daytodaycharts .axis line {  stroke: var(--stroke-axis);  stroke-width: 1;  shape-rendering: crispEdges;}
 #daytodaycharts .high-line {  stroke: var(--stroke-high-line);}
-#daytodaycharts > table {  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-daytodaycharts-table);  padding: 10px 14px;  margin: 0 0 16px 0;  border-collapse: separate;}
+#daytodaycharts > .daily-report-card {  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-daytodaycharts-table);  padding: 10px 14px;  margin: 0 0 16px 0;}
 #daytodaycharts svg rect, #daytodaycharts svg path,#daytodaycharts svg circle, #daytodaycharts svg polyline,#daytodaycharts svg line {  -webkit-print-color-adjust: exact;  print-color-adjust: exact;}
 
 /* Weekly chart styles share the static report stylesheet. */
 #weektoweekcharts {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
 #weektoweekcharts svg {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
 #weektoweekcharts svg text {  fill: var(--fill-axis-text);}
-#weektoweekcharts .wtw-card {  display: inline-block;  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-wtw-card);  padding: 12px 16px;  margin: 8px 0;}
+#weektoweekcharts .wtw-card {  display: block; box-sizing: border-box; max-width: 100%; overflow-x: auto;  background: var(--bg-surface);  border: 1px solid var(--border-card);  border-radius: 12px;  box-shadow: 0 1px 3px var(--shadow-wtw-card);  padding: 12px 16px;  margin: 8px 0;}
 #weektoweekcharts svg rect, #weektoweekcharts svg circle, #weektoweekcharts svg path {  -webkit-print-color-adjust: exact;  print-color-adjust: exact;}
 /* Stable-width daily inspection panel with a single time header and aligned rows. */
 .tooltip.daytoday-reading-tooltip { box-sizing: border-box; width: min(280px, calc(100vw - 16px)); padding: 12px 14px; font-variant-numeric: tabular-nums; }
@@ -338,9 +344,13 @@ label {
   main { padding: 0; }
   .no-print, .no-print *,
   .report-page :is(#toolbar, .toolbar-title, .editor-navigation, #tabnav, .report-filter-panel, .report-filters, .report-divider, .authentication-status) { display: none !important; }
-  .single-page, .single-page tr { break-inside: avoid; page-break-inside: avoid; }
+  .single-page { break-inside: avoid; page-break-inside: avoid; }
   /* Scale the chart down to the page width; without max-width the fixed pixel size would be cut off. */
   .daily-chart-svg { max-width: 100%; height: auto; }
+  #daytodaycharts .daily-chart-date { position: static; width: auto; }
+  /* Insulin distribution and recorded carbs sit side by side below the chart. */
+  #daytodaycharts .daily-report-card { grid-template-columns: minmax(0, 1fr); }
+  #daytodaycharts .daily-distribution { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
 }
 
 /* Shared treatment report rules. */
@@ -378,6 +388,10 @@ label {
 
 /* dailystats report */
 #dailystats-placeholder { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+#dailystats-placeholder .dailystats-card { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
+#dailystats-placeholder .dailystats-scroll { max-width: 100%; overflow-x: auto; }
+#dailystats-placeholder .dailystats-scroll > table { min-width: 720px; }
+@media print { #dailystats-placeholder .dailystats-scroll { overflow: visible; } #dailystats-placeholder .dailystats-scroll > table { min-width: 0; } }
 #dailystats-placeholder .tdborder { width: 80px; border: 1px var(--border-table-classic) solid; margin: 0; padding: 1px; text-align: center; }
 #dailystats-placeholder .tir-bar { width: 140px; height: 16px; border-radius: 4px; overflow: hidden; display: flex; border: 1px solid var(--border-bar); background: var(--bg-surface); }
 #dailystats-placeholder .tdborder.dailystats-date { width: 160px; }
@@ -392,7 +406,11 @@ label {
 #success-placeholder table { width: 100%; }
 
 /* hourlystats report */
-#hourlystats-overviewchart { position: relative; width: 100%; min-width: 6.5in; margin-bottom: 1em; }
+#hourlystats-placeholder .hourlystats-card { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
+#hourlystats-placeholder .hourlystats-scroll { max-width: 100%; overflow-x: auto; }
+#hourlystats-placeholder .hourlystats-scroll > table { min-width: 720px; }
+@media print { #hourlystats-placeholder .hourlystats-scroll { overflow: visible; } #hourlystats-placeholder .hourlystats-scroll > table { min-width: 0; } }
+#hourlystats-overviewchart { position: relative; width: 100%; min-width: 0; }
 #hourlystats-overviewchart svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: block; }
 #hourlystats-overviewchart .hs-grid line { stroke: var(--stroke-grid); shape-rendering: crispEdges; }
 #hourlystats-overviewchart .hs-grid path { stroke: none; }
@@ -408,7 +426,7 @@ label {
 #profiles-chart { width: 100%; height: 100%; }
 
 /* percentile report */
-.percentile-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.percentile-wrap { box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: 14px; border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 #percentile-chart { width: 100%; position: relative; }
 #percentile-chart svg { display: block; }
 #percentile-chart svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -641,7 +659,7 @@ label {
 .calibrations-color-11 { --calibration-color: var(--series-calibrations-color-11); }
 
 /* AGP report */
-#agp-chart svg { max-width: 100%; }
+#agp-chart svg { max-width: none; height: auto; }
 #agp-chart :is(rect, path), #agp-daily rect { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 #agp-chart .agp-axis text { font-size: 11px; fill: var(--fill-agp-axis-text); }
 #agp-chart .agp-axis-label { font-size: 11px; fill: var(--fill-agp-axis-label); text-anchor: middle; }
@@ -905,3 +923,55 @@ label {
 .daily-total-nutrition .daily-total-value { font-size: 18px; }
 .profiles-presets { margin-top: 12px; width: 100%; }
 .profiles-presets th { text-align: left; font-weight: 600; padding: 2px 8px 2px 0; }
+
+/* Responsive reports: every chart scrolls horizontally on its own (like the glucosedistribution tables) instead of the whole report. */
+#percentile-chart, #hourlystats-overviewchart, #agp-chart, #loopalyzer-bg, #loopalyzer-basal, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.loopalyzer-svg { min-width: 720px; height: auto; }
+@media print {
+  #percentile-chart, #hourlystats-overviewchart, #agp-chart, #loopalyzer-bg, #loopalyzer-basal, #loopalyzer-tempbasal, #loopalyzer-iob, #loopalyzer-cob, #weektoweekcharts .wtw-card { overflow: visible; }
+}
+
+@media (max-width: 600px) {
+  .percentile-wrap, #dailystats-placeholder .dailystats-card, #hourlystats-placeholder .hourlystats-card { padding: 6px; }
+  .modern-ui .report-page :is(#percentile-placeholder, #dailystats-placeholder, #hourlystats-placeholder) { padding: 10px; }
+}
+
+/* Period and CGM coverage, shown once above all reports. */
+.report-summary { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.report-summary:empty { display: none; }
+
+/* Week to week: the date stays at the left edge while the chart is scrolled sideways. */
+#weektoweekcharts .wtw-card { container-type: inline-size; }
+#weektoweekcharts .wtw-chart-date { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 4px; }
+@media print { #weektoweekcharts .wtw-chart-date { position: static; width: auto; } }
+
+/* Day to day: display options grouped into a responsive grid, collapsible via <details>. */
+.daily-display-controls > summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.daily-option-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; margin-top: 8px; }
+.daily-option-group { min-width: 0; margin: 0; padding: 8px 10px; border: 1px solid var(--border-daily-display-controls); border-radius: 8px; }
+.daily-option-group > legend { padding: 0 6px; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); }
+.daily-option-group label { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 0; cursor: pointer; }
+.daily-option-group input[type="checkbox"], .daily-option-group input[type="radio"] { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+.daily-option-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; }
+.daily-option-field label { min-height: 0; }
+.daily-predicted-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-daily-display-controls); }
+.daily-predicted-settings[hidden] { display: none; }
+.daily-predicted-buttons { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.daily-predicted-buttons input[type="button"] { min-height: 32px; padding: 4px 10px; cursor: pointer; }
+@media (max-width: 600px) {
+  .daily-option-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .daily-option-appearance { grid-column: 1 / -1; }
+  .daily-option-group label { min-height: 44px; }
+}
+
+.daily-display-controls { margin-bottom: 16px; }
+
+.agp-daily-cell { cursor: pointer; }
+.agp-daily-cell:hover, .agp-daily-cell:focus-visible { border-color: var(--border-menutab, #1f6fc4); outline: none; }
+@media print { .agp-daily-cell { cursor: auto; } }
+
+/* Appearance: labels and dropdowns aligned in two columns. */
+.daily-option-appearance { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+.daily-option-appearance > legend { grid-column: 1 / -1; }
+.daily-option-appearance > label { min-height: 0; cursor: default; }
+.daily-option-appearance > select { box-sizing: border-box; width: 100%; min-height: 36px; }

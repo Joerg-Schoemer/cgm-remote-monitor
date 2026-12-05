@@ -196,8 +196,8 @@ describe('legacy reports in a real browser', function () {
           document.documentElement.classList.toggle('modern-ui', theme === 'modern');
           document.body.classList.add('report-page');
         }, theme);
-        for (const scale of ['rp_log', 'rp_linear']) {
-          await page.locator('#' + scale).check(); await show(page);
+        for (const scale of ['log', 'linear']) {
+          await page.locator('#rp_scale').selectOption(scale); await show(page);
           const text = await page.locator('#daytoday-placeholder').textContent();
           assert.ok(text.includes('Milk now')); assert.ok(text.includes('50 g'));
           assert.ok(text.includes('TDD average: 2.9U'));
