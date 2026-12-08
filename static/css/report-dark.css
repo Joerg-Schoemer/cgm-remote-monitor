@@ -26,6 +26,8 @@
   --rd-out-of-range: #ef5350;
   --rd-insulin: #6f9bff;
   --rd-carbs: #ff8a65;
+  --text-body: var(--rd-text);
+  --bg-surface: var(--rd-surface);
   color-scheme: dark;
 }
 

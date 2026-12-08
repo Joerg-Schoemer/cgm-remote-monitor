@@ -19,7 +19,7 @@ describe('Calibrations report matching and selection', function () {
       report_plugins: {utils: {localeDateTime: date => date.toISOString()}}
     };
     plugin = require('../lib/report_plugins/calibrations')();
-    env.document.getElementById('report').innerHTML = plugin.html(env.window.Nightscout.client);
+    env.document.getElementById('report').appendChild(plugin.html(env.window.Nightscout.client));
   });
   afterEach(function () {
     delete require.cache[require.resolve('../lib/report_plugins/calibrations')];

@@ -18,12 +18,8 @@ body {
   text-align: center;
 }
 
-#hourly-basal-adjustments p { max-width: 95ch; line-height: 1.5; }
 .hourly-basal-unavailable, .hourly-basal-empty { padding: 12px; background: var(--bg-hourly-basal-unavailable); color: var(--text-table-header); border-radius: 7px; }
 .hourly-basal-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
-#hourly-basal-adjustments .hourly-basal-table { width: max-content; min-width: 100%; }
-#hourly-basal-adjustments :is(th, td) { white-space: nowrap; }
-#hourly-basal-adjustments th[scope="row"] { position: sticky; left: 0; z-index: 1; min-width: 120px; white-space: normal; text-align: left; }
 .hourly-basal-table td span { display: block; line-height: 1.6; }
 .hourly-basal-table .basal-net { font-weight: 700; }
 .hourly-basal-table .is-negative .basal-net { color: var(--text-basal-net); }
@@ -33,8 +29,6 @@ body {
 .hourly-basal-average .is-neutral { background: var(--bg-hourly-basal-unavailable); }
 @media print {
   .hourly-basal-scroll { overflow: visible; }
-  #hourly-basal-adjustments th[scope="row"] { position: static; }
-  #hourly-basal-adjustments :is(th, td) { padding: 4px; font-size: 9px; }
 }
 
 #calibrations-placeholder { box-sizing: border-box; min-width: 0; }
@@ -290,7 +284,6 @@ label {
 }
 .agp-daily-cell{border:1px solid var(--border-agp-daily-cell);border-radius:8px;padding:4px;text-align: center;}
 .agp-daily-label{font-size:11px;color:var(--text-agp-daily-label);margin-bottom:2px;font-weight:600;}
-.agp-empty{color:var(--text-agp-faint);font-style:italic;}
 
 
 /* Daily chart typography, framing and print-safe colours. */
@@ -896,7 +889,9 @@ label {
 .daily-total-nutrition .report-stat-value { font-size: 18px; }
 .profiles-presets { margin-top: 12px; width: 100%; }
 
-/* Cards and scrolling containers of the reports: a wide chart or table scrolls inside its own card, not the whole report. */
+/* Cards and scrolling containers of the reports: a wide chart or table scrolls inside its own card, not the whole report.
+   This generic (unscoped) fallback stays for reports that have not yet moved to the
+   `<section class="report">` structure in report-layout.css (REPORTS-concept_DE.md, Abschnitt 4/5). */
 :where(.report-card) { --report-card-pad: 14px; box-sizing: border-box; max-width: 100%; margin: 8px 0 16px; padding: var(--report-card-pad); border: 1px solid var(--border-card); border-radius: 12px; box-shadow: 0 1px 3px var(--shadow-wtw-card); background: var(--bg-surface); }
 .report-scroll { box-sizing: border-box; max-width: 100%; overflow-x: auto; }
 .report-scroll > table { min-width: 720px; }
