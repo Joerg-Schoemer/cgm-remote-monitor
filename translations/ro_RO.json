@@ -552,7 +552,7 @@
     "Mean Hourly Change is a sum of the absolute value of all glucose excursions for the examined period, divided by the number of hours in the period. Lower is better.": "Variația media orară este suma valorilor absolute ale tuturor excursiilor glicemice din perioada examinată, împărțite la numărul de ore din aceeași perioadă. Valorile mici sunt de preferat.",
     "Out of Range RMS is calculated by squaring the distance out of range for all glucose readings for the examined period, summing them, dividing by the count and taking the square root. This metric is similar to in-range percentage but weights readings far out of range higher. Lower values are better.": "RMS în afara tintelor se calculează prin insumarea tuturor ridicărilor la pătrat a distanțelor din afara intervalului pentru toate valorile de glicemie din perioada examinată, care se impart apoi la numarul lor si ulterior se calculează rădăcina pătrată a acestui rezultat. Această măsurătoare este similară cu procentajul în interval, dar cu greutate mai mare pe valorile mai mari. Valorile mai mici sunt mai bune.",
     "GVI (Glycemic Variability Index) and PGS (Patient Glycemic Status) are measures developed by Dexcom, detailed <a href=\"": "GVI (Indexul de Variabilitate Glicemică) și PGS (Starea Glicemică a Pacientului) sunt caracteristici de măsurare inventate de Dexcom, ale căror detalii le găsiți <a href=\"",
-    "\">can be found here</a>.": "\">poate fi găsit aici</a>.",
+    "can be found here": "poate fi găsit aici",
     "Mean Total Daily Change": "Variația medie totală zilnică",
     "Mean Hourly Change": "Variația medie orară",
     "FortyFiveDown": "scădere ușoară",

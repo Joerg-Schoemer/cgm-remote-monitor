@@ -41,6 +41,11 @@ function toCommonJS (code, filename) {
   code = code.replace(new RegExp('^import \\* as (' + IDENT + ') from \'([^\']+)\';', 'gm'), function (match, name, spec) {
     return "const " + name + " = require('" + resolve(spec) + "');";
   });
+  code = code.replace(new RegExp('^import (' + IDENT + ') from \'([^\']+)\';', 'gm'), function (match, name, spec) {
+    // default import of another .svelte component; require resolves it through
+    // the .svelte hook and returns the component function itself
+    return "const " + name + " = require('" + resolve(spec) + "');";
+  });
   code = code.replace(new RegExp('^export default function (' + IDENT + ')?', 'm'), 'module.exports = function');
   return code;
 }

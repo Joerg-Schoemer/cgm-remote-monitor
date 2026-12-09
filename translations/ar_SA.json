@@ -552,7 +552,7 @@
     "Mean Hourly Change is a sum of the absolute value of all glucose excursions for the examined period, divided by the number of hours in the period. Lower is better.": "متوسط إجمالي التغيير اليومي هو مجموع القيمة المطلقة لجميع رحلات السكر خلال الفترة التي تم فحصها، مقسومًا على عدد الساعات خلال الفترة، النسبة الاقل هي الافضل.",
     "Out of Range RMS is calculated by squaring the distance out of range for all glucose readings for the examined period, summing them, dividing by the count and taking the square root. This metric is similar to in-range percentage but weights readings far out of range higher. Lower values are better.": "يتم حساب خارج نطاق الجذر المتوسط المربع من خلال قطع المسافة خارج النطاق لجميع قراءات السكر للفترة موضع البحث، وجمعها وتقسيمها على العد واخذ الجذر التربيعي. هذا المقياس مشابه للنسبة المئوية في النطاق ولكن قراءات الأوزان بعيدة عن النطاق الأعلى. القيم السفلى هي الأفضل.",
     "GVI (Glycemic Variability Index) and PGS (Patient Glycemic Status) are measures developed by Dexcom, detailed <a href=\"": "مؤشر تقلب نسبة السكر في الدم وحالة نسبة السكر في الدم الخاصة بالمريض هي مقاييس تم تطويرها بواسطة ديكسكوم، بالتفصيل <a href = \"",
-    "\">can be found here</a>.": "\">يمكن إيجادها هنا</a>.",
+    "can be found here": "يمكن إيجادها هنا",
     "Mean Total Daily Change": "متوسط إجمالي التغيير اليومي",
     "Mean Hourly Change": "متوسط التغير فى الساعة",
     "FortyFiveDown": "انخفاض طفيف",

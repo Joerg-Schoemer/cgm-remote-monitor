@@ -552,7 +552,7 @@
     "Mean Hourly Change is a sum of the absolute value of all glucose excursions for the examined period, divided by the number of hours in the period. Lower is better.": "Az átlagos óránkénti változás a vizsgált időszak összes glükóz elmozdulásai abszolút értékének összege, elosztva az időszak óráinak számával. A kisebb érték a jobb.",
     "Out of Range RMS is calculated by squaring the distance out of range for all glucose readings for the examined period, summing them, dividing by the count and taking the square root. This metric is similar to in-range percentage but weights readings far out of range higher. Lower values are better.": "A tartományon kívüli RMS számítása: a vizsgált időszak összes glükózértékének tartományon kívüli távolsága négyzetre lesz emelve, összegzve, elosztva a glükózértékek számával, és négyzetgyököt vonva belőle. Ez a mutató hasonló a tartományon belül töltött százalékhoz, de jobban súlyozza a tartománytól távolabbi értékeket. A kisebb érték jobb.",
     "GVI (Glycemic Variability Index) and PGS (Patient Glycemic Status) are measures developed by Dexcom, detailed <a href=\"": "A GVI (glikémiás variabilitási index) és a PGS (páciens glikémiás állapota) a Dexcom által kifejlesztett mennyiségek; ld. részletesen <a href = \"",
-    "\">can be found here</a>.": "\">itt találhatóak</a>.",
+    "can be found here": "itt találhatóak",
     "Mean Total Daily Change": "Átlagos teljes napi változás",
     "Mean Hourly Change": "Átlagos óránkénti változás",
     "FortyFiveDown": "kissé esik",

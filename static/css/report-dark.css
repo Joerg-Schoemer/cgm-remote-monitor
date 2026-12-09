@@ -139,9 +139,7 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 #dailystats-placeholder .tir-bar-svg rect.tir-bar-bg { fill: var(--rd-surface-2); stroke: var(--rd-faint); }
 #success-placeholder .bad { background-color: var(--rd-bg-bad); }
 #success-placeholder .good { background-color: var(--rd-bg-good); }
-.gd-wrap { color: var(--rd-text); }
 .report-card { background: var(--rd-surface); border-color: var(--rd-border); box-shadow: none; }
-.gd-vbar { border-color: var(--rd-faint); }
 #calibrations-list :is(th, td) { border-bottom-color: var(--rd-border); }
 #calibrations-list th { background: var(--rd-surface-2); color: var(--rd-muted); }
 .calibrations-details, #calibrations-status { color: var(--rd-muted); }
@@ -262,13 +260,6 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 
 /* Distribution pie and glucose pentagon. */
 .report-distribution-pie text { fill: var(--rd-text-strong); stroke: var(--rd-surface); }
-.gd-pentagon, .gd-pentagon-label { color: var(--rd-text); }
-.gd-pentagon-score, .modern-ui .report-page .gd-pentagon .report-stat .report-stat-value { color: var(--rd-text-strong); }
-.gd-pentagon-outline { stroke: var(--rd-stroke-gd-pentagon-outline); }
-.gd-pentagon-axis { stroke: var(--rd-stroke-gd-pentagon-axis); }
-.gd-pentagon-reference { stroke: var(--rd-stroke-gd-pentagon-reference); }
-.gd-pentagon-patient { stroke: var(--rd-stroke-gd-pentagon-patient); }
-.gd-pentagon-overflow { fill: var(--rd-fill-gd-pentagon-overflow); }
 
 /* AGP. */
 .agp-wrap { color: var(--rd-text); }
@@ -420,9 +411,7 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 .daily-total-bar { background: var(--rd-surface-3); }
 .daily-total-nutrition { border-top-color: var(--rd-border); }
 
-
-#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") background-repeat: no-repeat; background-position: right 12px center; }
-
+#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 
 :root {
   --border-agp-header: var(--rd-border);

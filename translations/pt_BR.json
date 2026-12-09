@@ -552,7 +552,7 @@
     "Mean Hourly Change is a sum of the absolute value of all glucose excursions for the examined period, divided by the number of hours in the period. Lower is better.": "Mudança Diária Média é uma soma do valor absoluto de todas as medicões de glicose para o período examinado, dividido pelo número de dias. Mais baixo é melhor.",
     "Out of Range RMS is calculated by squaring the distance out of range for all glucose readings for the examined period, summing them, dividing by the count and taking the square root. This metric is similar to in-range percentage but weights readings far out of range higher. Lower values are better.": "O RMS fora do intervalo é calculado pela raiz quadrada da distância fora do intervalo para todas as leituras de glicemia para o período examinado. somando as leituras, dividindo pela contagem e pegando a raiz quadrada. Esta métrica é semelhante à porcentagem dentro do intervalo, mas os pesos nas leituras mais altas. Os valores mais baixos são melhores.",
     "GVI (Glycemic Variability Index) and PGS (Patient Glycemic Status) are measures developed by Dexcom, detailed <a href=\"": "GVI (Indice de Variabilidade Glicêmica) e PGS (estado glicêmico do paciente) são medidas desenvolvidas por Dexcom, detalhado <a href=\"",
-    "\">can be found here</a>.": "\">pode ser encontrado aqui</a>.",
+    "can be found here": "pode ser encontrado aqui",
     "Mean Total Daily Change": "Mudança Total Diária Média",
     "Mean Hourly Change": "Mudança média de hora",
     "FortyFiveDown": "ligeira descida",

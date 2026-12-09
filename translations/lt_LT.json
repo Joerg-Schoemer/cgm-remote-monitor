@@ -554,7 +554,7 @@
     "Mean Hourly Change is a sum of the absolute value of all glucose excursions for the examined period, divided by the number of hours in the period. Lower is better.": "Vidutinis valandinis pokytis – tai visų nagrinėjamo laikotarpio gliukozės nukrypimų absoliučių reikšmių suma, padalyta iš laikotarpio valandų skaičiaus. Mažiau yra geriau.",
     "Out of Range RMS is calculated by squaring the distance out of range for all glucose readings for the examined period, summing them, dividing by the count and taking the square root. This metric is similar to in-range percentage but weights readings far out of range higher. Lower values are better.": "RMS už intervalo ribų skaičiuojamas taip: kiekvienam nagrinėjamo laikotarpio gliukozės matavimui atstumas už ribų pakeliamas kvadratu, viskas sudedama, padalijama iš matavimų skaičiaus ir ištraukiama kvadratinė šaknis. Šis rodiklis panašus į buvimo intervale procentą, bet stipriau įvertina matavimus, kurie yra toli už ribų. Mažesnės reikšmės yra geresnės.",
     "GVI (Glycemic Variability Index) and PGS (Patient Glycemic Status) are measures developed by Dexcom, detailed <a href=\"": "GVI (glikemijos variabilumo indeksas) ir PGS (paciento glikemijos būklė) yra Dexcom sukurti rodikliai, išsamiau <a href=\"",
-    "\">can be found here</a>.": "\">rasite čia</a>.",
+    "can be found here": "rasite čia",
     "Mean Total Daily Change": "Vidutinis bendras dienos pokytis",
     "Mean Hourly Change": "Vidutinis valandinis pokytis",
     "FortyFiveDown": "šiek tiek krenta",
