@@ -47,7 +47,15 @@ const {entries, output, measure} = require('../tools/measure-page-bundles');
 // existing allowances hold (72,778 reports / 414,235 combined).
 // Loopalyzer uses the same isolated model: +14 reports gzip bytes
 // (72,792 reports / 414,249 combined), with no change to these limits.
-const limits = {app: 349000, reports: 73033, admin: 8500, profile: 7100, food: 5700, clock: 63043};
+// Svelte 5 report-view migration (a22f9ae99 migrate to svelte, 964328deb use
+// svelte as much as possible) pulls the Svelte client runtime into the reports
+// entry. Clean production build on Node 26.14.0/zlib 1.2.12: reports gzip
+// 72,792 -> 106,387 bytes (+33,595), webpack's own perf report shows the svelte
+// internals (index.js + 51 modules, reactivity/batch.js, runtime.js) as the
+// bundle's largest modules. Move only the reports allowance by that measured
+// cost, preserving the prior 340-byte headroom; all other artifacts and limits,
+// including the combined total, stay fixed. See docs/audits/svelte-reports-bundle.json.
+const limits = {app: 349000, reports: 106727, admin: 8500, profile: 7100, food: 5700, clock: 63043};
 
 describe('Production page bundle resource budgets', function () {
   let measurements;

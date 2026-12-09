@@ -13,34 +13,50 @@
  * Called from tests/hooks.js (see `--require ./tests/hooks.js` in package.json).
  */
 
-var Module = require('module');
-var fs = require('fs');
-var path = require('path');
-var crypto = require('crypto');
-var compiler = require('svelte/compiler');
+const Module = require('module');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const compiler = require('svelte/compiler');
 
 // Svelte's client output is ESM. Rewrite the few import/export forms it emits
-// into CommonJS so `require()` can load it.
-var IDENT = '[A-Za-z_$][\\w$]*';
-function toCommonJS (code) {
-  code = code.replace(/^import '([^']+)';/gm, "require('$1');");
-  code = code.replace(new RegExp('^import \\* as (' + IDENT + ') from \'([^\']+)\';', 'gm'), "const $1 = require('$2');");
+// into CommonJS so `require()` can load it. Relative specifiers are resolved
+// against the *source* .svelte file, because the compiled output is cached in a
+// different directory (node_modules/.cache) where `../d3.mjs` etc. would not
+// resolve. Bare specifiers (svelte internals) are left alone.
+const IDENT = '[A-Za-z_$][\\w$]*';
+
+function relativeSpecifier (spec) {
+  return typeof spec === 'string' && (spec[0] === '.' || spec.indexOf('node_modules') === 0);
+}
+function toCommonJS (code, filename) {
+  const base = path.dirname(filename);
+  const resolve = function (spec) {
+    if (!relativeSpecifier(spec)) return spec;
+    return path.resolve(base, spec);
+  };
+  code = code.replace(/^import '([^']+)';/gm, function (match, spec) {
+    return "require('" + resolve(spec) + "');";
+  });
+  code = code.replace(new RegExp('^import \\* as (' + IDENT + ') from \'([^\']+)\';', 'gm'), function (match, name, spec) {
+    return "const " + name + " = require('" + resolve(spec) + "');";
+  });
   code = code.replace(new RegExp('^export default function (' + IDENT + ')?', 'm'), 'module.exports = function');
   return code;
 }
 
 function compileAndCache (module, filename) {
-  var source = fs.readFileSync(filename, 'utf8');
-  var out = compiler.compile(source, { generate: 'client', css: 'injected' });
+  const source = fs.readFileSync(filename, 'utf8');
+  const out = compiler.compile(source, {generate: 'client', css: 'injected'});
 
-  var svelteRoot = path.dirname(require.resolve('svelte/package.json'));
-  var cacheDir = path.join(path.dirname(svelteRoot), '.cache', 'ns-svelte-test');
+  const svelteRoot = path.dirname(require.resolve('svelte/package.json'));
+  const cacheDir = path.join(path.dirname(svelteRoot), '.cache', 'ns-svelte-test');
   fs.mkdirSync(cacheDir, { recursive: true });
-  var tmp = path.join(cacheDir, crypto.createHash('md5').update(filename).digest('hex') + '.cjs');
-  fs.writeFileSync(tmp, toCommonJS(out.js.code));
+  const tmp = path.join(cacheDir, crypto.createHash('md5').update(filename).digest('hex') + '.cjs');
+  fs.writeFileSync(tmp, toCommonJS(out.js.code, filename));
 
   delete require.cache[tmp];
-  var loaded = require(tmp);
+  const loaded = require(tmp);
   // svelte-loader exports the component as the module default. Keep that
   // contract here so `require('...view.svelte').default` works like in the
   // webpack bundle.
@@ -57,7 +73,7 @@ module.exports.install = function install () {
 
   // plug-in html() functions do `require('../report/svelte-mount')`; in tests
   // that must resolve to the jsdom node mount (a plain CJS function).
-  var mountPath = require.resolve('../lib/report/svelte-mount');
+  const mountPath = require.resolve('../lib/report/svelte-mount');
   require.cache[mountPath] = {
     id: mountPath,
     filename: mountPath,

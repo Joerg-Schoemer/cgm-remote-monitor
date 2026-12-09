@@ -18,7 +18,7 @@ var path = require('path');
 // which the browser provides as globals but plain jsdom installs do not.
 function installConstructorGlobals () {
   var w = (typeof window !== 'undefined' && window) || (global && global.window);
-  ['Element', 'Node', 'Text', 'DocumentFragment', 'HTMLElement', 'Comment', 'CharacterData', 'Range']
+  ['Element', 'Node', 'Text', 'DocumentFragment', 'HTMLElement', 'Comment', 'CharacterData', 'Range', 'customElements']
     .forEach(function (name) {
       if (typeof global[name] === 'undefined' && w && w[name]) {
         try { global[name] = w[name]; } catch { /* non-configurable global */ }
@@ -38,6 +38,10 @@ module.exports = function mountSvelte (Component, props) {
   var client = require(path.join(svelteRoot, 'src/index-client.js'));
 
   var container = document.createElement('div');
-  client.mount(Component, { target: container, props: props || {} });
-  return container.firstElementChild || container;
+  var instance = client.mount(Component, { target: container, props: props || {} });
+  var node = container.firstElementChild || container;
+  // Match lib/report/svelte-mount.js so a presenter can push data into the
+  // mounted instance through `.svelteInstance` (setStats/setBasal, etc.).
+  node.svelteInstance = instance;
+  return node;
 };

@@ -136,18 +136,12 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 .treatments-classic-header > th { background: var(--rd-surface-3); }
 .treatments-classic-day { background: var(--rd-surface-2); }
 .rped-bgsource.icon-sort-numeric { color: var(--rd-insulin); }
-#dailystats-placeholder .tir-bar { background: var(--rd-surface-2); border-color: var(--rd-faint); }
+#dailystats-placeholder .tir-bar-svg rect.tir-bar-bg { fill: var(--rd-surface-2); stroke: var(--rd-faint); }
 #success-placeholder .bad { background-color: var(--rd-bg-bad); }
 #success-placeholder .good { background-color: var(--rd-bg-good); }
 .gd-wrap { color: var(--rd-text); }
 .report-card { background: var(--rd-surface); border-color: var(--rd-border); box-shadow: none; }
 .gd-vbar { border-color: var(--rd-faint); }
-.hourly-basal-unavailable, .hourly-basal-empty { background: var(--rd-surface-2); color: var(--rd-muted); }
-.hourly-basal-table .is-negative .basal-net { color: var(--rd-text-basal-net); }
-.hourly-basal-table .is-positive .basal-net { color: var(--rd-text-is-positive-basal-net); }
-.hourly-basal-average .is-negative { background: var(--rd-bg-is-negative); }
-.hourly-basal-average .is-positive { background: var(--rd-bg-is-positive); }
-.hourly-basal-average .is-neutral { background: var(--rd-surface-2); }
 #calibrations-list :is(th, td) { border-bottom-color: var(--rd-border); }
 #calibrations-list th { background: var(--rd-surface-2); color: var(--rd-muted); }
 .calibrations-details, #calibrations-status { color: var(--rd-muted); }
@@ -175,13 +169,11 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 .report-axis { color: var(--rd-axis-text); }
 :is(.daily-chart-svg, #weektoweekcharts, #calibrations-chart, #hourlystats-overviewchart) .daily-chart-background { fill: var(--rd-surface); }
 #daytodaycharts .axis text, #weektoweekcharts .axis text, #calibrations-chart .axis text, #weektoweekcharts svg text,
-#hourlystats-overviewchart :is(.hs-axis text, .hs-axis-label),
 #percentile-chart :is(.percentile-axis text, .percentile-axis-label) { fill: var(--rd-axis-text); }
 #daytodaycharts .axis path.domain, #daytodaycharts .axis line, #daytodaycharts .axis, #weektoweekcharts .axis, #calibrations-chart .axis,
-#hourlystats-overviewchart .hs-axis path, #hourlystats-overviewchart .hs-axis line,
 #percentile-chart .percentile-axis :is(.tick line, .domain) { stroke: var(--rd-axis); }
 #daytodaycharts .high-line, :is(#calibrations-chart, #weektoweekcharts) .high-line,
-#hourlystats-overviewchart .hs-grid line, #percentile-chart .percentile-grid line { stroke: var(--rd-grid); }
+#percentile-chart .percentile-grid line { stroke: var(--rd-grid); }
 #agp-chart .agp-axis text { fill: var(--rd-axis-text); }
 #agp-chart .agp-axis-label { fill: var(--rd-faint); }
 
@@ -261,11 +253,6 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 #calibrations-chart .calibrations-point { stroke: var(--rd-surface); }
 
 /* Hourly statistics and percentile. */
-.hourlystats-tooltip { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); box-shadow: 0 2px 6px #0008; }
-#hourlystats-overviewchart .hs-range-neutral { --hs-stroke: var(--rd-basal); --hs-fill: var(--rd-series-hs-fill-neutral); }
-#hourlystats-overviewchart .hs-range-low { --hs-fill: var(--rd-series-hs-fill-low); }
-#hourlystats-overviewchart .hs-range-high { --hs-fill: var(--rd-series-hs-fill-high); }
-#hourlystats-overviewchart .hs-range-inrange { --hs-stroke: var(--rd-series-glucose-in-range); --hs-fill: var(--rd-series-hs-fill-inrange); }
 #percentile-chart .percentile-target-band, #agp-chart .percentile-target-band { fill: var(--fill-target-band-dark); }
 #agp-daily .percentile-target-band { fill: var(--rd-fill-percentile-target-band); }
 #percentile-chart .percentile-median, #agp-chart :is(.agp-median, .agp-target-line), #agp-daily .agp-daily-line { stroke: var(--rd-basal); }
@@ -437,4 +424,16 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 #daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") background-repeat: no-repeat; background-position: right 12px center; }
 
 
-:root { --border-agp-header: var(--rd-border); --text-toolbar-title-h2: var(--rd-text-strong); --report-heading-accent: var(--rd-accent); --text-secondary: var(--rd-muted); --border-daily-display-controls: var(--rd-border); --report-table-border: var(--rd-border-strong); --report-table-head: var(--rd-surface-2); --report-table-head-text: var(--rd-muted); --row-zebra: rgba(255, 255, 255, .045); --row-hover: rgba(121, 176, 255, .14); }
+:root {
+  --border-agp-header: var(--rd-border);
+  --text-toolbar-title-h2: var(--rd-text-strong);
+  --report-heading-accent: var(--rd-accent);
+  --text-secondary: var(--rd-muted);
+  --border-daily-display-controls: var(--rd-border);
+  --report-table-border: var(--rd-border-strong);
+  --border-report-bordered-table: var(--rd-border-strong);
+  --report-table-head: var(--rd-surface-2);
+  --report-table-head-text: var(--rd-muted);
+  --row-zebra: rgba(255, 255, 255, .045);
+  --row-hover: rgba(121, 176, 255, .14);
+}
