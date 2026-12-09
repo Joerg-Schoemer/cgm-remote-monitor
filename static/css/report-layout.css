@@ -32,7 +32,8 @@
 
 /* Breite Inhalte scrollen in der Karte, nicht die Seite */
 .report .report-scroll { max-width: 100%; overflow-x: auto; }
-.report .report-scroll > table { min-width: 720px; }
+.report .report-scroll > figure { margin: 0; }
+.report .report-scroll > table, .report .report-scroll > figure { min-width: 720px; }
 
 /* Tabellen */
 .report table { border-collapse: collapse; width: 100%; }

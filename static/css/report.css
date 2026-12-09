@@ -2,7 +2,6 @@
 @import url("/css/open-sans-font.css");
 @import url("/glyphs/css/fontello.css");
 
-
 html, body {
   height: 100%;
   margin: 0;
@@ -16,19 +15,6 @@ body {
 
 .centeraligned {
   text-align: center;
-}
-
-.hourly-basal-unavailable, .hourly-basal-empty { padding: 12px; background: var(--bg-hourly-basal-unavailable); color: var(--text-table-header); border-radius: 7px; }
-.hourly-basal-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
-.hourly-basal-table td span { display: block; line-height: 1.6; }
-.hourly-basal-table .basal-net { font-weight: 700; }
-.hourly-basal-table .is-negative .basal-net { color: var(--text-basal-net); }
-.hourly-basal-table .is-positive .basal-net { color: var(--text-is-positive-basal-net); }
-.hourly-basal-average .is-negative { background: var(--bg-is-negative); }
-.hourly-basal-average .is-positive { background: var(--bg-is-positive); }
-.hourly-basal-average .is-neutral { background: var(--bg-hourly-basal-unavailable); }
-@media print {
-  .hourly-basal-scroll { overflow: visible; }
 }
 
 #calibrations-placeholder { box-sizing: border-box; min-width: 0; }
@@ -82,8 +68,6 @@ body {
 .report-chart-style input { margin: 0; }
 .report-distribution-pie { display: block; flex: 0 0 auto; align-self: center; max-width: 100%; }
 .report-distribution-pie text { fill: var(--fill-report-distribution-pie-text); font-size: 13px; font-weight: bold; paint-order: stroke; stroke: var(--stroke-halo); stroke-width: 2px; }
-.daily-stats-chart { min-width: 140px; }
-.daily-stats-chart .report-distribution-pie { margin: 0 auto; }
 .report-distribution-pie path { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* Colour bands shared by the bar and pie styles of the distribution charts */
 .report-band-low { --band-color: var(--color-red-11); }
@@ -285,7 +269,6 @@ label {
 .agp-daily-cell{border:1px solid var(--border-agp-daily-cell);border-radius:8px;padding:4px;text-align: center;}
 .agp-daily-label{font-size:11px;color:var(--text-agp-daily-label);margin-bottom:2px;font-weight:600;}
 
-
 /* Daily chart typography, framing and print-safe colours. */
 #daytoday-placeholder {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
 #daytodaycharts text, #daytodaycharts svg text {  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
@@ -370,32 +353,12 @@ label {
 .gd-pentagon svg polygon, .gd-pentagon svg circle { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media print { .gd-pentagon { break-inside: avoid; } }
 
-/* dailystats report */
-#dailystats-placeholder { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-#dailystats-placeholder .tdborder { width: 80px; }
-#dailystats-placeholder .tir-bar { width: 140px; height: 16px; border-radius: 4px; overflow: hidden; display: flex; border: 1px solid var(--border-bar); background: var(--bg-surface); }
-#dailystats-placeholder .tdborder.dailystats-date { width: 160px; }
-#dailystats-placeholder .tir-seg { width: var(--pct, 0); height: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
 /* success report */
 #success-placeholder .bad { background-color: var(--bg-bad); }
 #success-placeholder .good { background-color: var(--bg-classic-tab); }
 #success-placeholder th:first-child { width: 30%; }
 #success-placeholder th { width: 10%; }
 #success-placeholder table { width: 100%; }
-
-/* hourlystats report */
-#hourlystats-overviewchart { position: relative; width: 100%; min-width: 0; }
-#hourlystats-overviewchart svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: block; }
-#hourlystats-overviewchart .hs-grid line { stroke: var(--stroke-grid); shape-rendering: crispEdges; }
-#hourlystats-overviewchart .hs-grid path { stroke: none; }
-#hourlystats-overviewchart .hs-axis text { fill: var(--fill-axis-text); font-size: 11px; }
-#hourlystats-overviewchart .hs-axis path, #hourlystats-overviewchart .hs-axis line { stroke: var(--stroke-axis); shape-rendering: crispEdges; }
-#hourlystats-overviewchart .hs-axis-label { fill: var(--fill-axis-text); font-size: 11px; text-anchor: middle; }
-.hourlystats-tooltip { position: absolute; pointer-events: none; background: var(--bg-surface); border: 1px solid var(--border-hourlystats-tooltip); border-radius: 4px; box-shadow: 0 2px 6px var(--shadow-hourlystats-tooltip); padding: 6px 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; color: var(--text-hourlystats-tooltip); white-space: nowrap; z-index: 1000; display: none; }
-#hourlystats-placeholder td { text-align: center; }
-#hourlystats-overviewchart .hs-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.hourlystats-table { width: 100%; }
 
 /* profiles report */
 #profiles-chart { width: 100%; height: 100%; }
@@ -676,13 +639,6 @@ label {
 #weektoweekcharts .wtw-sample { stroke: var(--wtw-day); stroke-width: 1; }
 /* Meter readings keep their dark, thicker outline. */
 #weektoweekcharts .wtw-sample.is-mbg { opacity: 100%; stroke: var(--stroke-sample); stroke-width: 2; }
-#hourlystats-overviewchart .hs-hour :is(.hs-whisker, .hs-box, .hs-median) { stroke: var(--hs-stroke); stroke-width: 1.25; }
-#hourlystats-overviewchart .hs-hour .hs-median { stroke-width: 2; }
-#hourlystats-overviewchart .hs-hour .hs-box { fill: var(--hs-fill); }
-#hourlystats-overviewchart .hs-range-neutral { --hs-stroke: var(--series-basal); --hs-fill: var(--series-hs-fill-neutral); }
-#hourlystats-overviewchart .hs-range-low { --hs-stroke: var(--series-hs-stroke-low); --hs-fill: var(--series-hs-fill-low); }
-#hourlystats-overviewchart .hs-range-high { --hs-stroke: var(--series-hs-stroke-high); --hs-fill: var(--series-hs-fill-high); }
-#hourlystats-overviewchart .hs-range-inrange { --hs-stroke: var(--series-hs-stroke-inrange); --hs-fill: var(--series-hs-fill-inrange); }
 #percentile-chart .percentile-grid line { stroke: var(--stroke-grid); stroke-width: 1; }
 #percentile-chart .percentile-axis :is(.tick line, .domain) { stroke: var(--stroke-axis); }
 #percentile-chart :is(.percentile-median, .percentile-target-line, .percentile-hover-line) { fill: none; stroke-width: 1; }
@@ -926,7 +882,6 @@ label {
   .daily-option-group label { min-height: 44px; }
 }
 
-
 .agp-daily-cell { cursor: pointer; }
 .agp-daily-cell:hover, .agp-daily-cell:focus-visible { border-color: var(--border-menutab, #1f6fc4); outline: none; }
 @media print { .agp-daily-cell { cursor: auto; } }
@@ -937,7 +892,7 @@ label {
 .daily-option-appearance > label { min-height: 0; cursor: default; }
 .daily-option-appearance > select { width: 100%; }
 
-#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") background-repeat: no-repeat; background-position: right 12px center; }
+#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 
 /* Data tables of the reports, controlled by the classes set in lib/report/report-table.js:
    .report-table = bordered cells, tinted header, alternating rows and row hover;
