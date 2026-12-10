@@ -29,10 +29,6 @@
   }
 </script>
 
-<style>
-  .daily-stats-chart { min-width: 140px; display: flex; justify-content: center; }
-</style>
-
 <section class="report" data-report="dailystats">
   <header>
     <h2>{translate('Daily stats report')}</h2>
@@ -41,7 +37,7 @@
   <div class="report-grid">
     <div class="report-card" data-span="full">
       <div class="report-scroll" id="dailystats-report">
-        <table class="centeraligned report-table">
+        <table class="report-table">
           <thead>
             <tr>
               <th></th>
@@ -62,13 +58,13 @@
             </tr>
           </thead>
           <tbody>
-            {#each rows as row, index (row.date)}
-              <tr class="{index % 2 === 1 ? 'report-row-alt' : ''}">
+            {#each rows as row (row.date)}
+              <tr>
                 {#if row.noData}
                   <td>{row.date.toLocaleString(undefined, formatOptions)}</td>
                   <td colspan="10">{translate('No data available')}</td>
                 {:else}
-                  <td class="daily-stats-chart">
+                  <td>
                     {#if selectedStyle === 'pie'}
                       <DonutChart bands={row.bands} size={64} label={translate('Glucose distribution')} innerRadius={0} />
                     {:else}

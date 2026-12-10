@@ -68,7 +68,10 @@
 
   const CENTER = [150, 150];
   const RADIUS = 140;
-  const OUTLINE = [76, 76, 76, 76, 76];
+  const CHORD = 76;
+  const OUTLINE = Array(5).fill(CHORD);
+  const INLINE = Array(5).fill(CHORD / 2);
+  const INNER_LINE = Array(5).fill(CHORD / 4);
 
   function pentPoint (index, distance) {
     const angle = index * Math.PI * 2 / 5;
@@ -81,6 +84,8 @@
   }
 
   const pentOutline = $derived(pentPolygon(OUTLINE));
+  const pentInline = $derived(pentPolygon(INLINE));
+  const pentInnerLine = $derived(pentPolygon(INNER_LINE));
   const pentReference = $derived(pentagon.reference ? pentPolygon(pentagon.reference) : '');
   const pentPatient = $derived(pentagon.axes ? pentPolygon(pentagon.axes) : '');
   const pentAxisEnd = $derived(Array.from({length: 5}, (_, index) => pentPoint(index, RADIUS)));
@@ -99,8 +104,8 @@
           <div id="glucosedistribution-summary" class="gd-summary">
           {#each summary as metric}
             <div class="report-stat">
-              <div class="report-stat-label">{@html metric.labelHtml}</div>
-              <div class="report-stat-value">{metric.value}</div>
+              <div class="report-stat-value">{metric.value}<span class="report-stat-unit">{metric.unit}</span></div>
+              <div class="report-stat-label">{@html metric.label}</div>
             </div>
           {/each}
         </div>
@@ -152,8 +157,8 @@
                 </tr>
                 </thead>
                 <tbody>
-                {#each distRows as row, i}
-                  <tr class="{i % 2 === 1 ? 'report-row-alt' : ''}">
+                {#each distRows as row}
+                  <tr>
                     <td style="background-color:{row.color};color:{row.textColor}"><strong>{row.label}: </strong></td>
                     <td>{row.readingspct}%</td>
                     <td>{row.count}</td>
@@ -171,7 +176,7 @@
                   </tr>
                 {/each}
                 {#if overall}
-                  <tr class="{overall.alt ? 'report-row-alt' : ''}">
+                  <tr>
                     <td><strong>{translate('Overall')}: </strong></td>
                     <td></td>
                     <td>{overall.count}</td>
@@ -221,10 +226,14 @@
                 {#if pentagon.axes}
                   <polygon class="gd-pentagon-patient" points={pentPatient} />
                 {/if}
-                <polygon class="gd-pentagon-outline" points={pentOutline} />
-                {#each pentagon.names as name, index}
-                  <line class="gd-pentagon-axis" x1={CENTER[0]} y1={CENTER[1]} x2={pentAxisEnd[index][0]} y2={pentAxisEnd[index][1]} />
-                {/each}
+                <g class="gd-pentagon-axis" >
+                  <polygon points={pentOutline} />
+                  <polygon points={pentInline} />
+                  <polygon points={pentInnerLine} />
+                  {#each pentagon.names as name, index}
+                    <line x1={CENTER[0]} y1={CENTER[1]} x2={pentAxisEnd[index][0]} y2={pentAxisEnd[index][1]} />
+                  {/each}
+                </g>
                 {#if pentagon.reference}
                   <polygon class="gd-pentagon-reference" points={pentReference} />
                 {/if}
@@ -354,8 +363,7 @@
     .gd-pentagon-values .report-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; overflow-wrap: anywhere; }
     .gd-pentagon-values dt, .gd-pentagon-values dd { margin: 0; }
     .gd-pentagon-values dd { font-variant-numeric: tabular-nums; }
-    .gd-pentagon-outline { fill: none; stroke: var(--stroke-gd-pentagon-outline); stroke-width: 1; }
-    .gd-pentagon-axis { stroke: var(--stroke-gd-pentagon-axis); stroke-width: 1; }
+    .gd-pentagon-axis { stroke: var(--stroke-gd-pentagon-axis); stroke-width: 1; fill: none; }
     .gd-pentagon-reference { fill: var(--fill-gd-pentagon-reference); fill-opacity: .35; stroke: var(--stroke-gd-pentagon-reference); stroke-width: 2; stroke-dasharray: 5 3; }
     .gd-pentagon-patient { fill: var(--fill-gd-pentagon-patient); fill-opacity: .45; stroke: var(--stroke-gd-pentagon-patient); stroke-width: 2; }
     .gd-pentagon-overflow { fill: var(--fill-gd-pentagon-overflow); }

@@ -38,7 +38,7 @@
 /* Tabellen */
 .report table { border-collapse: collapse; width: 100%; }
 .report :is(th, td) { border: 1px solid var(--border-report-bordered-table); padding: 4px 8px; }
-.report tr:nth-child(even) > td { background: var(--bg-row-alt, var(--color-alpha-02)); }
+.report tr:nth-child(even) > td { background: var(--bg-row-alt); }
 
 /* Das Wenige an kleinen Bildschirmen */
 @media (max-width: 600px) { .report { --pad: 8px; --gap: 8px; } }

@@ -49,8 +49,8 @@
               </tr>
             </thead>
             <tbody>
-              {#each rows as row, index (row.starting)}
-                <tr class="{index % 2 === 1 ? 'report-row-alt' : ''}">
+                {#each rows as row (row.starting)}
+                <tr>
                   <th>{row.period}</th>
                   {#each row.cells as cell, cellIndex (cellIndex)}
                     <td class="{cell.cls}">{cell.text}</td>

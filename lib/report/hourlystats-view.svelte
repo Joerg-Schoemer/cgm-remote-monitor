@@ -272,8 +272,8 @@
                     </tr>
                     </thead>
                     <tbody>
-                    {#each rows as row, i (row.hour)}
-                        <tr class="{i % 2 === 1 ? 'report-row-alt' : ''}">
+                    {#each rows as row (row.hour)}
+                        <tr>
                             <th>{timeLabel(row.hour)}</th>
                             <td>{row.count} ({row.pct}%)</td>
                             <td>{row.avg}</td>
