@@ -64,6 +64,21 @@
   --color-red-11                              : #ff5959;
   --color-red-12                              : #fa8072;
   --color-red-13                              : #ffcccc;
+
+  --color-red-01-alpha                        : #8b000047;
+  --color-red-02-alpha                        : #b71c1c47;
+  --color-red-03-alpha                        : #ff000047;
+  --color-red-04-alpha                        : #a92d3b47;
+  --color-red-05-alpha                        : #c6282847;
+  --color-red-06-alpha                        : #c0392b47;
+  --color-red-07-alpha                        : #8c564b47;
+  --color-red-08-alpha                        : #ad3f4647;
+  --color-red-09-alpha                        : #df526047;
+  --color-red-10-alpha                        : #e65f6b47;
+  --color-red-11-alpha                        : #ff595947;
+  --color-red-12-alpha                        : #fa807247;
+  --color-red-13-alpha                        : #ffcccc47;
+
   /* Oranges */
   --color-orange-01                           : #954f10;
   --color-orange-02                           : #a0522d;
@@ -96,6 +111,19 @@
   --color-green-10                            : #90ee90;
   --color-green-11                            : #99ff99;
   --color-green-12                            : #ccffcc;
+
+  --color-green-01-alpha                      : #00640047;
+  --color-green-02-alpha                      : #21734447;
+  --color-green-03-alpha                      : #2e7d3247;
+  --color-green-04-alpha                      : #2ca02c47;
+  --color-green-05-alpha                      : #39844547;
+  --color-green-06-alpha                      : #43a04747;
+  --color-green-07-alpha                      : #59a14f47;
+  --color-green-08-alpha                      : #4caf5047;
+  --color-green-09-alpha                      : #66cc6647;
+  --color-green-10-alpha                      : #90ee9047;
+  --color-green-11-alpha                      : #99ff9947;
+  --color-green-12-alpha                      : #ccffcc47;
   /* Teals */
   --color-teal-01                             : #009b73;
   --color-teal-02                             : #348165;
@@ -237,6 +265,7 @@
   --bg-daily-carbs-track: var(--color-neutral-14);
   --bg-daily-carbs-track-span: var(--color-orange-08);
   --bg-bad: var(--color-red-13);
+  --bg-good: var(--color-green-12);
   --bg-percentile-tooltip: var(--color-alpha-09);
   --bg-td-th: var(--color-green-03);
   --bg-td-td: var(--color-neutral-16);

@@ -328,13 +328,6 @@ label {
 #treatments-report .filterbar select {  margin-right:0.8em;}
 #treatments-report .filterbar .recordcount {  color:var(--text-classic-muted);}
 
-/* success report */
-#success-placeholder .bad { background-color: var(--bg-bad); }
-#success-placeholder .good { background-color: var(--bg-classic-tab); }
-#success-placeholder th:first-child { width: 30%; }
-#success-placeholder th { width: 10%; }
-#success-placeholder table { width: 100%; }
-
 /* profiles report */
 #profiles-chart { width: 100%; height: 100%; }
 

@@ -50,8 +50,6 @@
   /* Backgrounds */
   --rd-bg-tabnav-li:                          #1e3a24;
   --rd-bg-tabnav-li-2:                        #2a5532;
-  --rd-bg-bad:                                rgba(239, 83, 80, 0.28);
-  --rd-bg-good:                               rgba(76, 175, 80, 0.28);
   --rd-bg-is-negative:                        rgba(239, 83, 80, 0.16);
   --rd-bg-is-positive:                        rgba(76, 175, 80, 0.16);
   --rd-bg-daily-carbs-track:                  #3a2c1d;
@@ -62,6 +60,8 @@
     --rd-bg-treatment-badge-insulin:            #1b3352;
   --rd-bg-treatment-badge-basal:              #2c2347;
   --rd-bg-treatment-badge-meal:               #3a2c16;
+  --bg-bad:                                   var(--color-red-04-alpha);
+  --bg-good:                                  var(--color-green-04-alpha);
 
   /* Borders and outlines */
   --border-classic-tab-dark:         #3f7a48;
@@ -137,8 +137,6 @@ input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text)
 .treatments-classic-day { background: var(--rd-surface-2); }
 .rped-bgsource.icon-sort-numeric { color: var(--rd-insulin); }
 #dailystats-placeholder .tir-bar-svg rect.tir-bar-bg { fill: var(--rd-surface-2); stroke: var(--rd-faint); }
-#success-placeholder .bad { background-color: var(--rd-bg-bad); }
-#success-placeholder .good { background-color: var(--rd-bg-good); }
 .report-card { background: var(--rd-surface); border-color: var(--rd-border); box-shadow: none; }
 #calibrations-list :is(th, td) { border-bottom-color: var(--rd-border); }
 #calibrations-list th { background: var(--rd-surface-2); color: var(--rd-muted); }
