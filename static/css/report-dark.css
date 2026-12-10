@@ -1,426 +1,381 @@
 /* Dark theme for the reports, following the operating system setting.
    Loaded only with media="screen and (prefers-color-scheme: dark)" (see
    views/reportindex.html), so printed reports keep the light styles.
-   Selectors mirror the light rules they replace in report.css and
-   modern-reports.css; this sheet is loaded after both, so equal specificity wins. */
+   The dark colour palette lives in report-colors.css. This sheet re-declares
+   the existing light-theme semantic tokens (report.css, modern-reports.css)
+   with dark palette values. Because it is loaded after the light sheets,
+   equal-specificity :root wins, so the existing selectors re-theme
+   automatically. Only rules that cannot be expressed as a single token override
+   are kept below: scoped custom properties, SVG background-image data URIs,
+   literal colors, and cases where one light token would need two different
+   dark values (e.g. an element that shares a token but looks different). */
 
 :root {
-  --rd-page: #0f141b;
-  --rd-surface: #161d27;
-  --rd-surface-2: #1c2531;
-  --rd-surface-3: #243041;
-  --rd-border: #2b3747;
-  --rd-border-strong: #3b4a5d;
-  --rd-text: #dce5ef;
-  --rd-text-strong: #f1f5fa;
-  --rd-muted: #a5b4c6;
-  --rd-faint: #8a9bb0;
-  --rd-link: #79b0f0;
-  --rd-accent: #2f74c0;
-  --rd-accent-hover: #2866ae;
-  --rd-grid: #263241;
-  --rd-axis: #3b4a5d;
-  --rd-axis-text: #95a6ba;
-  --rd-basal: #5a9be6;
-  --rd-in-range: #4caf50;
-  --rd-out-of-range: #ef5350;
-  --rd-insulin: #6f9bff;
-  --rd-carbs: #ff8a65;
-  --text-body: var(--rd-text);
-  --bg-surface: var(--rd-surface);
   color-scheme: dark;
+
+  /* ---- Text ---- */
+  --text-default: var(--color-neutral-23);
+  --text-body: var(--color-neutral-23);
+  --text-tooltip: var(--color-neutral-23);
+  --text-tooltip-strong: var(--color-neutral-24);
+  --text-tooltip-detail: var(--color-blue-27);
+  --text-secondary: var(--color-blue-26);
+  --text-heading-muted: var(--color-blue-26);
+  --text-classic-muted: var(--color-green-13);
+  --text-table-header: var(--color-blue-26);
+  --text-thead-th: var(--color-blue-26);
+  --text-th-small: var(--color-blue-27);
+  --text-td-caption: var(--color-blue-26);
+  --text-link: var(--color-blue-29);
+  --text-nav: var(--color-blue-26);
+  --text-menutab: var(--color-blue-26);
+  --text-label: var(--color-blue-26);
+  --text-subhead: var(--color-blue-26);
+  --text-authentication-status: var(--color-blue-26);
+  --text-report-filter-panel-summary: var(--color-neutral-23);
+  --text-tabplaceholder-h3: var(--color-neutral-24);
+  --text-tabplaceholder-button: var(--color-neutral-23);
+  --text-toolbar-title-h2: var(--color-neutral-24);
+  --text-loopalyzer: var(--color-neutral-23);
+  --text-rp-loopalyzertimeshiftinput-is-disabled: var(--color-blue-27);
+
+  --text-daily-summary-caption: var(--color-blue-27);
+  --text-daily-insulin-name: var(--color-blue-26);
+  --text-daily-insulin-name-small: var(--color-blue-27);
+  --text-caption: var(--color-blue-27);
+  --text-daily-carbs-total: var(--color-orange-11);
+  --text-daily-carbs-total-span: var(--color-blue-27);
+  --text-daily-basal-adjustments: var(--color-blue-26);
+  --text-daytodaycharts-daily-insulin-name: var(--color-blue-26);
+  --text-daytodaycharts-daily-carbs-total: var(--color-orange-12);
+  --text-daily-chart-header-h3: var(--color-neutral-24);
+  --text-daily-chart-legend: var(--color-blue-26);
+  --text-daily-trend-pill: var(--color-blue-26);
+  --text-daily-treatment-bolus: var(--color-blue-33);
+  --text-daily-option-insulin: var(--color-blue-33);
+  --text-daily-option-carbs: var(--color-orange-09);
+  --text-daily-option-basal: var(--color-blue-34);
+  --text-daily-option-predicted: var(--color-orange-10);
+  --text-daily-tooltip-header-span: var(--color-blue-26);
+  --text-daily-tooltip-metric-span: var(--color-blue-26);
+  --text-daily-tooltip-basal-strong: var(--color-blue-32);
+  --text-basal-net: var(--color-red-15);
+  --text-is-positive-basal-net: var(--color-green-15);
+
+  --text-agp-card-title: var(--color-neutral-23);
+  --text-agp-card-title-2: var(--color-neutral-24);
+  --text-agp-stat-value: var(--color-neutral-24);
+  --text-agp-stat-value-2: var(--color-neutral-24);
+  --text-agp-stat-unit: var(--color-blue-26);
+  --text-agp-stat-hint: var(--color-blue-27);
+  --text-agp-tir-name: var(--color-neutral-23);
+  --text-agp-tir-range: var(--color-blue-26);
+  --text-agp-wrap: var(--color-neutral-23);
+  --text-agp-faint: var(--color-blue-27);
+  --text-agp-daily-label: var(--color-blue-26);
+  --text-agp-cgmactive: var(--color-blue-27);
+  --text-agp-agp-note: var(--color-blue-27);
+
+  --text-treatment-day-row-th: var(--color-neutral-24);
+  --text-treatment-data-row-td: var(--color-neutral-23);
+  --text-treatment-data-row-treatment-col-3: var(--color-blue-33);
+  --text-treatment-col-4: var(--color-orange-12);
+  --text-treatment-empty: var(--color-blue-27);
+  --text-treatment-badge: var(--color-blue-26);
+  --text-treatment-badge-insulin: var(--color-blue-35);
+  --text-treatment-badge-basal: var(--color-violet-03);
+  --text-treatment-badge-meal: var(--color-orange-13);
+  --text-treatment-note-preview: var(--color-blue-26);
+  --text-treatments-report-treatment-action: var(--color-blue-26);
+  --text-treatments-period: var(--color-blue-26);
+  --text-filterbar-label: var(--color-blue-26);
+  --text-deletetreatment: var(--color-red-15);
+
+  /* ---- Backgrounds ---- */
+  --bg-report-ui: var(--color-neutral-17);
+  --bg-surface: var(--color-neutral-18);
+  --bg-selected: var(--color-blue-30);
+  --bg-tabnav-selected: var(--color-blue-31);
+  --bg-menutab: var(--color-neutral-20);
+  --bg-tabnav: var(--color-neutral-18);
+  --bg-panel: var(--color-neutral-18);
+  --bg-header: var(--color-neutral-19);
+  --bg-report-filter-panel-summary: var(--color-neutral-19);
+  --bg-presetdates: var(--color-neutral-20);
+  --bg-classic-tab: var(--color-green-16);
+  --bg-tabnav-li: var(--color-green-17);
+  --bg-hourly-basal-adjustments-th: var(--color-neutral-19);
+  --bg-thead-th: var(--color-neutral-20);
+  --bg-treatments-classic-header: var(--color-neutral-20);
+  --bg-treatments-classic-day: var(--color-neutral-19);
+  --bg-treatment-day-row-th: var(--color-neutral-19);
+  --bg-treatment-data-row: var(--color-neutral-18);
+  --bg-treatment-data-row-is-expanded: var(--color-neutral-20);
+  --bg-treatments-report-treatment-action: var(--color-neutral-20);
+  --bg-treatment-badge-insulin: var(--color-blue-36);
+  --bg-treatment-badge-basal: var(--color-violet-04);
+  --bg-treatment-badge-meal: var(--color-orange-15);
+  --bg-daily-carbs-track: var(--color-orange-14);
+  --bg-agp-target: var(--color-alpha-15);
+  --bg-agp-daily-label: var(--bg-header);
+  --bg-daily-chart-legend-span: var(--color-teal-04);
+  --bg-daily-legend-target: var(--color-alpha-27);
+  --bg-daily-legend-carbs: var(--color-orange-12);
+  --bg-daily-trend-pill: var(--color-neutral-19);
+  --bg-daytodaycharts-td-daily-chart-aside: var(--color-neutral-19);
+  --bg-bad: var(--color-red-04-alpha);
+  --bg-good: var(--color-green-04-alpha);
+  --bg-is-negative: var(--color-alpha-25);
+  --bg-is-positive: var(--color-alpha-26);
+
+  /* ---- Borders ---- */
+  --border-control: var(--color-neutral-22);
+  --border-classic-tab: var(--color-green-18);
+  --border-tooltip: var(--color-neutral-22);
+  --border-table: var(--color-neutral-21);
+  --border-card: var(--color-neutral-21);
+  --border-nav: var(--color-neutral-21);
+  --border-panel: var(--color-neutral-21);
+  --border-card-modern: var(--color-neutral-21);
+  --border-tabplaceholder: var(--color-neutral-21);
+  --border-tabplaceholder-th: var(--color-neutral-21);
+  --border-tabplaceholder-button: var(--color-neutral-22);
+  --border-selected: var(--color-neutral-22);
+  --border-td-table: var(--color-neutral-21);
+  --border-report-bordered-table: var(--color-neutral-22);
+  --border-agp-header: var(--color-neutral-21);
+  --border-agp-card: var(--color-neutral-21);
+  --border-agp-stat: var(--color-neutral-21);
+  --border-agp-daily-cell: var(--color-neutral-21);
+  --border-agp-daily-label: var(--color-neutral-21);
+  --border-daily-distribution-section: var(--color-neutral-21);
+  --border-daily-display-controls: var(--color-neutral-21);
+  --border-daily-basal-adjustments: var(--color-neutral-21);
+  --border-daily-tooltip-header: var(--color-neutral-21);
+  --border-daily-legend-target: var(--color-alpha-28);
+  --border-daily-trend-pill: var(--color-neutral-21);
+  --border-thead-th: var(--color-neutral-21);
+  --border-treatment-data-row-td: var(--color-neutral-21);
+  --border-treatment-day-row-th: var(--color-neutral-21);
+  --border-treatment-detail-row-td: var(--color-neutral-21);
+  --border-aside: var(--color-neutral-21);
+  --border-filterbar-select: var(--color-neutral-21);
+  --border-recordcount: var(--color-neutral-21);
+  --border-bar: var(--color-blue-27);
+  --border-presetdates: var(--color-neutral-22);
+  --border-menutab: var(--color-blue-30);
+  --border-tabnav-selected: var(--color-blue-30);
+  --border-rp-show: var(--color-blue-31);
+
+  /* ---- SVG fills ---- */
+  --fill-axis-text: var(--color-blue-28);
+  --fill-svg-text: var(--color-blue-28);
+  --fill-report-distribution-pie-text: var(--color-neutral-24);
+  --fill-daily-insulin-total: var(--color-neutral-24);
+  --fill-daily-insulin-unit: var(--color-blue-27);
+  --fill-daily-note-text: var(--color-neutral-23);
+  --fill-surface: var(--color-neutral-18);
+  --fill-agp-axis-label: var(--color-blue-27);
+  --fill-target-band: var(--color-alpha-26);
+  --fill-daily-target-band: var(--color-alpha-27);
+  --fill-percentile-target-band: var(--color-alpha-30);
+  --fill-daytoday-sample-is-raw: var(--color-blue-37);
+  --fill-daytoday-sample-is-prediction: var(--color-violet-05);
+  --fill-tempbasalarea: var(--color-alpha-29);
+  --fill-daily-duration-offline: var(--color-orange-16);
+  --fill-daily-other-treatment: var(--color-violet-06);
+  --fill-wtw-day-5: var(--color-orange-17);
+  --fill-gd-pentagon-overflow: var(--color-amber-08);
+  --fill-daily-axis-label: var(--color-blue-26);
+  --fill-daytoday-trace-label: var(--color-blue-27);
+  --fill-daily-profile-label: var(--color-blue-27);
+
+  /* ---- SVG strokes ---- */
+  --stroke-axis: var(--color-neutral-22);
+  --stroke-axis-path: var(--color-neutral-22);
+  --stroke-grid: var(--color-neutral-25);
+  --stroke-tick-line: var(--color-neutral-25);
+  --stroke-basal: var(--color-blue-32);
+  --stroke-halo: var(--color-neutral-18);
+  --stroke-daily-bgcheck: var(--color-red-17);
+  --stroke-wtw-combo-hatch: var(--color-blue-34);
+  --stroke-daily-iob-line: var(--color-blue-32);
+  --stroke-daily-cob-line: var(--color-orange-09);
+  --stroke-daily-carbs-bar: var(--color-orange-09);
+  --stroke-daily-insulin-bar: var(--color-blue-33);
+  --stroke-high-line: var(--color-red-14);
+  --stroke-gd-pentagon-outline: var(--color-blue-39);
+  --stroke-gd-pentagon-axis: var(--color-blue-40);
+  --stroke-gd-pentagon-reference: var(--color-green-19);
+  --stroke-gd-pentagon-patient: var(--color-amber-08);
+  --stroke-sample: var(--color-neutral-18);
+  --stroke-domain: var(--color-neutral-21);
+  --stroke-percentile-hover-line: var(--color-blue-26);
+  --stroke-daily-hover-guide: var(--color-blue-26);
+
+  /* ---- Gradient stops / shadows / series / tables / profiles ---- */
+  --stop-daily-glucose-fade-top: var(--color-teal-04);
+  --shadow-agp-tir-swatch: var(--color-alpha-31);
+  --series-loopalyzer-timeshift: var(--color-neutral-26);
+  --series-loopalyzer-glucose-range: var(--color-alpha-32);
+  --series-loopalyzer-prediction: var(--color-violet-05);
+  --series-glucose-in-range: var(--color-teal-05);
+  --series-glucose-out-of-range: var(--color-red-18);
+  --series-glucose-in-range-modern: var(--color-teal-04);
+  --series-glucose-out-of-range-modern: var(--color-red-19);
+  --series-hs-fill-neutral: var(--color-alpha-33);
+  --series-hs-fill-low: var(--color-alpha-34);
+  --series-hs-fill-high: var(--color-alpha-35);
+  --series-hs-fill-inrange: var(--color-alpha-36);
+  --report-table-border: var(--color-neutral-22);
+  --report-table-head: var(--color-neutral-19);
+  --report-table-head-text: var(--color-blue-26);
+  --row-zebra: var(--color-alpha-37);
+  --row-hover: var(--color-alpha-38);
+  --report-heading-accent: var(--color-blue-30);
+  --profiles-basal: var(--color-blue-32);
+  --profiles-carbratio: var(--color-orange-18);
+  --profiles-isf: var(--color-green-09);
+  --profiles-target: var(--color-violet-08);
 }
 
-/* Colours that only the dark theme uses (named like the light tokens, prefixed rd-). */
-:root {
-  /* Text */
-  --rd-text-tabnav-li:                          #b9d7bd;
-  --rd-text-rp-show:                            #cfe8d2;
-  --rd-text-basal-net:                          #f28b95;
-  --rd-text-is-positive-basal-net:              #7fd39a;
-  --rd-text-daily-option-carbs:                 #f56a67;
-  --rd-text-daily-option-basal:                 #4fb3ff;
-  --rd-text-daily-option-predicted:             #d39a6a;
-  --rd-text-daily-carbs-total:                  #ffad5c;
-  --rd-text-daytodaycharts-daily-carbs-total:   #f0a040;
-  --rd-text-treatment-badge-insulin:            #8ab6ff;
-  --rd-text-treatment-badge-basal:              #b7a0f0;
-  --rd-text-treatment-badge-meal:               #f0b866;
+/* ===== Rules that cannot be expressed as a single token override ===== */
 
-  /* Backgrounds */
-  --rd-bg-tabnav-li:                          #1e3a24;
-  --rd-bg-tabnav-li-2:                        #2a5532;
-  --rd-bg-is-negative:                        rgba(239, 83, 80, 0.16);
-  --rd-bg-is-positive:                        rgba(76, 175, 80, 0.16);
-  --rd-bg-daily-carbs-track:                  #3a2c1d;
-  --rd-bg-agp-target:                         rgba(76, 175, 80, 0.12);
-  --rd-bg-daily-chart-legend-span:            #2bbf91;
-  --rd-bg-daily-legend-target:                rgba(43, 191, 145, 0.14);
-  --rd-bg-daily-legend-carbs:                 #f0a040;
-    --rd-bg-treatment-badge-insulin:            #1b3352;
-  --rd-bg-treatment-badge-basal:              #2c2347;
-  --rd-bg-treatment-badge-meal:               #3a2c16;
-  --bg-bad:                                   var(--color-red-04-alpha);
-  --bg-good:                                  var(--color-green-04-alpha);
-
-  /* Borders and outlines */
-  --border-classic-tab-dark:         #3f7a48;
-  --rd-border-daily-legend-target:   rgba(43, 191, 145, 0.35);
-
-  /* SVG fills */
-  --fill-target-band-dark:                             rgba(76, 175, 80, 0.16);
-  --rd-fill-daily-target-band:                         rgba(43, 191, 145, 0.14);
-  --rd-fill-daytoday-sample-is-raw:                    #8d99a8;
-  --rd-fill-daytoday-sample-is-prediction:             #a98be8;
-  --rd-fill-tempbasalarea:                             rgba(90, 155, 230, 0.55);
-  --rd-fill-daily-other-treatment:                     #b37fe0;
-  --rd-fill-daily-other-treatment-label:               #c9a2ee;
-  --rd-fill-daily-duration-offline:                    #c08560;
-  --rd-fill-daily-chart-svg-daily-duration-override:   #c3cfdc;
-  --rd-fill-wtw-day-5:                                 #b47c6a;
-  --rd-fill-percentile-target-band:                    rgba(76, 175, 80, 0.2);
-  --rd-fill-gd-pentagon-overflow:                      #e0b030;
-
-  /* SVG strokes */
-  --rd-stroke-daily-bgcheck:           #ffb3b3;
-  --rd-stroke-wtw-combo-hatch:         #4fb3ff;
-  --rd-stroke-gd-pentagon-outline:     #5c6c80;
-  --rd-stroke-gd-pentagon-axis:        #4a596b;
-  --rd-stroke-gd-pentagon-reference:   #6cc070;
-  --rd-stroke-gd-pentagon-patient:     #e0b030;
-
-  /* Gradient stops */
-  --rd-stop-daily-glucose-fade-top:   #2bbf91;
-
-  /* Shadows */
-  --rd-shadow-agp-tir-swatch:   rgba(255, 255, 255, 0.6);
-
-  /* Chart series (read by CSS custom properties) */
-  --rd-series-loopalyzer-timeshift:          #202a37;
-  --rd-series-loopalyzer-glucose-range:      rgba(76, 175, 80, 0.18);
-  --rd-series-loopalyzer-prediction:         #a98be8;
-  --rd-series-glucose-in-range:              #5cc08a;
-  --rd-series-glucose-out-of-range:          #f06b77;
-  --rd-series-glucose-in-range-modern:       #2bbf91;
-  --rd-series-glucose-out-of-range-modern:   #f47e88;
-  --rd-series-hs-fill-neutral:               rgba(90, 155, 230, 0.2);
-  --rd-series-hs-fill-low:                   rgba(229, 115, 115, 0.22);
-  --rd-series-hs-fill-high:                  rgba(251, 140, 0, 0.22);
-  --rd-series-hs-fill-inrange:               rgba(67, 160, 71, 0.22);
-}
-
-/* ---------- Page, navigation and controls (default theme) ---------- */
-body { background: var(--rd-page); color: var(--rd-text); }
-.editor-content a { color: var(--rd-link); }
-#tabnav { border-bottom-color: var(--border-classic-tab-dark); }
-#tabnav li { border-color: var(--border-classic-tab-dark); background-color: var(--rd-bg-tabnav-li); color: var(--rd-text-tabnav-li); }
-#tabnav li:first-child { border-left-color: var(--border-classic-tab-dark); }
-#tabnav .selected { background: var(--rd-page); border-bottom-color: var(--rd-page); color: var(--rd-text-strong); }
-#tabnav li:hover { background: var(--rd-bg-tabnav-li-2); }
-#rp_show { background-color: var(--rd-bg-tabnav-li); border-color: var(--border-classic-tab-dark); color: var(--rd-text-rp-show); }
-input, select, textarea { background: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
-.tooltip { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); }
+/* Classic/default page and navigation (no matching light token). */
+body { background: var(--color-neutral-17); }
+.editor-content a { color: var(--color-blue-29); }
+#tabnav .selected { background: var(--color-neutral-17); border-bottom-color: var(--color-neutral-17); }
+#rp_show { color: var(--color-green-14); }
+input, select, textarea { background: var(--color-neutral-19); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
 
 /* jQuery UI (ui-lightness) dialog used to edit treatments. */
-.ui-widget-content { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); }
-.ui-widget-header { background: var(--rd-surface-3); color: var(--rd-text-strong); border-color: var(--rd-border-strong); }
-.ui-dialog .ui-dialog-buttonpane { background: var(--rd-surface); border-color: var(--rd-border); }
-.ui-widget-content .ui-state-default, .ui-dialog .ui-dialog-buttonpane button { background: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
+.ui-widget-content { background: var(--color-neutral-18); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
+.ui-widget-header { background: var(--color-neutral-20); color: var(--color-neutral-24); border-color: var(--color-neutral-22); }
+.ui-dialog .ui-dialog-buttonpane { background: var(--color-neutral-18); border-color: var(--color-neutral-21); }
+.ui-widget-content .ui-state-default, .ui-dialog .ui-dialog-buttonpane button { background: var(--color-neutral-19); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
 .rp-edittreatment-dialog { box-shadow: 20px 20px 20px 0 var(--shadow-rp-edittreatment-dialog); }
 
-/* ---------- Tables, cards and report text (default theme) ---------- */
-.report-bordered-table, .report-bordered-table > tr > :is(td, th), .report-bordered-table > * > tr > :is(td, th) { border-color: var(--rd-border-strong); }
-.border_bottom td { border-bottom-color: var(--rd-border); }
-#treatments-report .filterbar .recordcount { color: var(--rd-muted); }
-.treatments-classic-header { background: var(--rd-surface-3); }
-.treatments-classic-header > th { background: var(--rd-surface-3); }
-.treatments-classic-day { background: var(--rd-surface-2); }
-.rped-bgsource.icon-sort-numeric { color: var(--rd-insulin); }
-#dailystats-placeholder .tir-bar-svg rect.tir-bar-bg { fill: var(--rd-surface-2); stroke: var(--rd-faint); }
-.report-card { background: var(--rd-surface); border-color: var(--rd-border); box-shadow: none; }
-#calibrations-list :is(th, td) { border-bottom-color: var(--rd-border); }
-#calibrations-list th { background: var(--rd-surface-2); color: var(--rd-muted); }
-.calibrations-details, #calibrations-status { color: var(--rd-muted); }
-.calibrations-swatch { border-color: #fff3; }
-#loopalyzer-charts, #loopalyzer-profiles, #loopalyzer-help, #loopalyzer-notenoughdata, #loopalyzer-buttons,
-#loopalyzer-profiles-table { color: var(--rd-text); }
-#loopalyzer-profiles-table td table { background-color: var(--rd-surface); border-color: var(--rd-border); }
-#loopalyzer-profiles-table td caption { color: var(--rd-muted); }
-#loopalyzer-profiles-table td tr:nth-child(even) td td { background-color: var(--rd-surface-2); }
-#rp_loopalyzertimeshiftinput.is-disabled { color: var(--rd-faint); }
-#loopalyzer-buttons .la-btn { color: var(--rd-text); border-color: var(--rd-border-strong); }
-#loopalyzer-buttons .la-btn:hover { background: var(--rd-surface-2); border-color: var(--rd-accent); }
-#loopalyzer-buttons .la-btn:active { background: var(--rd-accent); border-color: var(--rd-accent); color: var(--text-inverse); }
-#loopalyzer-buttons :is(input[type="number"], select) { background-color: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
-#loopalyzer-buttons :is(input[type="number"], select):hover, #loopalyzer-buttons :is(input[type="number"], select):focus { border-color: var(--rd-accent); }
+/* Elements without a matching light token. */
+#treatments-report .filterbar .recordcount { color: var(--color-blue-26); }
+.rped-bgsource.icon-sort-numeric { color: var(--color-blue-33); }
+#dailystats-placeholder .tir-bar-svg rect.tir-bar-bg { fill: var(--color-neutral-19); stroke: var(--color-blue-27); }
+.report-card { background: var(--color-neutral-18); border-color: var(--color-neutral-21); box-shadow: none; }
+.calibrations-swatch { border-color: var(--color-alpha-39); }
+
+/* Loopalyzer (scoped custom properties and buttons). */
+#loopalyzer-placeholder { --loopalyzer-tick: var(--color-neutral-25); --loopalyzer-surface: var(--color-neutral-18); --loopalyzer-marking: var(--color-neutral-23); --loopalyzer-timeshift: var(--color-neutral-26); --loopalyzer-basal: var(--color-blue-32); --loopalyzer-iob: var(--color-blue-32); --loopalyzer-glucose-range: var(--color-alpha-32); --loopalyzer-prediction: var(--color-violet-05); }
+#loopalyzer-profiles-table td tr:nth-child(even) td td { background-color: var(--color-neutral-19); }
+.profiles-ranges tr:nth-child(even) { background: var(--color-neutral-19); }
+.profiles-ranges tr.profiles-hl { background: var(--color-neutral-20); }
+#loopalyzer-buttons .la-btn { color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
+#loopalyzer-buttons .la-btn:hover { background: var(--color-neutral-19); border-color: var(--color-blue-30); }
+#loopalyzer-buttons .la-btn:active { background: var(--color-blue-30); border-color: var(--color-blue-30); color: var(--text-inverse); }
+#loopalyzer-buttons :is(input[type="number"], select) { background-color: var(--color-neutral-19); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
+#loopalyzer-buttons :is(input[type="number"], select):hover, #loopalyzer-buttons :is(input[type="number"], select):focus { border-color: var(--color-blue-30); }
 #loopalyzer-buttons select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23aab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
-/* ---------- Charts (both themes) ---------- */
-#loopalyzer-placeholder {
-  --loopalyzer-tick: var(--rd-grid); --loopalyzer-surface: var(--rd-surface); --loopalyzer-marking: var(--rd-text);
-  --loopalyzer-timeshift: var(--rd-series-loopalyzer-timeshift); --loopalyzer-basal: var(--rd-basal); --loopalyzer-iob: var(--rd-basal);
-  --loopalyzer-glucose-range: var(--rd-series-loopalyzer-glucose-range); --loopalyzer-prediction: var(--rd-series-loopalyzer-prediction);
-}
-/* Shared d3 axes and chart backgrounds. */
-.report-axis { color: var(--rd-axis-text); }
-:is(.daily-chart-svg, #weektoweekcharts, #calibrations-chart, #hourlystats-overviewchart) .daily-chart-background { fill: var(--rd-surface); }
-#daytodaycharts .axis text, #weektoweekcharts .axis text, #calibrations-chart .axis text, #weektoweekcharts svg text,
-#percentile-chart :is(.percentile-axis text, .percentile-axis-label) { fill: var(--rd-axis-text); }
-#daytodaycharts .axis path.domain, #daytodaycharts .axis line, #daytodaycharts .axis, #weektoweekcharts .axis, #calibrations-chart .axis,
-#percentile-chart .percentile-axis :is(.tick line, .domain) { stroke: var(--rd-axis); }
-#daytodaycharts .high-line, :is(#calibrations-chart, #weektoweekcharts) .high-line,
-#percentile-chart .percentile-grid line { stroke: var(--rd-grid); }
-#agp-chart .agp-axis text { fill: var(--rd-axis-text); }
-#agp-chart .agp-axis-label { fill: var(--rd-faint); }
+/* Charts: scoped custom properties, literals and shared-token collisions. */
+.report-axis { color: var(--color-blue-28); }
+.agp-tir-swatch { box-shadow: inset 0 0 0 1px var(--color-alpha-31); }
+.agp-tir-row.agp-target .agp-tir-name { color: var(--color-green-15); }
+#percentile-chart .percentile-target-band, #agp-chart .percentile-target-band { fill: var(--color-alpha-26); }
+#percentile-chart .percentile-median, #agp-chart :is(.agp-median, .agp-target-line), #agp-daily .agp-daily-line { stroke: var(--color-blue-32); }
+#agp-daily .agp-daily-point { fill: var(--color-blue-32); }
+#percentile-tooltip { background: var(--color-neutral-20); color: var(--color-neutral-24); box-shadow: 0 1px 4px var(--color-alpha-40); }
+#weektoweekcharts .wtw-sample.is-mbg { stroke: var(--color-neutral-23); }
+.wtw-day-5 { --wtw-day: var(--color-orange-17); }
+#calibrations-chart .calibrations-point { stroke: var(--color-neutral-18); }
 
-/* Day to day. */
-.daily-option-insulin { color: var(--rd-insulin); }
-.daily-option-carbs, .daily-option-bgcheck { color: var(--rd-text-daily-option-carbs); }
-.daily-option-basal { color: var(--rd-text-daily-option-basal); }
-.daily-option-raw { color: var(--rd-faint); }
-.daily-option-predicted { color: var(--rd-text-daily-option-predicted); }
-.daily-combo-hatch { stroke: var(--rd-basal); }
-.daily-chart-svg .daily-target-band { fill: var(--fill-target-band-dark); stroke: var(--rd-border-strong); }
-.daily-chart-svg.is-modern .daily-target-band { fill: var(--rd-fill-daily-target-band); stroke: none; }
-.daily-chart-svg.is-modern .x.axis .tick line { stroke: var(--rd-grid); }
-.daily-chart-svg .glucose-in-range { --glucose-stroke: var(--rd-series-glucose-in-range); }
-.daily-chart-svg .glucose-out-of-range { --glucose-stroke: var(--rd-series-glucose-out-of-range); }
-.daily-chart-svg.is-modern .glucose-in-range { --glucose-stroke: var(--rd-series-glucose-in-range-modern); }
-.daily-chart-svg.is-modern .glucose-out-of-range { --glucose-stroke: var(--rd-series-glucose-out-of-range-modern); }
-.daily-chart-svg .daytoday-sample { stroke: var(--rd-text); }
-.daily-chart-svg .daytoday-sample.glucose-in-range { fill: var(--rd-in-range); }
-.daily-chart-svg .daytoday-sample.glucose-out-of-range, .daily-chart-svg .daytoday-sample.is-mbg { fill: var(--rd-out-of-range); }
-.daily-chart-svg .daytoday-sample.is-raw { fill: var(--rd-fill-daytoday-sample-is-raw); }
-.daily-chart-svg .daytoday-sample.is-prediction { fill: var(--rd-fill-daytoday-sample-is-prediction); }
+/* Day to day: per-element fills/strokes that don't map 1:1 to a token. */
+.daily-chart-svg .daily-other-treatment { fill: var(--color-violet-06); stroke: var(--color-neutral-23); }
+.daily-chart-svg .daily-other-treatment-label { fill: var(--color-violet-07); }
+.daily-chart-svg :is(.daily-duration-override, .daily-duration-other) { fill: var(--color-blue-38); }
+.daily-combo-hatch { stroke: var(--color-blue-32); }
+.daily-chart-svg .daily-target-band { fill: var(--color-alpha-26); stroke: var(--color-neutral-22); }
+.daily-chart-svg.is-modern .daily-target-band { fill: var(--color-alpha-27); stroke: none; }
+.daily-chart-svg.is-modern .x.axis .tick line { stroke: var(--color-neutral-25); }
+.daily-chart-svg .daytoday-sample { stroke: var(--color-neutral-23); }
+.daily-chart-svg .daytoday-sample.glucose-in-range { fill: var(--color-green-08); }
+.daily-chart-svg .daytoday-sample.glucose-out-of-range, .daily-chart-svg .daytoday-sample.is-mbg { fill: var(--color-red-14); }
+.daily-chart-svg .daytoday-sample.is-raw { fill: var(--color-blue-37); }
+.daily-chart-svg .daytoday-sample.is-prediction { fill: var(--color-violet-05); }
 .daily-chart-svg .daytoday-sample:is(.is-concealed, .is-connected) { fill: transparent; }
-.daily-chart-svg .daytoday-sample.is-connected.is-highlighted { fill: var(--rd-surface); }
-.daily-glucose-fade-top { stop-color: var(--rd-stop-daily-glucose-fade-top); stop-opacity: 0.18; }
-.daily-glucose-fade-bottom { stop-color: var(--rd-stop-daily-glucose-fade-top); }
-.daily-chart-svg .daytoday-trace-label, .daily-chart-svg .daily-profile-label { fill: var(--rd-faint); }
-.daily-chart-svg :is(.basalline, .notempline) { stroke: var(--rd-basal); }
-.daily-chart-svg .basalarea { fill: var(--rd-basal); fill-opacity: 0.16; }
-.daily-chart-svg .tempbasalarea { fill: var(--rd-fill-tempbasalarea); }
-.daily-chart-svg .tempbasaltext, .daily-chart-svg .daily-profile-switch { fill: var(--rd-basal); }
-.daily-chart-svg .daily-treatment-bolus { color: var(--rd-insulin); }
-.daily-chart-svg .daily-treatment circle { stroke: var(--rd-surface); }
-.daily-chart-svg .daily-note-text { fill: var(--rd-text); }
-.daily-chart-svg .daily-carbs-bar { fill: var(--rd-out-of-range); stroke: var(--rd-out-of-range); }
-.daily-chart-svg .daily-insulin-bar { fill: var(--rd-insulin); stroke: var(--rd-insulin); }
-.daily-chart-svg .daily-carbs-label { fill: var(--rd-out-of-range); }
-.daily-chart-svg .daily-insulin-label { fill: var(--rd-insulin); }
-.daily-chart-svg .daily-bgcheck { fill: var(--rd-out-of-range); stroke: var(--rd-stroke-daily-bgcheck); }
-.daily-chart-svg .daily-other-treatment { fill: var(--rd-fill-daily-other-treatment); stroke: var(--rd-text); }
-.daily-chart-svg .daily-other-treatment-label { fill: var(--rd-fill-daily-other-treatment-label); }
-.daily-chart-svg .daily-duration-band { stroke: var(--rd-surface); opacity: 0.3; }
-.daily-chart-svg .daily-duration-offline { fill: var(--rd-fill-daily-duration-offline); }
+.daily-chart-svg .daytoday-sample.is-connected.is-highlighted { fill: var(--color-neutral-18); }
+.daily-glucose-fade-top { stop-color: var(--color-teal-04); stop-opacity: 0.18; }
+.daily-glucose-fade-bottom { stop-color: var(--color-teal-04); }
+.daily-chart-svg :is(.basalline, .notempline) { stroke: var(--color-blue-32); }
+.daily-chart-svg .basalarea { fill: var(--color-blue-32); fill-opacity: 0.16; }
+.daily-chart-svg .tempbasalarea { fill: var(--color-alpha-29); }
+.daily-chart-svg .tempbasaltext, .daily-chart-svg .daily-profile-switch { fill: var(--color-blue-32); }
+.daily-chart-svg .daily-treatment circle { stroke: var(--color-neutral-18); }
+.daily-chart-svg .daily-note-text { fill: var(--color-neutral-23); }
+.daily-chart-svg .daily-carbs-bar { fill: var(--color-orange-09); stroke: var(--color-orange-09); }
+.daily-chart-svg .daily-insulin-bar { fill: var(--color-blue-33); stroke: var(--color-blue-33); }
+.daily-chart-svg .daily-carbs-label { fill: var(--color-orange-09); }
+.daily-chart-svg .daily-insulin-label { fill: var(--color-blue-33); }
+.daily-chart-svg .daily-bgcheck { fill: var(--color-red-14); stroke: var(--color-red-17); }
+.daily-chart-svg .daily-duration-band { stroke: var(--color-neutral-18); opacity: 0.3; }
+.daily-chart-svg .daily-duration-offline { fill: var(--color-orange-16); }
 .daily-chart-svg .daily-duration-label.daily-duration-exercise { fill: var(--fill-daily-duration-exercise); }
 .daily-chart-svg .daily-duration-label.daily-duration-note { fill: var(--fill-daily-duration-note); }
-.daily-chart-svg :is(.daily-duration-override, .daily-duration-other) { fill: var(--rd-fill-daily-chart-svg-daily-duration-override); }
-.daily-chart-svg .daily-hover-guide { stroke: var(--rd-muted); }
-.daily-chart-svg .daily-hover-dot { fill: var(--rd-surface); }
-.daily-chart-svg .daily-basal-focus { fill: var(--rd-surface); stroke: var(--rd-basal); }
-#daytodaycharts .daily-distribution > .report-card { color: var(--rd-text); }
-#daytodaycharts .daily-insulin-key strong { color: var(--rd-text-strong); }
-#daytodaycharts :is(.daily-summary-caption, .daily-insulin-name small, .daily-carbs-comparison, .daily-macro-totals) { color: var(--rd-faint); }
-#daytodaycharts .daily-insulin-name { color: var(--rd-muted); }
-#daytodaycharts .daily-insulin-total { fill: var(--rd-text-strong); }
-#daytodaycharts .daily-insulin-unit { fill: var(--rd-faint); }
-#daytodaycharts .daily-insulin-ring circle { stroke: var(--rd-surface-3); }
-#daytodaycharts .daily-carbs-total { color: var(--rd-text-daily-carbs-total); }
-#daytodaycharts .daily-carbs-total > span { color: var(--rd-faint); }
-#daytodaycharts .daily-carbs-track { background: var(--rd-bg-daily-carbs-track); }
-#daytodaycharts .daily-basal-adjustments { border-top-color: var(--rd-border); color: var(--rd-muted); }
-.tooltip.daytoday-reading-tooltip { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); box-shadow: 0 4px 16px #0008; }
-.tooltip.daytoday-reading-tooltip :is(.daily-tooltip-header, .daily-tooltip-treatments) { border-color: var(--rd-border); }
-.tooltip.daytoday-reading-tooltip :is(.daily-tooltip-header strong, .daily-tooltip-metric strong, li span) { color: var(--rd-text-strong); }
-.tooltip.daytoday-reading-tooltip :is(.daily-tooltip-header span, .daily-tooltip-metric > span, .daily-tooltip-heading, li b) { color: var(--rd-muted); }
-.tooltip.daytoday-reading-tooltip :is(.daily-tooltip-metric > small, .daily-tooltip-heading small, time, li > small, .daily-tooltip-detail, .daily-tooltip-treatments > small) { color: var(--rd-faint); }
-.tooltip.daytoday-reading-tooltip .daily-tooltip-basal strong { color: var(--rd-basal); }
+.daily-chart-svg .daily-hover-guide { stroke: var(--color-blue-26); }
+.daily-chart-svg .daily-hover-dot { fill: var(--color-neutral-18); }
+.daily-chart-svg .daily-basal-focus { fill: var(--color-neutral-18); stroke: var(--color-blue-32); }
+#daytodaycharts .daily-insulin-ring circle { stroke: var(--color-neutral-20); }
+.tooltip.daytoday-reading-tooltip { box-shadow: 0 4px 16px var(--color-alpha-41); }
 
-/* Week to week. Weekday 5 is lightened to reach 3:1 on the dark surface. */
-.wtw-day-5 { --wtw-day: var(--rd-fill-wtw-day-5); }
-.wtw-combo-hatch { stroke: var(--rd-stroke-wtw-combo-hatch); }
-#weektoweekcharts .wtw-target-band { fill: var(--fill-target-band-dark); }
-#weektoweekcharts .wtw-sample.is-mbg { stroke: var(--rd-text); }
+/* Daily totals. */
+.daily-total-card { background: var(--color-neutral-19); color: var(--color-neutral-23); }
+.daily-total-bar { background: var(--color-neutral-20); }
 
-/* Calibrations. */
-#calibrations-chart svg { background: var(--rd-surface); border-color: var(--rd-border); }
-#calibrations-chart svg text { fill: var(--rd-axis-text); }
-#calibrations-chart .calibrations-point { stroke: var(--rd-surface); }
+/* Filter chips: default surface text, checked stays accent. */
+.report-chip { color: var(--color-neutral-23); }
 
-/* Hourly statistics and percentile. */
-#percentile-chart .percentile-target-band, #agp-chart .percentile-target-band { fill: var(--fill-target-band-dark); }
-#agp-daily .percentile-target-band { fill: var(--rd-fill-percentile-target-band); }
-#percentile-chart .percentile-median, #agp-chart :is(.agp-median, .agp-target-line), #agp-daily .agp-daily-line { stroke: var(--rd-basal); }
-#agp-daily .agp-daily-point { fill: var(--rd-basal); }
-#percentile-chart .percentile-hover-line { stroke: var(--rd-muted); }
-#percentile-tooltip { background: var(--rd-surface-3); color: var(--rd-text-strong); box-shadow: 0 1px 4px #0009; }
-
-/* Distribution pie and glucose pentagon. */
-.report-distribution-pie text { fill: var(--rd-text-strong); stroke: var(--rd-surface); }
-
-/* AGP. */
-.agp-wrap { color: var(--rd-text); }
-:is(.report-card, .report-filter-card) > h3, .report-stat-value { color: var(--rd-text-strong); }
-.agp-tir-name { color: var(--rd-text); }
-.report-stat-unit, .report-stat-label, .agp-tir-range, .agp-daily-label { color: var(--rd-muted); }
-.report-stat-hint, .agp-tir-time, .agp-empty { color: var(--rd-faint); }
-.agp-tir-bar { border-color: var(--rd-faint); }
-#report-progressbar[role="progressbar"] { border-color: var(--rd-faint); }
-.modern-ui .report-page { --bg-progress-value: var(--rd-accent); }
-.agp-tir-swatch { box-shadow: inset 0 0 0 1px var(--rd-shadow-agp-tir-swatch); }
-.agp-tir-row.agp-target .agp-tir-name { color: var(--rd-text-is-positive-basal-net); }
-.agp-daily-cell { border-color: var(--rd-border); }
-
-/* ---------- Modern theme ---------- */
-.modern-ui.report-ui { background: var(--rd-page); color-scheme: dark; }
-.modern-ui .report-page { background: var(--rd-page); color: var(--rd-text); color-scheme: dark; }
-.modern-ui .report-page .toolbar-title h2 { color: var(--rd-text-strong); }
+/* Modern theme: accent-color, literals and per-element tint. */
+.modern-ui.report-ui { background: var(--color-neutral-17); color-scheme: dark; }
+.modern-ui .report-page { --bg-progress-value: var(--color-blue-30); color: var(--color-neutral-23); color-scheme: dark; }
 .modern-ui .report-page .editor-content :is(input, select, textarea),
 .modern-ui .report-page .tabplaceholder :is(input, select, textarea),
 .modern-ui .report-page .ui-dialog-content :is(input, textarea, select),
-.modern-ui .report-page #treatments-report .filterbar select { background: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
-.modern-ui .report-page :is(.editor-content, .tabplaceholder) :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--rd-accent-hover); }
-.modern-ui .report-page .editor-content legend, .modern-ui .report-page .report-filters-title,
-.modern-ui .report-page .report-filter-card label { color: var(--rd-muted); }
-.modern-ui .report-page .authentication-status { background: var(--rd-surface); color: var(--rd-muted); border-color: var(--rd-border); }
-.modern-ui .report-page :is(.authentication-status a, .tabplaceholder a, .presetdates) { color: var(--rd-link); }
-.modern-ui .report-page #tabnav { border-color: var(--rd-border); background: var(--rd-surface); }
-.modern-ui .report-page #tabnav .menutab { color: var(--rd-muted); }
-.modern-ui .report-page #tabnav .menutab:hover { background: var(--rd-surface-3); color: var(--rd-text-strong); }
-.modern-ui .report-page #tabnav .selected { border-color: var(--rd-accent); background: var(--rd-accent); color: var(--text-inverse); box-shadow: none; }
-.modern-ui .report-page #tabnav .selected:hover { background: var(--rd-accent-hover); color: var(--text-inverse); }
-.modern-ui .report-page :is(#tabnav .menutab, .report-filter-panel > summary):focus-visible { outline-color: var(--rd-link); }
-.modern-ui .report-page #report-select { background: var(--rd-surface-2); color: var(--rd-text); border-color: var(--rd-border-strong); }
-.modern-ui .report-page #report-select:focus-visible { outline-color: var(--rd-link); }
-.modern-ui .report-page .report-filters { border-color: var(--rd-border); background: var(--rd-surface); }
-.modern-ui .report-page .report-filter-panel, .modern-ui .report-page .report-filter-panel .report-filters { border-color: var(--rd-border); background: var(--rd-surface); }
-.modern-ui .report-page .report-filter-panel > summary { background: var(--rd-surface-2); color: var(--rd-text); }
-.modern-ui .report-page .report-filter-panel[open] > summary { border-bottom-color: var(--rd-border); }
-.modern-ui .report-page .presetdates { border-color: var(--rd-border-strong); }
-.modern-ui .report-page .presetdates:hover { background: var(--rd-surface-3); }
-.modern-ui .report-page #rp_show { border-color: var(--rd-accent); background: var(--rd-accent); color: var(--text-inverse); }
-.modern-ui .report-page #rp_show:hover { border-color: var(--rd-accent-hover); background: var(--rd-accent-hover); }
-.modern-ui .report-page #info { color: var(--rd-muted); }
-.modern-ui .report-page .tabplaceholder { border-color: var(--rd-border); box-shadow: none; background: var(--rd-surface); color: var(--rd-text); color-scheme: dark; }
-.modern-ui .report-page .tabplaceholder :is(h3, h4) { color: var(--rd-text-strong); }
-.modern-ui .report-page .tabplaceholder > b { color: var(--rd-muted); }
+.modern-ui .report-page #treatments-report .filterbar select { background: var(--color-neutral-19); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
+.modern-ui .report-page :is(.editor-content, .tabplaceholder) :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--color-blue-31); }
+.modern-ui .report-page :is(.authentication-status a, .tabplaceholder a, .presetdates) { color: var(--color-blue-29); }
+.modern-ui .report-page #tabnav .selected { border-color: var(--color-blue-30); background: var(--color-blue-30); color: var(--text-inverse); box-shadow: none; }
+.modern-ui .report-page :is(#tabnav .menutab, .report-filter-panel > summary):focus-visible { outline-color: var(--color-blue-29); }
+.modern-ui .report-page #tabnav .menutab:hover { background: var(--color-neutral-20); color: var(--color-neutral-24); }
+.modern-ui .report-page #report-select { background: var(--color-neutral-19); color: var(--color-neutral-23); border-color: var(--color-neutral-22); }
+.modern-ui .report-page #report-select:focus-visible { outline-color: var(--color-blue-29); }
+.modern-ui .report-page .tabplaceholder { box-shadow: none; color-scheme: dark; }
+.modern-ui .report-page .tabplaceholder > b { color: var(--color-blue-26); }
 .modern-ui .report-page .tabplaceholder :is(button, input[type="button"]),
-.modern-ui .report-page .ui-dialog-buttonpane button { border-color: var(--rd-border-strong); background: var(--rd-surface-2); color: var(--rd-text); }
-.modern-ui .report-page .tabplaceholder :is(th, td.tdborder) { border-color: var(--rd-border); }
-.modern-ui .report-page .tabplaceholder table:not(.report-table) th { background: var(--rd-surface-2); color: var(--rd-muted); }
-.modern-ui .report-page .tabplaceholder .axis text { fill: var(--rd-axis-text); }
-.modern-ui .report-page .tabplaceholder .axis :is(path, line) { stroke: var(--rd-axis) !important; }
-.modern-ui .report-page #daytodaycharts > .daily-report-card { border-top-color: var(--rd-border); }
-.modern-ui .report-page #treatments-placeholder :is(.treatments-classic-header, th),
-.modern-ui .report-page #treatments-placeholder .treatments-classic-day { background: var(--rd-surface) !important; }
-.modern-ui .report-page .tooltip { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); }
-.modern-ui .report-page .agp-tir-name { color: var(--rd-text); }
-.modern-ui .report-page :is(.report-stat .report-stat-unit, .agp-tir-range, .report-note) { color: var(--rd-muted); }
-.modern-ui .report-page .report-card { border-color: var(--rd-border); }
-.modern-ui .report-page .report-card > h3 { border-bottom-color: var(--rd-border); background: var(--rd-surface-2); color: var(--rd-text-strong); }
-.modern-ui .report-page :is(.report-stat, .agp-tir-row) { border-bottom-color: var(--rd-border); }
-.modern-ui .report-page .report-stat .report-stat-value, .modern-ui .report-page .agp-tir-pct { color: var(--rd-text-strong); }
-.modern-ui .report-page .report-stat .report-stat-label { color: var(--rd-muted); }
-.modern-ui .report-page :is(.report-stat .report-stat-hint, .agp-tir-time) { color: var(--rd-faint); }
-.modern-ui .report-page .agp-target { background: var(--rd-bg-agp-target); }
-.modern-ui .report-page .agp-daily-cell { border-color: var(--rd-border); }
-.modern-ui .report-page .agp-daily-label { border-bottom-color: var(--rd-border); background: var(--rd-surface-2); color: var(--rd-text); }
-.modern-ui .report-page :is(#percentile-tooltip, .hourlystats-tooltip) { background: var(--rd-surface-3); color: var(--rd-text); border-color: var(--rd-border-strong); box-shadow: 0 4px 16px #0009; }
-.modern-ui .report-page .ui-dialog { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border-strong); color-scheme: dark; }
-.modern-ui .report-page :is(.ui-dialog-titlebar, .ui-dialog-content, .ui-dialog-buttonpane) { background: var(--rd-surface); color: var(--rd-text); border-color: var(--rd-border); }
-
-/* Modern day to day. */
-.modern-ui .report-page #daytodaycharts > .daily-report-card { border-color: var(--rd-border); box-shadow: none; }
-.modern-ui .report-page #daytodaycharts div.daily-chart-aside { border-color: var(--rd-border); background: var(--rd-surface-2); }
-.modern-ui .report-page #daytodaycharts .daily-chart-header h3 { color: var(--rd-text-strong); }
-.modern-ui .report-page .daily-trend-pill { border-color: var(--rd-border); background: var(--rd-surface-2); color: var(--rd-muted); }
-.modern-ui .report-page #daytodaycharts .axis text { fill: var(--rd-axis-text); }
-.modern-ui .report-page #daytodaycharts .axis .domain { stroke: var(--rd-axis) !important; }
-.modern-ui .report-page #daytodaycharts .x.axis .tick line { stroke: var(--rd-grid) !important; }
-.modern-ui .report-page .daily-axis-label { fill: var(--rd-muted); }
-.modern-ui .report-page .daily-treatment text { stroke: var(--rd-surface); }
-.modern-ui .report-page .daily-chart-legend { border-top-color: var(--rd-border); color: var(--rd-muted); }
-.modern-ui .report-page .daily-chart-legend span::before { background: var(--rd-bg-daily-chart-legend-span); }
-.modern-ui .report-page .daily-chart-legend .daily-legend-target::before { border-color: var(--rd-border-daily-legend-target); background: var(--rd-bg-daily-legend-target); }
-.modern-ui .report-page .daily-chart-legend .daily-legend-basal::before, .modern-ui .report-page .daily-chart-legend :is(.daily-legend-bolus, .daily-legend-carbs)::before { background: var(--rd-insulin); }
-.modern-ui .report-page .daily-chart-legend .daily-legend-carbs::before { background: var(--rd-bg-daily-legend-carbs); }
-.modern-ui .report-page #daytodaycharts .daily-distribution > .report-card { background: var(--rd-surface); }
-.modern-ui .report-page #daytodaycharts .daily-insulin-name { color: var(--rd-muted); }
-.modern-ui .report-page #daytodaycharts .daily-insulin-name small, .modern-ui .report-page #daytodaycharts .daily-nutrition-details { color: var(--rd-faint); }
-.modern-ui .report-page #daytodaycharts .daily-carbs-total, .modern-ui .report-page #daytodaycharts .daily-carbs-total > span { color: var(--rd-text-daytodaycharts-daily-carbs-total); }
-.modern-ui .report-page #daytodaycharts .daily-macro-totals { border-top-color: var(--rd-border); }
-.modern-ui .report-page .daily-display-controls { border-color: var(--rd-border); background: var(--rd-surface-2); color: var(--rd-muted); }
-@media (max-width: 1100px) {
-  .modern-ui .report-page #daytodaycharts div.daily-chart-aside { border-top-color: var(--rd-border); }
+.modern-ui .report-page .ui-dialog-buttonpane button { border-color: var(--color-neutral-22); background: var(--color-neutral-19); color: var(--color-neutral-23); }
+.modern-ui .report-page .agp-daily-label { color: var(--color-neutral-23); }
+.modern-ui .report-page .daily-display-controls { background: var(--color-neutral-19); }
+.modern-ui .report-page .daily-treatment text { stroke: var(--color-neutral-18); }
+.report-page .authentication-status > strong { color: var(--color-neutral-24); }
+.modern-ui .report-page :is(#percentile-tooltip, .hourlystats-tooltip) { background: var(--color-neutral-20); color: var(--color-neutral-23); border-color: var(--color-neutral-22); box-shadow: 0 4px 16px var(--color-alpha-40); }
+.modern-ui .report-page .ui-dialog { background: var(--color-neutral-18); color: var(--color-neutral-23); border-color: var(--color-neutral-22); color-scheme: dark; }
+.modern-ui .report-page :is(.ui-dialog-titlebar, .ui-dialog-content, .ui-dialog-buttonpane) { background: var(--color-neutral-18); color: var(--color-neutral-23); border-color: var(--color-neutral-21); }
+.modern-ui .report-page #daytodaycharts > .daily-report-card { box-shadow: none; }
+.modern-ui .report-page .daily-chart-legend span::before { background: var(--color-teal-04); }
+.modern-ui .report-page .daily-chart-legend .daily-legend-target::before { border-color: var(--color-alpha-28); background: var(--color-alpha-27); }
+.modern-ui .report-page .daily-chart-legend .daily-legend-basal::before, .modern-ui .report-page .daily-chart-legend :is(.daily-legend-bolus, .daily-legend-carbs)::before { background: var(--color-blue-33); }
+.modern-ui .report-page .daily-chart-legend .daily-legend-carbs::before { background: var(--color-orange-12); }
+.modern-ui .report-page #daytodaycharts .daily-macro-totals { border-top-color: var(--color-neutral-21); }
+.modern-ui .report-page #treatments-report .treatment-detail-row > td { border-bottom-color: var(--color-neutral-21); }
+.modern-ui .report-page #treatments-report :is(.treatment-action, .treatment-menu > summary):hover {
+  background: var(--color-neutral-20); border-color: var(--color-neutral-22); color: var(--color-neutral-24);
+}
+.modern-ui .report-page #treatments-report .treatment-menu[open] > .deleteTreatment {
+  border-color: var(--color-neutral-22); background: var(--color-neutral-19); color: var(--color-red-15); box-shadow: 0 5px 18px var(--color-alpha-40);
 }
 
-/* Modern treatments. */
-.modern-ui .report-page #treatments-report .treatments-period,
-.modern-ui .report-page #treatments-report .filterbar label,
-.modern-ui .report-page #treatments-report .recordcount { color: var(--rd-muted); border-color: var(--rd-border); }
-.modern-ui .report-page .treatment-table-wrap { border-color: var(--rd-border); }
-.modern-ui .report-page #treatments-report .treatments-table thead th { border-bottom-color: var(--rd-border); background: var(--rd-surface-3) !important; color: var(--rd-muted); }
-.modern-ui .report-page #treatments-report .treatments-table th small { color: var(--rd-faint); }
-.modern-ui .report-page #treatments-report .treatment-day-row th { border-bottom-color: var(--rd-border); background: var(--rd-surface-2) !important; color: var(--rd-text-strong); }
-.modern-ui .report-page #treatments-report .treatment-data-row { background: var(--rd-surface); }
-.modern-ui .report-page #treatments-report .treatment-data-row:hover,
-.modern-ui .report-page #treatments-report .treatment-data-row.is-expanded,
-.modern-ui .report-page .treatment-data-row.is-expanded, .modern-ui .report-page .treatment-detail-row { background: var(--rd-surface-3); }
-.modern-ui .report-page #treatments-report .treatment-data-row td, .modern-ui .report-page .treatment-detail-grid dd { border-bottom-color: var(--rd-border); color: var(--rd-text); }
-.modern-ui .report-page #treatments-report .treatment-data-row :is(.treatment-col-3, .treatment-col-5) { color: var(--rd-insulin); }
-.modern-ui .report-page #treatments-report .treatment-data-row .treatment-col-4 { color: var(--rd-text-daytodaycharts-daily-carbs-total); }
-.modern-ui .report-page #treatments-report .treatment-data-row .treatment-empty, .modern-ui .report-page .treatment-detail-grid dt { color: var(--rd-faint); }
-.modern-ui .report-page .treatment-badge { background: var(--rd-surface-3); color: var(--rd-muted); }
-.modern-ui .report-page .treatment-badge-insulin { background: var(--rd-bg-treatment-badge-insulin); color: var(--rd-text-treatment-badge-insulin); }
-.modern-ui .report-page .treatment-badge-basal { background: var(--rd-bg-treatment-badge-basal); color: var(--rd-text-treatment-badge-basal); }
-.modern-ui .report-page .treatment-badge-meal { background: var(--rd-bg-treatment-badge-meal); color: var(--rd-text-treatment-badge-meal); }
-.modern-ui .report-page .treatment-note-preview { color: var(--rd-muted); }
-.modern-ui .report-page #treatments-report :is(.treatment-action, .treatment-menu > summary) { color: var(--rd-muted); }
-.modern-ui .report-page #treatments-report :is(.treatment-action, .treatment-menu > summary):hover { background: var(--rd-surface-3); border-color: var(--rd-border-strong); color: var(--rd-text-strong); }
-.modern-ui .report-page #treatments-report .treatment-menu[open] > .deleteTreatment { border-color: var(--rd-border-strong); background: var(--rd-surface-2); color: var(--rd-text-basal-net); box-shadow: 0 5px 18px #0009; }
-.modern-ui .report-page #treatments-report .treatment-detail-row > td { border-bottom-color: var(--rd-border); }
+/* Focus ring on filter inputs uses a translucent blue that would be nearly
+   invisible on the dark background, so re-declare it with a lighter tone. */
+:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select):focus {
+  border-color: var(--color-blue-29); box-shadow: 0 0 0 3px var(--color-alpha-42);
+}
 
-/* Profiles report colours */
-:root { --profiles-basal: #5a9be6; --profiles-carbratio: #ff9a66; --profiles-isf: #66cc66; --profiles-target: #c792ea; }
-.profiles-ranges tr:nth-child(even) { background: var(--rd-surface-2); }
-.profiles-ranges tr.profiles-hl { background: var(--rd-surface-3); }
-
-/* Report filter cards and chips */
-.report-filter-card { background: var(--rd-surface-2); border-color: var(--rd-border); }
-.presetdates, .report-weekday-preset, .report-chip { border-color: var(--rd-border-strong); color: var(--rd-link); }
-.report-chip { color: var(--rd-text); }
-.presetdates:hover, .report-weekday-preset:hover, .report-chip:hover { background: var(--rd-surface-3); }
-.report-chip:has(input:checked) { background: var(--rd-accent); border-color: var(--rd-accent); color: #fff; }
-.report-filter-actions { background: var(--rd-surface); border-color: var(--rd-border); }
-
-:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select) { background-color: var(--rd-surface); border-color: var(--rd-border-strong); color: var(--rd-text); color-scheme: dark; }
-:is(.report-filter-card, .daily-option-appearance) :is(input[type="date"], input[type="text"], input[type="number"], select):focus { border-color: var(--rd-link); box-shadow: 0 0 0 3px rgba(121, 176, 240, 0.28); }
+/* Report filter select chevrons use a hard-coded SVG data URI. */
 :is(.report-filter-card, .daily-option-appearance) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-
-.report-page .authentication-status { background: var(--rd-surface); border-color: var(--rd-border); color: var(--rd-muted); }
-.report-page .authentication-status > strong { color: var(--rd-text-strong); }
-.report-page .authentication-status a { border-color: var(--rd-border-strong); color: var(--rd-link); }
-.report-page .authentication-status a:hover { background: var(--rd-surface-3); }
-
-.report-page .report-divider { background: var(--rd-border); }
-
-.daily-total-card { background: var(--rd-surface-2); color: var(--rd-text); }
-.daily-total-bar { background: var(--rd-surface-3); }
-.daily-total-nutrition { border-top-color: var(--rd-border); }
-
-#daytoday-placeholder .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
-
-:root {
-  --border-agp-header: var(--rd-border);
-  --text-toolbar-title-h2: var(--rd-text-strong);
-  --report-heading-accent: var(--rd-accent);
-  --text-secondary: var(--rd-muted);
-  --border-daily-display-controls: var(--rd-border);
-  --report-table-border: var(--rd-border-strong);
-  --border-report-bordered-table: var(--rd-border-strong);
-  --report-table-head: var(--rd-surface-2);
-  --report-table-head-text: var(--rd-muted);
-  --row-zebra: rgba(255, 255, 255, .045);
-  --row-hover: rgba(121, 176, 255, .14);
-}
+.modern-ui .report-page #daytodaycharts .daily-option-appearance select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a5b4c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }

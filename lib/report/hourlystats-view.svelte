@@ -368,21 +368,5 @@
         .hourly-basal-average .is-negative {background: var(--bg-is-negative);}
         .hourly-basal-average .is-positive {background: var(--bg-is-positive);}
         .hourly-basal-average .is-neutral {background: var(--bg-hourly-basal-unavailable);}
-
-        @media (prefers-color-scheme: dark) {
-            :is(.hs-axis text, .hs-axis-label) {fill: var(--rd-axis-text);}
-            .hs-axis path,  .hs-axis line {stroke: var(--rd-axis);}
-            .hs-grid line {stroke: var(--rd-grid);}
-            .hourlystats-tooltip {background: var(--rd-surface);color: var(--rd-text);border-color: var(--rd-border-strong);box-shadow: 0 2px 6px #0008;}
-            .hs-range-neutral {--hs-stroke: var(--rd-basal);--hs-fill: var(--rd-series-hs-fill-neutral);}
-            .hs-range-low {--hs-fill: var(--rd-series-hs-fill-low);}
-            .hs-range-high {--hs-fill: var(--rd-series-hs-fill-high);}
-            .hs-range-inrange {--hs-stroke: var(--rd-series-glucose-in-range);--hs-fill: var(--rd-series-hs-fill-inrange);}
-            .hourly-basal-table .is-negative .basal-net {color: var(--rd-text-basal-net);}
-            .hourly-basal-table .is-positive .basal-net {color: var(--rd-text-is-positive-basal-net);}
-            .hourly-basal-average .is-negative {background: var(--rd-bg-is-negative);}
-            .hourly-basal-average .is-positive {background: var(--rd-bg-is-positive);}
-            .hourly-basal-average .is-neutral {background: var(--rd-surface-2);}
-        }
     }
 </style>

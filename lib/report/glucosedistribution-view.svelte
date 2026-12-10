@@ -369,18 +369,5 @@
     @media print { .gd-pentagon { break-inside: avoid; } }
   }
 
-  @media (prefers-color-scheme: dark) {
-    :global {
-      .gd-wrap { color: var(--rd-text); }
-      .gd-vbar { border-color: var(--rd-faint); }
-      .gd-pentagon, .gd-pentagon-label { color: var(--rd-text); }
-      .gd-pentagon-score, .modern-ui .report-page .gd-pentagon .report-stat .report-stat-value { color: var(--rd-text-strong); }
-      .gd-pentagon-outline { stroke: var(--rd-stroke-gd-pentagon-outline); }
-      .gd-pentagon-axis { stroke: var(--rd-stroke-gd-pentagon-axis); }
-      .gd-pentagon-reference { stroke: var(--rd-stroke-gd-pentagon-reference); }
-      .gd-pentagon-patient { stroke: var(--rd-stroke-gd-pentagon-patient); }
-      .gd-pentagon-overflow { fill: var(--rd-fill-gd-pentagon-overflow); }
-    }
-  }
 </style>
 
