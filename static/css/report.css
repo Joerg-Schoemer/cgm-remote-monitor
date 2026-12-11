@@ -633,58 +633,6 @@ label {
 .report-axis :is(.domain, .tick line) { stroke: currentColor; }
 .report-axis .tick text { fill: currentColor; }
 
-/* Profiles report: responsive cards + basal step chart */
-.profiles-grid { display: flex; flex-direction: column; gap: 24px; }
-.profiles-card { min-width: 0; overflow-wrap: anywhere; margin-bottom: 0; }
-.profiles-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: stretch; }
-.profiles-cards > .report-card { margin: 0; min-width: 0; }
-.profiles-stat-text { font-size: 16px; }
-.profiles-step-chart { display: block; flex: 1 1 260px; min-width: 0; height: auto; max-width: 600px; }
-.profiles-step-area { fill: var(--profiles-color); fill-opacity: 0.15; stroke: none; }
-.profiles-step-line { fill: none; stroke: var(--profiles-color); stroke-width: 2; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.profiles-grid-line { stroke: currentColor; stroke-opacity: 0.2; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.profiles-axis { fill: currentColor; font-size: 10px; }
-.profiles-step-chart { touch-action: pan-y; cursor: crosshair; }
-.profiles-cursor { pointer-events: none; }
-.profiles-cursor-line { stroke: currentColor; stroke-opacity: 0.6; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-.profiles-cursor-dot { fill: var(--profiles-color); stroke: Canvas; stroke-width: 1.5; }
-.profiles-cursor-text { fill: currentColor; font-size: 11px; font-weight: bold; paint-order: stroke; stroke: Canvas; stroke-width: 3px; stroke-linejoin: round; }
-
-.profiles-step-basal { --profiles-color: var(--profiles-basal); }
-.profiles-step-carbratio { --profiles-color: var(--profiles-carbratio); }
-.profiles-step-isf { --profiles-color: var(--profiles-isf); }
-.profiles-step-label { fill: currentColor; font-size: 9px; }
-.profiles-unit { opacity: 0.7; }
-.profiles-card .profiles-ranges { width: auto; margin: 4px 0 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.profiles-ranges td { padding: 1px 10px; }
-.profiles-ranges tr:nth-child(even) { background: var(--bg-row-alt); }
-.profiles-ranges .profiles-value { text-align: right; font-weight: 600; }
-.profiles-metric-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; }
-.profiles-metric-body > .profiles-ranges { flex: 0 0 auto; }
-
-.profiles-step-hl { fill: var(--profiles-color); opacity: 0; pointer-events: none; }
-.profiles-step-hl.profiles-hl { opacity: 0.2; }
-.profiles-step-dot { fill: var(--profiles-color); pointer-events: none; }
-.profiles-ranges tr[data-idx] { cursor: default; }
-.profiles-ranges tr.profiles-hl { background: var(--color-alpha-11); }
-.profiles-timeline { display: block; max-width: none; }
-#profiles-timeline { overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; }
-.profiles-tl-item { cursor: pointer; --profiles-color: var(--profiles-basal); }
-.profiles-tl-bar { fill: var(--profiles-color); fill-opacity: 0.18; stroke: var(--profiles-color); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.profiles-tl-dot { fill: var(--profiles-color); stroke: Canvas; stroke-width: 1.5; }
-.profiles-tl-item:hover .profiles-tl-bar { fill-opacity: 0.35; }
-/* Selected record (WCAG 1.4.1 / 1.4.11): not colour alone - thick dark outline, filled bar, larger ring-shaped dot,
-   bold underlined label; every cue has at least 3:1 contrast against the background (text colour on card). */
-.profiles-tl-selected .profiles-tl-bar { fill-opacity: 0.55; stroke: currentColor; stroke-width: 3; }
-.profiles-tl-selected .profiles-tl-dot { stroke: currentColor; stroke-width: 3; }
-.profiles-tl-label-sel { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
-.profiles-timeline-card { margin-top: 16px; margin-bottom: 16px; }
-.agp-wrap.profiles-wrap, .modern-ui .report-page .agp-wrap.profiles-wrap { width: 100%; max-width: none; }
-.profiles-cards > .report-card { display: flex; flex-direction: column; }
-.profiles-cards > .report-card > .profiles-metric-body { flex: 1 1 auto; align-content: space-between; }
-.profiles-metric-body > .profiles-step-chart { align-self: flex-end; }
-.profiles-step-target { --profiles-color: var(--profiles-target); }
-
 /* Report filters: cards, chips and a sticky action bar */
 .report-filter-panel > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .report-filter-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: stretch; }
@@ -728,16 +676,6 @@ label {
 }
 .report-filter-card label { cursor: pointer; }
 .report-filter-card .report-filter-row > label { margin: 0; }
-/* Keyboard focus: dashed text-colour outline on the bar (outline itself is unreliable on SVG groups) */
-.profiles-tl-item:focus { outline: none; }
-.profiles-tl-item:focus-visible .profiles-tl-bar { stroke: currentColor; stroke-width: 3; stroke-dasharray: 6 3; }
-.profiles-tl-item:focus-visible .profiles-tl-dot { stroke: currentColor; stroke-width: 3; }
-@media (forced-colors: active) {
-  .profiles-tl-bar { fill: Canvas; stroke: CanvasText; }
-  .profiles-tl-selected .profiles-tl-bar { fill: Highlight; stroke-width: 3; }
-  .profiles-tl-dot { fill: CanvasText; stroke: Canvas; }
-  .profiles-tl-selected .profiles-tl-dot { fill: Highlight; stroke: CanvasText; }
-}
 
 /* Authentication status: a card with the state on top and the actions as chips */
 .report-page .authentication-status {

@@ -15,15 +15,26 @@
 var path = require('path');
 
 // Svelte's client init_operations reads Element.prototype, Node.prototype, ...
-// which the browser provides as globals but plain jsdom installs do not.
+// which the browser provides as globals but plain jsdom installs do not. Copy
+// whatever constructor-like globals the jsdom window exposes (Element etc.,
+// plus MutationObserver and the media elements Svelte's event() delegate path
+// references at mount) onto the Node global object. These must always be bound
+// to the *current* jsdom window: Svelte derives per-node setter sets by walking
+// an element's prototype chain up to Element.prototype, and lazily-created SVG
+// templates belong to whichever window was active when they were first built.
+// Binding them per mount keeps Element.prototype in sync with those elements
+// across tests that each install a fresh jsdom DOM (see profiles-report.test.js).
 function installConstructorGlobals () {
-  var w = (typeof window !== 'undefined' && window) || (global && global.window);
-  ['Element', 'Node', 'Text', 'DocumentFragment', 'HTMLElement', 'Comment', 'CharacterData', 'Range', 'customElements']
-    .forEach(function (name) {
-      if (typeof global[name] === 'undefined' && w && w[name]) {
-        try { global[name] = w[name]; } catch { /* non-configurable global */ }
-      }
-    });
+  const w = (typeof window !== 'undefined' && window) || (global && global.window);
+  if (!w) return;
+  const names = ['Element', 'Node', 'Text', 'DocumentFragment', 'HTMLElement', 'Comment',
+    'CharacterData', 'Range', 'MutationObserver', 'customElements', 'HTMLMediaElement',
+    'HTMLVideoElement', 'HTMLAudioElement', 'HTMLIFrameElement', 'HTMLFormElement'];
+  names.forEach(function (name) {
+    if (w[name]) {
+      try { global[name] = w[name]; } catch { /* non-configurable global */ }
+    }
+  });
 }
 
 module.exports = function mountSvelte (Component, props) {

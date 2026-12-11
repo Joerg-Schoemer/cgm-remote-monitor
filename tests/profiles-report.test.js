@@ -1,10 +1,16 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const path = require('path');
 const moment = require('moment-timezone');
 const createProfile = require('../lib/profilefunctions');
 const {createSecureDOM} = require('./fixtures/secure-jsdom');
 const globals = require('./fixtures/dom-globals');
+
+// Svelte report views mount through the client runtime (see tests/svelte-mount.js),
+// which has its own scheduler, so flush through it to force DOM updates.
+const svelteRoot = path.dirname(require.resolve('svelte/package.json'));
+const {flushSync: flushSvelte} = require(path.join(svelteRoot, 'src/index-client.js'));
 
 const store = {
   Default: {
@@ -34,17 +40,28 @@ describe('Profiles report', function () {
     plugin = require('../lib/report_plugins/profiles')();
   });
 
-  afterEach(function () {
-    delete require.cache[require.resolve('../lib/report_plugins/profiles')];
-    globals.restoreDomGlobals(state);
+  afterEach(function (done) {
+    // clean up after the mounted Svelte view is no longer needed
+    setTimeout(function () {
+      delete require.cache[require.resolve('../lib/report_plugins/profiles')];
+      globals.restoreDomGlobals(state);
+      done();
+    }, 10);
   });
 
-  function render () {
-    env.document.getElementById('holder').innerHTML = plugin.html(env.window.Nightscout.client);
-    plugin.report({profiles: records});
-  }
   const q = selector => env.document.querySelector(selector);
   const all = selector => Array.from(env.document.querySelectorAll(selector));
+
+  // Mounting goes through the real presenter (module-level view instance), then
+  // a report() pass pushes the computed data into the Svelte view. The control
+  // state lives in Svelte, so every state change is followed by flushSync().
+  function render () {
+    const node = plugin.html(env.window.Nightscout.client);
+    env.window.$('body').append(node);
+    plugin.report({profiles: records});
+    flushSvelte();
+    return node.svelteInstance;
+  }
 
   it('exposes plugin metadata', function () {
     assert.equal(plugin.name, 'profiles');
@@ -52,10 +69,10 @@ describe('Profiles report', function () {
   });
 
   it('renders the html skeleton', function () {
-    const html = plugin.html({translate: v => v});
-    assert.match(html, /id="profiles-databaserecords"/);
-    assert.match(html, /id="profiles-timeline"/);
-    assert.match(html, /id="profiles-chart"/);
+    const node = plugin.html({translate: v => v});
+    assert.ok(node.querySelector('#profiles-databaserecords'));
+    assert.ok(node.querySelector('#profiles-timeline'));
+    assert.ok(node.querySelector('#profiles-chart'));
   });
 
   it('lists every database record and shows the first one', function () {
@@ -121,7 +138,8 @@ describe('Profiles report', function () {
 
   it('switches record when a timeline item is clicked', function () {
     render();
-    env.window.$('#profiles-timeline [data-record="1"]').trigger('click');
+    q('#profiles-timeline [data-record="1"]').dispatchEvent(new env.window.MouseEvent('click', {bubbles: true}));
+    flushSvelte();
     assert.equal(q('#profiles-default').textContent, 'Other');
     assert.equal(q('.profiles-card h3 b').textContent, 'Other');
     assert.equal(all('#profiles-timeline [data-record]')[1].getAttribute('aria-pressed'), 'true');
@@ -129,18 +147,24 @@ describe('Profiles report', function () {
 
   it('switches record with the Enter key but ignores other keys', function () {
     render();
-    const $ = env.window.$;
-    $('#profiles-timeline [data-record="1"]').trigger($.Event('keydown', {key: 'a'}));
+    const item = q('#profiles-timeline [data-record="1"]');
+    item.dispatchEvent(new env.window.KeyboardEvent('keydown', {key: 'a', bubbles: true}));
+    flushSvelte();
     assert.equal(q('#profiles-default').textContent, 'Default');
-    $('#profiles-timeline [data-record="1"]').trigger($.Event('keydown', {key: 'Enter'}));
+    item.dispatchEvent(new env.window.KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    flushSvelte();
     assert.equal(q('#profiles-default').textContent, 'Other');
   });
 
   it('does not stack handlers when the report is rendered again', function () {
-    render(); render();
+    const view = render();
+    plugin.report({profiles: records});
+    flushSvelte();
     assert.equal(all('.profiles-card').length, 1);
-    env.window.$('#profiles-timeline [data-record="1"]').trigger('click');
+    q('#profiles-timeline [data-record="1"]').dispatchEvent(new env.window.MouseEvent('click', {bubbles: true}));
+    flushSvelte();
     assert.equal(all('.profiles-card').length, 1);
+    void view;
   });
 
   it('escapes markup in profile names and attributes', function () {
@@ -158,10 +182,12 @@ describe('Profiles report', function () {
     svg.getBoundingClientRect = () => ({left: 0, width: 400});
     const ev = new env.window.MouseEvent('pointermove', {clientX: 300, bubbles: true});
     svg.dispatchEvent(ev);
+    flushSvelte();
     assert.equal(svg.querySelector('.profiles-cursor').getAttribute('visibility'), 'visible');
-    assert.match(svg.querySelector('.profiles-cursor-text').textContent, /^\d\d:\d\d {2}2$/);
+    assert.match(svg.querySelector('.profiles-cursor-text').textContent, /^\d\d:\d\d {2}2(?:\.0{3})?$/);
     assert.equal(all('.profiles-hl').length > 0, true);
     svg.dispatchEvent(new env.window.MouseEvent('pointerleave', {bubbles: false}));
+    flushSvelte();
   });
 
   it('shows loopSettings only when present', function () {

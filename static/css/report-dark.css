@@ -264,8 +264,6 @@ input, select, textarea { background: var(--color-neutral-05); color: var(--colo
 /* Loopalyzer (scoped custom properties and buttons). */
 #loopalyzer-placeholder { --loopalyzer-tick: var(--color-neutral-06); --loopalyzer-surface: var(--color-neutral-03); --loopalyzer-marking: var(--color-neutral-17); --loopalyzer-timeshift: var(--color-neutral-05); --loopalyzer-basal: var(--color-blue-16); --loopalyzer-iob: var(--color-blue-16); --loopalyzer-glucose-range: var(--color-alpha-22); --loopalyzer-prediction: var(--color-violet-06); }
 #loopalyzer-profiles-table td tr:nth-child(even) td td { background-color: var(--color-neutral-05); }
-.profiles-ranges tr:nth-child(even) { background: var(--bg-row-alt); }
-.profiles-ranges tr.profiles-hl { background: var(--color-neutral-06); }
 #loopalyzer-buttons .la-btn { color: var(--color-neutral-17); border-color: var(--color-neutral-10); }
 #loopalyzer-buttons .la-btn:hover { background: var(--color-neutral-05); border-color: var(--color-blue-11); }
 #loopalyzer-buttons .la-btn:active { background: var(--color-blue-11); border-color: var(--color-blue-11); color: var(--text-inverse); }
