@@ -331,19 +331,6 @@ label {
 /* profiles report */
 #profiles-chart { width: 100%; height: 100%; }
 
-/* percentile report */
-.percentile-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-#percentile-chart { width: 100%; position: relative; }
-#percentile-chart svg { display: block; }
-#percentile-chart svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-#percentile-chart :is(.percentile-target-band, .percentile-band-outer, .percentile-band-inner) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-#percentile-tooltip { position: absolute; pointer-events: none; background: var(--bg-percentile-tooltip); color: var(--text-inverse); font-size: 11px; line-height: 1.4; padding: 6px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 1px 4px var(--shadow-percentile-tooltip); opacity: 0; transition: opacity 0.08s; z-index: 10; }
-#percentile-tooltip .percentile-tt-h { font-weight: 700; margin-bottom: 2px; }
-#percentile-tooltip.is-visible { opacity: 1; }
-#percentile-chart :is(.percentile-axis text, .percentile-axis-label) { font-size: 11px; fill: var(--fill-axis-text); }
-#percentile-chart .percentile-axis-label { text-anchor: middle; }
-#percentile-chart .percentile-hover-line { opacity: 0; }
-#percentile-chart .percentile-hover-line.is-visible { opacity: 1; }
 :is(#percentile-chart, #hourlystats-overviewchart) .percentile-hover-target { fill: none; pointer-events: all; }
 /* loopalyzer report */
 #loopalyzer-charts, #loopalyzer-profiles { padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-loopalyzer); }
@@ -568,14 +555,6 @@ label {
 #weektoweekcharts .wtw-sample { stroke: var(--wtw-day); stroke-width: 1; }
 /* Meter readings keep their dark, thicker outline. */
 #weektoweekcharts .wtw-sample.is-mbg { opacity: 100%; stroke: var(--stroke-sample); stroke-width: 2; }
-#percentile-chart .percentile-grid line { stroke: var(--stroke-grid); stroke-width: 1; }
-#percentile-chart .percentile-axis :is(.tick line, .domain) { stroke: var(--stroke-axis); }
-#percentile-chart :is(.percentile-median, .percentile-target-line, .percentile-hover-line) { fill: none; stroke-width: 1; }
-#percentile-chart .percentile-median { stroke: var(--stroke-basal); stroke-width: 2.5; }
-#percentile-chart .percentile-target-line { stroke-dasharray: 4, 3; }
-#percentile-chart .percentile-target-low { stroke: var(--stroke-percentile-target-low); }
-#percentile-chart .percentile-target-high { stroke: var(--stroke-percentile-target-high); }
-#percentile-chart .percentile-hover-line { stroke: var(--stroke-percentile-hover-line); stroke-dasharray: 3, 3; }
 #agp-chart :is(.agp-median, .agp-target-line), #agp-daily .agp-daily-line { fill: none; stroke: var(--stroke-basal); stroke-width: 1; }
 #agp-chart .agp-median { stroke-width: 2.5; }
 #agp-chart .agp-target-line { stroke-dasharray: 4, 3; }
@@ -585,9 +564,6 @@ label {
 
 /* Fill and size of chart elements that used to be set as SVG attributes. */
 :is(.daily-chart-svg, #weektoweekcharts, #calibrations-chart, #hourlystats-overviewchart) .daily-chart-background { fill: var(--fill-surface); }
-#percentile-chart .percentile-target-band { fill: var(--fill-target-band); }
-#percentile-chart .percentile-band-outer { fill: var(--fill-percentile-band-outer); }
-#percentile-chart .percentile-band-inner { fill: var(--fill-percentile-band-inner); }
 #agp-chart .percentile-target-band { fill: var(--fill-target-band); }
 #agp-chart .percentile-band-outer { fill: var(--fill-agp-chart-percentile-band-outer); }
 #agp-chart .percentile-band-inner { fill: var(--fill-agp-chart-percentile-band-inner); }
