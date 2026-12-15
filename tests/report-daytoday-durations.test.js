@@ -1,9 +1,15 @@
 'use strict';
 
 const assert = require('assert/strict');
-const moment = require('moment');
+const moment = require('moment-timezone');
+const path = require('path');
 const createSecureDOM = require('./fixtures/secure-jsdom').createSecureDOM;
 const domGlobals = require('./fixtures/dom-globals');
+
+// The report mounts through the Svelte client runtime (see tests/svelte-mount.js),
+// whose $effect draws each chart; flushSync forces those effects to run.
+const svelteRoot = path.dirname(require.resolve('svelte/package.json'));
+const {flushSync: flushSvelte} = require(path.join(svelteRoot, 'src/index-client.js'));
 
 const HOUR = 60 * 60 * 1000;
 const DAY1 = '2025-01-01';
@@ -34,7 +40,7 @@ describe('day-to-day report: events with a duration', function () {
     global.d3 = require('./fixtures/d3');
     delete global.window;
     delete global.document;
-    env = createSecureDOM('<!DOCTYPE html><html><body><div id="daytodaycharts"></div></body></html>');
+    env = createSecureDOM('<!DOCTYPE html><html><body></body></html>');
     state = domGlobals.installDomGlobals(env);
     env.window.moment = moment;
     // jsdom has no SVG layout; the empty temp-basal label measures zero.
@@ -96,12 +102,18 @@ describe('day-to-day report: events with a duration', function () {
       };
     });
 
-    require('../lib/report_plugins/daytoday')().report(datastorage, days, Object.assign({
+    const plugin = require('../lib/report_plugins/daytoday')();
+    if (!env.document.querySelector('#daytodaycharts')) {
+      const node = plugin.html(env.window.Nightscout.client);
+      env.window.$('body').append(node);
+    }
+    plugin.report(datastorage, days, Object.assign({
       basal: false, bgcheck: false, carbs: false, cob: false, food: false, height: 250, insulin: false
       , insulindistribution: false, iob: false, maxCarbsValue: 20, maxDailyCarbsValue: 1, maxInsulinValue: 1
       , notes: true, openAps: false, othertreatments: false, predicted: false, raw: false, scale: 'linear'
       , targetHigh: 180, targetLow: 80, width: WIDTH
     }, options));
+    flushSvelte();
   }
 
   function sensor (minutes, value = 120, fields = {}) {
@@ -336,9 +348,9 @@ describe('day-to-day report: events with a duration', function () {
   it('marks the report controls as screen only and defines the print rules', function () {
     const plugin = require('../lib/report_plugins/daytoday')();
     const markup = env.document.createElement('div');
-    markup.innerHTML = plugin.html({
+    markup.appendChild(plugin.html({
       translate: value => value
-    });
+    }));
     for (const selector of ['h2', '.daily-report-hint', '.daily-display-controls']) {
       assert.ok(markup.querySelector(selector).classList.contains('no-print'), selector + ' is hidden when printing');
     }

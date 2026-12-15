@@ -192,41 +192,6 @@ label {
 .report-filters { min-width: 0; margin: 0; padding: 0; border: 0; }
 .report-filters-title { display: none; }
 
-/* Daily composition: totals and comparisons, with no implied nutrition goal. */
-#daytodaycharts .daily-distribution { display: grid; gap: 12px; min-width: 280px; padding-top: 14px; }
-#daytodaycharts .daily-distribution > .report-card { --report-card-pad: 16px; margin: 0; color: var(--text-body); }
-#daytodaycharts .daily-summary-caption { margin: 0; color: var(--text-daily-summary-caption); font-size: 11px; line-height: 1.5; }
-#daytodaycharts .daily-insulin-body { display: grid; grid-template-columns: 128px minmax(0,1fr); align-items: center; gap: 12px; margin-top: 12px; }
-#daytodaycharts .daily-insulin-ring { display: block; width: 128px; height: 128px; }
-#daytodaycharts .daily-insulin-total { fill: var(--fill-daily-insulin-total); font-size: 26px; font-weight: 700; letter-spacing: -1px; }
-#daytodaycharts .daily-insulin-unit { fill: var(--fill-daily-insulin-unit); font-size: 11px; font-weight: 500; }
-#daytodaycharts .daily-insulin-legend { display: grid; gap: 14px; }
-#daytodaycharts .daily-insulin-key { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 8px; text-align: left; font-size: 12px; }
-#daytodaycharts .daily-summary-swatch { width: 8px; height: 8px; border-radius: 3px; }
-#daytodaycharts .daily-insulin-name { color: var(--text-daily-insulin-name); font-weight: 600; }
-#daytodaycharts .daily-insulin-name small { display: block; margin-top: 2px; color: var(--text-caption); font-size: 11px; font-weight: 400; }
-#daytodaycharts .daily-insulin-key strong { color: var(--text-body); font-weight: 650; font-variant-numeric: tabular-nums; }
-#daytodaycharts .daily-carbs-total { margin: 10px 0 2px; color: var(--text-daily-carbs-total); font-size: 29px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
-#daytodaycharts .daily-carbs-total > span { color: var(--text-daily-carbs-total-span); font-size: 14px; font-weight: 500; letter-spacing: 0; }
-#daytodaycharts .daily-carbs-track { height: 6px; margin-top: 15px; overflow: hidden; border-radius: 6px; background: var(--bg-daily-carbs-track); }
-#daytodaycharts .daily-carbs-track > span { display: block; height: 100%; border-radius: inherit; background: var(--bg-daily-carbs-track-span); }
-#daytodaycharts .daily-carbs-comparison { margin: 7px 0 0; color: var(--text-caption); font-size: 10px; line-height: 1.5; }
-
-#daytodaycharts .daily-report-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-#daytodaycharts .daily-chart-main { min-width: 0; }
-/* On screen the chart scrolls inside its card; date and header stay at the left edge. */
-@media screen {
-  #daytodaycharts .daily-chart-main { overflow-x: auto; container-type: inline-size; }
-  #daytodaycharts [id^="daytodaychart-"]:has(> svg:not(.is-modern)) { width: max-content; min-width: 100%; }
-  #daytodaycharts .daily-chart-date { position: sticky; left: 0; width: 100cqw; box-sizing: border-box; margin-bottom: 4px; }
-}
-@media (max-width: 1100px) { #daytodaycharts .daily-report-card { grid-template-columns: minmax(0, 1fr); } }
-#daytodaycharts .daily-macro-totals { margin: 8px 0 0; color: var(--text-caption); font-size: 10px; }
-#daytodaycharts .daily-basal-adjustments { margin-top: 12px; border-top: 1px solid var(--border-daily-basal-adjustments); padding-top: 10px; font-size: 11px; color: var(--text-daily-basal-adjustments); }
-#daytodaycharts .daily-basal-adjustments summary { cursor: pointer; }
-#daytodaycharts .daily-basal-adjustments dl { display: grid; grid-template-columns: 1fr auto; gap: 7px; margin: 10px 0 0; }
-#daytodaycharts .daily-basal-adjustments dd { margin: 0; font-variant-numeric: tabular-nums; }
-
 /* A compact reading tooltip shared by the daily charts. */
 .tooltip.daytoday-reading-tooltip { position: absolute; z-index: 60; max-width: min(360px, calc(100vw - 16px)); padding: 10px 12px; border: 1px solid var(--border-control); border-radius: 8px; background: var(--bg-surface); color: var(--text-body); box-shadow: 0 4px 16px var(--shadow-tooltip-daytoday-reading-tooltip); font-size: 12px; line-height: 1.6; pointer-events: none; }
 
@@ -417,7 +382,6 @@ label {
 .daily-option-raw { color: var(--text-agp-faint); }
 .daily-option-predicted { color: var(--text-daily-option-predicted); }
 .daily-combo-hatch { fill: none; stroke: var(--stroke-basal); stroke-width: 2; }
-#daytodaycharts [id^="daytodaychart-"] { position: relative; }
 #daytodaycharts .axis { stroke: var(--stroke-axis); shape-rendering: crispEdges; fill: none; }
 #daytodaycharts .high-line { stroke-dasharray: 1, 5; }
 #daytodaycharts .high-line.daily-note-pointer { stroke-dasharray: 1, 7; }

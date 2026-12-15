@@ -2,6 +2,9 @@
 
 var moment = require('moment');
 var should = require('should');
+var path = require('path');
+var svelteRoot = path.dirname(require.resolve('svelte/package.json'));
+var flushSvelte = require(path.join(svelteRoot, 'src/index-client.js')).flushSync;
 var createSecureDOM = require('./fixtures/secure-jsdom').createSecureDOM;
 var domGlobals = require('./fixtures/dom-globals');
 
@@ -313,7 +316,6 @@ describe('stored-data browser output encoding', function () {
   });
 
   it('renders stored annotations as literal SVG text in the day-to-day report', function () {
-    $('body').append('<div id="daytodaycharts"></div>');
     var d3 = require('./fixtures/d3');
     var day = '2025-01-01';
     var firstTime = Date.parse(day + 'T00:00:00.000Z');
@@ -371,7 +373,10 @@ describe('stored-data browser output encoding', function () {
       , report_plugins: reportPlugins
     };
 
-    require('../lib/report_plugins/daytoday')().report(data, [day], {
+    var daytoday = require('../lib/report_plugins/daytoday')();
+    var wrapper = daytoday.html(client);
+    env.window.$('body').append(wrapper);
+    daytoday.report(data, [day], {
       basal: false
       , bgcheck: false
       , carbs: true
@@ -394,6 +399,7 @@ describe('stored-data browser output encoding', function () {
       , targetLow: 80
       , width: 800
     });
+    flushSvelte();
 
     var forecastDot = env.document.querySelector('#daytodaycharts circle');
     forecastDot.dispatchEvent(new env.window.MouseEvent('mouseover', {bubbles: true, clientX: 120, clientY: 80}));
