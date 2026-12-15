@@ -51,6 +51,8 @@ describe('Profiles report', function () {
 
   const q = selector => env.document.querySelector(selector);
   const all = selector => Array.from(env.document.querySelectorAll(selector));
+  const profiles = () => all('[data-testid="profile-card"]');
+  const activeName = () => q('[data-testid="profile-card"][data-active="true"]').getAttribute('data-name');
 
   // Mounting goes through the real presenter (module-level view instance), then
   // a report() pass pushes the computed data into the Svelte view. The control
@@ -68,32 +70,27 @@ describe('Profiles report', function () {
     assert.equal(plugin.pluginType, 'report');
   });
 
-  it('renders the html skeleton', function () {
-    const node = plugin.html({translate: v => v});
-    assert.ok(node.querySelector('#profiles-databaserecords'));
-    assert.ok(node.querySelector('#profiles-timeline'));
-    assert.ok(node.querySelector('#profiles-chart'));
-  });
-
-  it('lists every database record and shows the first one', function () {
+  it('lists every database record and shows the active profile first', function () {
     render();
-    assert.equal(all('#profiles-databaserecords option').length, 2);
-    assert.equal(q('#profiles-default').textContent, 'Default');
-    assert.equal(all('.profiles-card').length, 1);
-    assert.equal(q('.profiles-card h3 b').textContent, 'Default');
+    assert.equal(all('[data-testid="profiles-select"] option').length, 2);
+    assert.equal(profiles().length, 1);
+    assert.equal(profiles()[0].getAttribute('data-name'), 'Default');
+    assert.equal(profiles()[0].getAttribute('data-active'), 'true');
   });
 
   it('computes the total daily basal and shows profile stats', function () {
     render();
-    const text = q('.profiles-card').textContent;
+    const text = q('[data-testid="profile-card"]').textContent;
     assert.match(text, /36/); // 1*12 + 2*12
     assert.match(text, /mg\/dl/);
     assert.match(text, /UTC/);
   });
 
-  it('renders range tables with the end of the last range at 24:00', function () {
+  it('renders range tables with a header row and the last range ending at 24:00', function () {
     render();
-    const rows = all('.profiles-card .profiles-ranges')[2].querySelectorAll('tr');
+    const table = all('[data-testid="profiles-ranges"]')[2]; // basal
+    assert.equal(table.querySelectorAll('tr').length, 3); // header + 2 ranges
+    const rows = table.querySelectorAll('tbody tr');
     assert.equal(rows.length, 2);
     assert.equal(rows[0].querySelector('.profiles-time').textContent, '00:00–12:00');
     assert.equal(rows[0].querySelector('.profiles-value').textContent, '1.00');
@@ -103,14 +100,27 @@ describe('Profiles report', function () {
 
   it('shows target low and high together', function () {
     render();
-    const ranges = all('.profiles-card .profiles-ranges');
+    const ranges = all('[data-testid="profiles-ranges"]');
     assert.equal(ranges[3].querySelector('.profiles-value').textContent, '90 – 120');
+  });
+
+  it('marks the active profile with an Active badge and orders it first', function () {
+    records[0].store.Other2 = structuredClone(store.Default);
+    records[0].defaultProfile = 'Other2';
+    render();
+    const cards = profiles();
+    assert.equal(cards.length, 2);
+    assert.equal(cards[0].getAttribute('data-name'), 'Other2');
+    assert.equal(cards[0].getAttribute('data-active'), 'true');
+    assert.match(cards[0].querySelector('[data-testid="profile-card-name"]').textContent, /\(Active\)/);
+    assert.equal(cards[1].getAttribute('data-name'), 'Default');
+    assert.doesNotMatch(cards[1].querySelector('[data-testid="profile-card-name"]').textContent, /\(Active\)/);
   });
 
   it('draws a step chart per metric, with a synthetic first step when no entry starts at 00:00', function () {
     records[0].store.Default.sens = [{time: '06:00', value: 40}];
     render();
-    const charts = all('.profiles-card svg.profiles-step-chart');
+    const charts = all('svg[data-testid="profiles-step-chart"]');
     assert.equal(charts.length, 4);
     const geom = JSON.parse(charts[1].getAttribute('data-geom'));
     assert.equal(geom.steps.length, 2);
@@ -123,9 +133,9 @@ describe('Profiles report', function () {
   it('supports timeAsSeconds for step positions', function () {
     records[0].store.Default.basal = [{time: '00:00', timeAsSeconds: 0, value: 1}, {time: '06:00', timeAsSeconds: 21600, value: 3}];
     render();
-    const geom = JSON.parse(all('svg.profiles-step-chart')[2].getAttribute('data-geom'));
+    const geom = JSON.parse(all('svg[data-testid="profiles-step-chart"]')[2].getAttribute('data-geom'));
     assert.deepEqual(geom.steps.map(s => s.h), [0, 6]);
-    assert.match(q('.profiles-card').textContent, /60/); // 1*6 + 3*18
+    assert.match(q('[data-testid="profile-card"]').textContent, /60/); // 1*6 + 3*18
   });
 
   it('renders the timeline with one selectable item per record', function () {
@@ -140,8 +150,7 @@ describe('Profiles report', function () {
     render();
     q('#profiles-timeline [data-record="1"]').dispatchEvent(new env.window.MouseEvent('click', {bubbles: true}));
     flushSvelte();
-    assert.equal(q('#profiles-default').textContent, 'Other');
-    assert.equal(q('.profiles-card h3 b').textContent, 'Other');
+    assert.equal(activeName(), 'Other');
     assert.equal(all('#profiles-timeline [data-record]')[1].getAttribute('aria-pressed'), 'true');
   });
 
@@ -150,35 +159,42 @@ describe('Profiles report', function () {
     const item = q('#profiles-timeline [data-record="1"]');
     item.dispatchEvent(new env.window.KeyboardEvent('keydown', {key: 'a', bubbles: true}));
     flushSvelte();
-    assert.equal(q('#profiles-default').textContent, 'Default');
+    assert.equal(activeName(), 'Default');
     item.dispatchEvent(new env.window.KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
     flushSvelte();
-    assert.equal(q('#profiles-default').textContent, 'Other');
+    assert.equal(activeName(), 'Other');
   });
 
   it('does not stack handlers when the report is rendered again', function () {
     const view = render();
     plugin.report({profiles: records});
     flushSvelte();
-    assert.equal(all('.profiles-card').length, 1);
+    assert.equal(profiles().length, 1);
     q('#profiles-timeline [data-record="1"]').dispatchEvent(new env.window.MouseEvent('click', {bubbles: true}));
     flushSvelte();
-    assert.equal(all('.profiles-card').length, 1);
+    assert.equal(profiles().length, 1);
     void view;
   });
 
   it('escapes markup in profile names and attributes', function () {
-    records[0].store = {'<img src=x onerror=alert(1)>': structuredClone(store.Default)};
+    records[0].store = {
+      '<b>x</b>': structuredClone(store.Default),
+      '<img src=x onerror=alert(1)>': structuredClone(store.Default)
+    };
     records[0].defaultProfile = '<b>x</b>';
     render();
     assert.equal(all('#profiles-chart img').length, 0);
-    assert.equal(q('#profiles-default b'), null);
-    assert.equal(q('#profiles-default').textContent, '<b>x</b>');
+    const cards = profiles();
+    assert.equal(cards.length, 2);
+    assert.equal(cards[0].getAttribute('data-name'), '<b>x</b>');
+    // names render as plain text, never as injected markup
+    cards.forEach(card => assert.equal(card.querySelector('[data-testid="profile-card-name"]').childElementCount, 0));
+    assert.equal(cards[1].querySelector('[data-testid="profile-card-name"]').textContent, '<img src=x onerror=alert(1)>');
   });
 
   it('shows a cursor value and highlights the row on pointer move', function () {
     render();
-    const svg = all('svg.profiles-step-chart')[2];
+    const svg = all('svg[data-testid="profiles-step-chart"]')[2];
     svg.getBoundingClientRect = () => ({left: 0, width: 400});
     const ev = new env.window.MouseEvent('pointermove', {clientX: 300, bubbles: true});
     svg.dispatchEvent(ev);
@@ -190,16 +206,24 @@ describe('Profiles report', function () {
     flushSvelte();
   });
 
+  it('renders an empty state when there are no profile records', function () {
+    records = [];
+    render();
+    assert.equal(profiles().length, 0);
+    assert.equal(all('#profiles-timeline [data-record]').length, 0);
+    assert.equal(q('#profiles-chart').textContent.trim(), '');
+  });
+
   it('shows loopSettings only when present', function () {
     render();
-    assert.equal(q('.profiles-loop'), null);
+    assert.equal(q('[data-testid="loop-card"]'), null);
     records[0].loopSettings = {
       dosingEnabled: true, maximumBasalRatePerHour: 5, maximumBolus: 10, deviceToken: 'secret',
       preMealTargetRange: [80, 90],
       overridePresets: [{name: 'Sport', symbol: 'X', duration: 3600, targetRange: [140, 160], insulinNeedsScaleFactor: 0.8}]
     };
     render();
-    const text = q('.profiles-loop').textContent;
+    const text = q('[data-testid="loop-card"]').textContent;
     assert.match(text, /Maximum bolus/);
     assert.match(text, /80–90/);
     assert.match(text, /Sport/);

@@ -774,7 +774,7 @@ label {
   --text-heading-muted: var(--color-blue-10);
   --text-gd-pentagon-coverage: var(--color-blue-10);
   --text-hourlystats-tooltip: var(--color-neutral-09);
-  --text-inverse: var(--color-alpha-41);
+  --text-inverse: var(--color-neutral-17);
   --text-loopalyzer: var(--color-neutral-07);
   --text-rp-loopalyzertimeshiftinput-is-disabled: var(--color-neutral-13);
   --text-td-caption: var(--color-neutral-11);

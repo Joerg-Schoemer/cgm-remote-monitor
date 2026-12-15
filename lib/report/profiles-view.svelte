@@ -101,128 +101,126 @@
 
 <section class="report profiles-wrap" data-report="profiles">
   <h2>{translate('Profiles')}</h2>
-  <select id="profiles-databaserecords" hidden value={selectedIdx} onchange={onSelectChange}>
+  <select id="profiles-databaserecords" data-testid="profiles-select" hidden value={selectedIdx} onchange={onSelectChange}>
     {#each options as opt (opt.idx)}
-      <option value={opt.idx}>{opt.text}</option>
+    <option value={opt.idx}>{opt.text}</option>
     {/each}
   </select>
   <div class="report-card profiles-timeline-card">
     <h3>{translate('Timeline')}</h3>
-    <div id="profiles-timeline" bind:this={timelineEl}>
+    <div id="profiles-timeline" data-testid="profiles-timeline" bind:this={timelineEl}>
       {#if timeline.records.length}
-        <svg class="profiles-timeline" width={timeline.W} height={timeline.H}
-             viewBox="0 0 {timeline.W} {timeline.H}" role="img" aria-label={translate('Timeline')}>
-          {#each timeline.dayTicks as tick (tick.x)}
-            <line class="profiles-grid-line" x1={tick.x} x2={tick.x} y1={Y - 6} y2={timeline.H - 4}/>
-            <text class="profiles-axis" x={tick.x} y={Y - 10} text-anchor="middle">{tick.label}</text>
-          {/each}
-          {#each timeline.records as rec (rec.idx)}
-            {@const ly = Y + rec.lane * LANE_H}
-            {@const isSel = rec.idx === selectedIdx}
-            <g class="profiles-tl-item" class:profiles-tl-selected={isSel} data-record={rec.idx}
-               tabindex="0" role="button" aria-pressed={isSel} aria-label={rec.title}
-               onclick={() => selectRecord(rec.idx)} onkeydown={(event) => onTimelineKeydown(event, rec.idx)}>
-              <title>{rec.title}</title>
-              <rect class="profiles-tl-bar" x={rec.x0.toFixed(1)} y={ly}
-                    width={(rec.x1 - rec.x0).toFixed(1)} height={BH}/>
-              <circle class="profiles-tl-dot" cx={rec.x0.toFixed(1)} cy={(ly + BH / 2).toFixed(1)}
-                      r={isSel ? 7 : 4.5}/>
-            </g>
-            <text class="profiles-axis" class:profiles-tl-label-sel={isSel}
-                  x={rec.x0.toFixed(1)} y={(ly + BH + 16).toFixed(1)} text-anchor="start">{rec.full}</text>
-          {/each}
-        </svg>
+      <svg class="profiles-timeline" width={timeline.W} height={timeline.H} role="img" aria-label={translate('Timeline')}>
+        {#each timeline.dayTicks as tick (tick.x)}
+        <line class="profiles-grid-line" x1={tick.x} x2={tick.x} y1={Y - 6} y2={timeline.H - 4}/>
+        <text class="profiles-axis" x={tick.x} y={Y - 10} text-anchor="middle">{tick.label}</text>
+        {/each}
+        {#each timeline.records as rec (rec.idx)}
+        {@const ly = Y + rec.lane * LANE_H}
+        {@const isSel = rec.idx === selectedIdx}
+        <g class="profiles-tl-item" class:profiles-tl-selected={isSel} data-record={rec.idx}
+           tabindex="0" role="button" aria-pressed={isSel} aria-label={rec.title}
+           onclick={() => selectRecord(rec.idx)} onkeydown={(event) => onTimelineKeydown(event, rec.idx)}>
+          <title>{rec.title}</title>
+          <rect class="profiles-tl-bar" x={rec.x0.toFixed(1)} y={ly} width={(rec.x1 - rec.x0).toFixed(1)} height={BH}/>
+          <circle class="profiles-tl-dot" cx={rec.x0.toFixed(1)} cy={(ly + BH / 2).toFixed(1)} r={isSel ? 7 : 4.5}/>
+        </g>
+        <text class="profiles-axis" class:profiles-tl-label-sel={isSel}
+              x={rec.x0.toFixed(1)} y={(ly + BH + 16).toFixed(1)} text-anchor="start">{rec.full}</text>
+        {/each}
+      </svg>
       {/if}
     </div>
   </div>
-  <div id="profiles-chart">
-    {#if selected}
-      <div class="profiles-grid">
-        {#each selected.cards as card, cardIdx (cardIdx)}
-          {#if card.kind === 'loop'}
-            <div class="profiles-card report-card profiles-loop">
-              <div class="report-card">
-                <h3>{translate('Loop')}</h3>
-                {#if card.tiles.length}
-                  <div class="report-stat-grid">
-                    {#each card.tiles as tile, ti (ti)}
-                      <div class="report-stat">
-                        <div class="report-stat-value {tile.cls || ''}">{tile.value}{#if tile.unit}<span class="report-stat-unit">{tile.unit}</span>{/if}</div>
-                        <div class="report-stat-label">{tile.label}</div>
-                      </div>
-                    {/each}
-                  </div>
-                {/if}
-                {#if card.presetRows.length}
-                  <table class="report-table">
-                    <thead>
-                      <tr>
-                        <th>{translate('Override presets')}</th>
-                        <th>{translate('Target')}</th>
-                        <th>{translate('Duration')}</th>
-                        <th>{translate('Insulin needs')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {#each card.presetRows as row, ri (ri)}
-                        <tr>
-                          <td>{row.name}</td>
-                          <td>{row.target}</td>
-                          <td>{row.duration}</td>
-                          <td>{row.needs}</td>
-                        </tr>
-                      {/each}
-                    </tbody>
-                  </table>
-                {/if}
-              </div>
-            </div>
-          {:else}
-            <div class="profiles-card report-card">
-              <h3><b>{card.name}</b>{#if card.isActive} ({translate('Active')}){/if}</h3>
-              <div class="profiles-cards">
-                {#each card.subCards as sub, subIdx (subIdx)}
-                  {#if sub.kind === 'stats'}
-                    <div class="report-card">
-                      <h3>{sub.title}</h3>
-                      <div class="report-stat-grid">
-                        {#each sub.tiles as tile, ti (ti)}
-                          <div class="report-stat">
-                            <div class="report-stat-value {tile.cls || ''}">{tile.value}{#if tile.unit}<span class="report-stat-unit">{tile.unit}</span>{/if}</div>
-                            <div class="report-stat-label">{tile.label}</div>
-                          </div>
-                        {/each}
-                      </div>
-                    </div>
-                  {:else if sub.kind === 'metric'}
-                    {@const kl = hlKey(cardIdx, subIdx)}
-                    <div class="report-card">
-                      <h3>{sub.title}{#if sub.unit}<span class="profiles-unit">[{sub.unit}]</span>{/if}</h3>
-                      <div class="profiles-metric-body">
-                        <table class="profiles-ranges">
-                          <tbody>
-                          {#each sub.ranges as range (range.idx)}
-                            <tr data-idx={range.idx} class:profiles-hl={highlights[kl] === range.idx}>
-                              <td class="profiles-time">{range.time}–{range.to}</td>
-                              <td class="profiles-value">{range.value}</td>
-                            </tr>
-                          {/each}
-                          </tbody>
-                        </table>
-                        {#if sub.geom}
-                          <StepChart geom={sub.geom} cls={sub.cls} unit={sub.unit} label={sub.title}
-                                     high={sub.high} rounded={rounded} bind:highlighted={highlights[kl]}/>
-                        {/if}
-                      </div>
-                    </div>
-                  {/if}
-                {/each}
-              </div>
+  <div id="profiles-chart" data-testid="profiles-chart">
+  {#if selected}
+    <div class="profiles-grid">
+    {#each selected.cards as card, cardIdx (cardIdx)}
+    {#if card.kind === 'loop'}
+      <div class="profiles-card report-card profiles-loop" data-testid="loop-card">
+        <div class="report-card">
+          <h3>{translate('Loop')}</h3>
+          {#if card.tiles.length}
+            <div class="report-stat-grid">
+              {#each card.tiles as tile, ti (ti)}
+                <div class="report-stat">
+                  <div class="report-stat-value {tile.cls || ''}">{tile.value}{#if tile.unit}<span class="report-stat-unit">{tile.unit}</span>{/if}</div>
+                  <div class="report-stat-label">{tile.label}</div>
+                </div>
+              {/each}
             </div>
           {/if}
+          {#if card.presetRows.length}
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>{translate('Override presets')}</th>
+                  <th>{translate('Target')}</th>
+                  <th>{translate('Duration')}</th>
+                  <th>{translate('Insulin needs')}</th>
+                </tr>
+              </thead>
+              <tbody>
+              {#each card.presetRows as row, ri (ri)}
+                <tr>
+                  <td>{row.name}</td>
+                  <td>{row.target}</td>
+                  <td>{row.duration}</td>
+                  <td>{row.needs}</td>
+                </tr>
+              {/each}
+              </tbody>
+            </table>
+          {/if}
+        </div>
+      </div>
+    {:else}
+      <div class="profiles-card report-card" data-testid="profile-card" data-name={card.name} data-active={card.isActive}>
+        <h3 data-testid="profile-card-name">{card.name}{#if card.isActive} ({translate('Active')}){/if}</h3>
+        <div class="profiles-cards">
+        {#each card.subCards as sub, subIdx (subIdx)}
+        {#if sub.kind === 'stats'}
+          <div class="report-card">
+            <h3>{sub.title}</h3>
+            <div class="report-stat-grid">
+            {#each sub.tiles as tile, ti (ti)}
+              <div class="report-stat">
+                <div class="report-stat-value {tile.cls || ''}">{tile.value}{#if tile.unit}<span class="report-stat-unit">{tile.unit}</span>{/if}</div>
+                <div class="report-stat-label">{tile.label}</div>
+              </div>
+            {/each}
+            </div>
+          </div>
+        {:else if sub.kind === 'metric'}
+          {@const kl = hlKey(cardIdx, subIdx)}
+          <div class="report-card">
+            <h3>{sub.title}{#if sub.unit}<span class="profiles-unit">[{sub.unit}]</span>{/if}</h3>
+            <div class="profiles-metric-body">
+              <table class="profiles-ranges report-table" data-testid="profiles-ranges">
+                <thead><tr><th>{translate('Time')}</th><th>{translate('Value')}</th></tr></thead>
+                <tbody>
+                {#each sub.ranges as range (range.idx)}
+                  <tr data-idx={range.idx} class:profiles-hl={highlights[kl] === range.idx}>
+                    <td class="profiles-time">{range.time}–{range.to}</td>
+                    <td class="profiles-value">{range.value}</td>
+                  </tr>
+                {/each}
+                </tbody>
+              </table>
+            {#if sub.geom}
+              <StepChart geom={sub.geom} cls={sub.cls} unit={sub.unit} label={sub.title}
+                         high={sub.high} rounded={rounded} bind:highlighted={highlights[kl]}/>
+            {/if}
+            </div>
+          </div>
+        {/if}
         {/each}
+        </div>
       </div>
     {/if}
+    {/each}
+    </div>
+  {/if}
   </div>
 </section>
 
@@ -233,15 +231,15 @@
     .profiles-card { min-width: 0; overflow-wrap: anywhere; margin-bottom: 0; }
     .profiles-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: stretch; }
     .profiles-cards > .report-card { margin: 0; min-width: 0; }
-    .profiles-stat-text { font-size: 16px; }
-    .profiles-step-chart { display: block; flex: 1 1 260px; min-width: 0; height: auto; max-width: 600px; }
+
+    .profiles-step-chart { display: block; flex: 1 1 260px; min-width: 0; height: auto; max-width: 600px; touch-action: pan-y; cursor: crosshair; }
     .profiles-step-area { fill: var(--profiles-color); fill-opacity: 0.15; stroke: none; }
     .profiles-step-line { fill: none; stroke: var(--profiles-color); stroke-width: 2; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
     .profiles-grid-line { stroke: currentColor; stroke-opacity: 0.2; stroke-width: 1; vector-effect: non-scaling-stroke; }
     .profiles-axis { fill: currentColor; font-size: 10px; }
-    .profiles-step-chart { touch-action: pan-y; cursor: crosshair; }
-    .profiles-cursor { pointer-events: none; }
+
     .profiles-cursor-line { stroke: currentColor; stroke-opacity: 0.6; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+    .profiles-cursor { pointer-events: none; }
     .profiles-cursor-dot { fill: var(--profiles-color); stroke: Canvas; stroke-width: 1.5; }
     .profiles-cursor-text { fill: currentColor; font-size: 11px; font-weight: bold; paint-order: stroke; stroke: Canvas; stroke-width: 3px; stroke-linejoin: round; }
 
@@ -274,7 +272,7 @@
     .profiles-tl-selected .profiles-tl-dot { stroke: currentColor; stroke-width: 3; }
     .profiles-tl-label-sel { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
     .profiles-timeline-card { margin-top: 16px; margin-bottom: 16px; }
-    .agp-wrap.profiles-wrap, .modern-ui .report-page .agp-wrap.profiles-wrap { width: 100%; max-width: none; }
+    .modern-ui .report-page { width: 100%; max-width: none; }
     .profiles-cards > .report-card { display: flex; flex-direction: column; }
     .profiles-cards > .report-card > .profiles-metric-body { flex: 1 1 auto; align-content: space-between; }
     .profiles-metric-body > .profiles-step-chart { align-self: flex-end; }

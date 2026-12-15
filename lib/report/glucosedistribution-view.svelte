@@ -197,7 +197,7 @@
         <div class="report-stat-grid">
           {#each stability as stat}
             <div class="report-stat">
-              <div class="report-stat-value">{stat.value} {#if stat.unit}<span class="report-stat-unit">{stat.unit}</span>{/if}</div>
+              <div class="report-stat-value">{stat.value}{#if stat.unit}<span class="report-stat-unit">{stat.unit}</span>{/if}</div>
               <div class="report-stat-label">{stat.label}</div>
               {#if stat.hint}<div class="report-stat-hint">{stat.hint}</div>{/if}
             </div>

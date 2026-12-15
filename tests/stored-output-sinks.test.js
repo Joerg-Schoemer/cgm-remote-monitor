@@ -160,7 +160,7 @@ describe('stored-data browser output encoding', function () {
     plugin.report(data, ['2025-01-01', '2025-01-02'], {order: 'oldest', units: 'mg/dl'});
 
     $('#treatments-report tr.border_bottom').length.should.equal(4);
-    $('#treatments-report td[colspan="12"]').length.should.equal(2);
+    $('#treatments-report td[colspan="14"]').length.should.equal(2);
     $('#treatments-eventtype option').length.should.equal(4);
     $('#treatments-eventtype option').filter(function hasDecodedLabel () {
       return $(this).text() === 'Note & More (1)';
@@ -169,8 +169,8 @@ describe('stored-data browser output encoding', function () {
 
     $('#treatments-eventtype').val('Exercise').trigger('change');
     $('#treatments-report tr.border_bottom').length.should.equal(2);
-    $('#treatments-report td[colspan="12"]').length.should.equal(1);
-    $('#treatments-report td[colspan="12"]').text().should.equal('2025-01-01');
+    $('#treatments-report td[colspan="14"]').length.should.equal(1);
+    $('#treatments-report td[colspan="14"]').text().should.equal('2025-01-01');
     $('#treatments-report .recordcount').text().should.equal('Showing 2 of 4 records');
 
     var noneValue = $('#treatments-eventtype option').filter(function hasNoType () {
@@ -178,7 +178,7 @@ describe('stored-data browser output encoding', function () {
     }).val();
     $('#treatments-eventtype').val(noneValue).trigger('change');
     $('#treatments-report tr.border_bottom').length.should.equal(1);
-    $('#treatments-report td[colspan="12"]').text().should.equal('2025-01-01');
+    $('#treatments-report td[colspan="14"]').text().should.equal('2025-01-01');
 
     $('#treatments-eventtype').val('Exercise').trigger('change');
     plugin.report({'2025-01-02': data['2025-01-02']}, ['2025-01-02'], {order: 'oldest', units: 'mg/dl'});
@@ -319,12 +319,8 @@ describe('stored-data browser output encoding', function () {
     var firstTime = Date.parse(day + 'T00:00:00.000Z');
     var rawPayload = '<img src=x onerror="window.injected=true">Notes';
     var encodedPayload = '&lt;img src=x onerror="window.injected=true"&gt;Notes';
-    var profile = {
-      applyTimezone: function (value) { return moment.utc(value); }
-      , loadData: function () {}
-      , parseInTimezone: function (value) { return moment.utc(value); }
-      , updateTreatments: function () {}
-    };
+    var createProfile = require('../lib/profilefunctions');
+    var profile = createProfile([{startDate: '2025-01-01T00:00:00Z', defaultProfile: 'Default', store: {Default: {timezone: 'UTC', basal: [{time: '00:00', value: 0.5}]}}}], {moment: require('moment-timezone')});
     var client = {
       plugins: function () {
         return {isDeviceStatusAvailable: function () { return false; }};
@@ -401,12 +397,13 @@ describe('stored-data browser output encoding', function () {
 
     var forecastDot = env.document.querySelector('#daytodaycharts circle');
     forecastDot.dispatchEvent(new env.window.MouseEvent('mouseover', {bubbles: true, clientX: 120, clientY: 80}));
-    client.tooltip.text().should.containEql(rawPayload);
-    client.tooltip.style('left').should.equal('120px');
-    client.tooltip.style('top').should.equal('95px');
-    client.tooltip.selectAll('img, script').size().should.equal(0);
+    var tooltip = d3.select(env.document.querySelector('#daytodaychart-2025-01-01 .tooltip'));
+    tooltip.text().should.containEql(rawPayload);
+    tooltip.style('left').should.equal('108px');
+    tooltip.style('top').should.equal('0px');
+    tooltip.selectAll('img, script').size().should.equal(0);
     forecastDot.dispatchEvent(new env.window.MouseEvent('mouseout', {bubbles: true}));
-    client.tooltip.style('display').should.equal('none');
+    tooltip.style('display').should.equal('none');
 
     var noteTexts = Array.from(env.document.querySelectorAll('#daytodaycharts svg text'))
       .map(function (node) { return node.textContent; });

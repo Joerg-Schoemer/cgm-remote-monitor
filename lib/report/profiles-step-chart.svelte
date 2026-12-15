@@ -105,7 +105,7 @@
 </script>
 
 {#if geom}
-  <svg class="profiles-step-chart profiles-step-{cls}" viewBox="0 0 {geom.W} {geom.H}"
+  <svg class="profiles-step-chart profiles-step-{cls}" data-testid="profiles-step-chart" viewBox="0 0 {geom.W} {geom.H}"
        role="img" aria-label={label} data-geom={JSON.stringify(geom)}
        onpointermove={onPointerMove} onpointerleave={onPointerLeave}>
     {#each gridV as gv (gv.x)}

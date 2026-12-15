@@ -103,7 +103,8 @@ describe('AGP report values and gaps', function () {
     const forward = $('.agp-daily-label').toArray().map(node => node.textContent);
     render(readings, days.slice().reverse());
     assert.deepEqual($('.agp-daily-label').toArray().map(node => node.textContent), forward);
-    assert.equal(forward[0], 'Sun 10/04/2026'); assert.equal(forward[27], 'Sat 10/31/2026');
-    assert.equal(forward[3], 'Wed 10/07/2026');
+    assert.equal(forward[0], 'Sun, Oct 4');
+    assert.equal(forward[27], 'Sat, Oct 31');
+    assert.equal(forward[3], 'Wed, Oct 7');
   });
 });
